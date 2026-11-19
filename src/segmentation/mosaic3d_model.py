@@ -5,6 +5,8 @@ from hydra.utils import instantiate
 
 sys.path.insert(0, os.path.join('external_src', 'segmentation', 'mosaic3d'))
 
+from src.data.metadata.scannet import CLASS_LABELS_20
+
 class Mosaic3DModel(object):
 	'''
 	Mosaic3D model wrapper.
@@ -32,6 +34,10 @@ class Mosaic3DModel(object):
 		'scannet': 'sc+ar+sc++',
 	}
 
+	DATASET_TO_CLASS_NAMES = {
+		'scannet': list(CLASS_LABELS_20),
+	}
+
 	def __init__(self,
 	             dataset_name,
 	             cfg_file,
@@ -39,6 +45,7 @@ class Mosaic3DModel(object):
 	             device=torch.device('cuda')):
 
 		self.dataset_name = dataset_name
+		self.class_names = self.DATASET_TO_CLASS_NAMES[dataset_name]
 
 		data_override = 'data={}'.format(
 			self.DATASET_TO_DATA_OVERRIDE[dataset_name])
@@ -71,6 +78,46 @@ class Mosaic3DModel(object):
 		'''
 
 		return self.model.forward(batch_dict)
+
+	def get_text_features(self, class_names=None):
+		'''
+		Computes normalized CLIP text embeddings for a list of class names,
+		using Mosaic3D's own CLIP text encoder and tokenizer.
+
+		Arg(s):
+			class_names : list[str]
+				class names to embed; defaults to self.class_names
+		Return(s):
+			torch.Tensor[float32] : [num_classes, embed_dim] normalized text embeddings
+		'''
+
+		if class_names is None:
+			class_names = self.class_names
+
+		prompted_names = [
+			'a {} in a scene'.format(name) if 'other' not in name else 'other'
+			for name in class_names
+		]
+
+		clip_encoder = self.model.clip_encoder.to(self.device)
+		hf_tokenizer = clip_encoder.text_tokenizer.tokenizer
+		context_length = clip_encoder.text_tokenizer.context_length
+
+		encoded = hf_tokenizer(
+			prompted_names,
+			return_tensors=None,
+			max_length=context_length,
+			padding='max_length',
+			truncation=True,
+		)
+		text_tokens = torch.tensor(
+			encoded['input_ids'], dtype=torch.long, device=self.device)
+
+		with torch.no_grad():
+			text_features = clip_encoder.encode_text(text_tokens).float()
+			text_features = torch.nn.functional.normalize(text_features, dim=-1)
+
+		return text_features
 
 	def parameters(self):
 		'''

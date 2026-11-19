@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.join('external_src', 'segmentation'))
 sys.path.insert(0, os.path.join('external_src', 'segmentation', 'pla'))
 sys.path.insert(0, os.path.join('external_src', 'segmentation', 'pla', 'pcseg'))
 
-from pcseg.models import build_vision_network
+from pcseg.models import build_vision_network, build_text_network, load_data_to_gpu
+from pcseg.models.text_networks import load_text_embedding_from_encoder
 import pcseg.config as config
 
 class _DatasetStub(object):
@@ -52,8 +53,25 @@ class PLAModel(object):
 
 		self.dataset_name = dataset_name
 
-		self.config = config.cfg_from_yaml_file(cfg_file, config.cfg)
+		orig_cwd = os.getcwd()
+		pla_tools_dir = os.path.join(orig_cwd, 'external_src', 'segmentation', 'pla', 'tools')
+		os.chdir(pla_tools_dir)
+		try:
+			self.config = config.cfg_from_yaml_file(cfg_file, config.cfg)
+		finally:
+			os.chdir(orig_cwd)
+	
+		self.config.TEXT_ENCODER.CATEGORY_NAMES = self.config.CLASS_NAMES
 
+		logger = logging.getLogger(__name__)
+
+		text_encoder = build_text_network(self.config.TEXT_ENCODER).to(device)
+		text_encoder = text_encoder.float()
+		text_embed = load_text_embedding_from_encoder(self.config.TEXT_ENCODER, text_encoder, logger)
+
+		self.config.MODEL.TASK_HEAD.TEXT_EMBED.CHANNEL = self.config.MODEL.ADAPTER.TEXT_DIM = text_embed.shape[1]
+		self.config.MODEL.TASK_HEAD.TEXT_EMBED.NUM_CLASS = text_embed.shape[0]
+		
 		dataset_stub = _DatasetStub(
 			class_names=self.config.CLASS_NAMES,
 			dataset_cfg=self.config.DATA_CONFIG)
@@ -81,7 +99,7 @@ class PLAModel(object):
 			ret_dict
 				model output
 		'''
-
+		load_data_to_gpu(batch_dict)
 		return self.model.forward(batch_dict)
 
 	def parameters(self):

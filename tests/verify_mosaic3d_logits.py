@@ -7,15 +7,10 @@ import torch
 import hydra
 from omegaconf import OmegaConf
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.dirname(SCRIPT_DIR)
-
+REPO_ROOT = os.getcwd()
 sys.path.insert(0, os.path.join(REPO_ROOT, 'src', 'segmentation'))
-sys.path.insert(0, os.path.join(REPO_ROOT, 'external_src', 'segmentation', 'mosaic3d'))
 
 from mosaic3d_model import Mosaic3DModel
-import src.utils.caption_utils as caption_utils
-from src.data.metadata.scannet import CLASS_LABELS_20
 from src.models.losses.clip_alignment_loss import CLIPAlignmentEval
 
 CFG_DIR = os.path.join(REPO_ROOT, 'external_src', 'segmentation', 'mosaic3d', 'configs')
@@ -39,9 +34,6 @@ print(f'[checkpoint] missing_keys: {restore_result.missing_keys}')
 print(f'[checkpoint] unexpected_keys: {restore_result.unexpected_keys}')
 assert not restore_result.missing_keys, 'checkpoint load left missing_keys'
 assert not restore_result.unexpected_keys, 'checkpoint load left unexpected_keys'
-
-lit_model = wrapper.model.to(device)
-lit_model.eval()
 
 # Load a real ScanNet validation scene
 OmegaConf.set_struct(wrapper.config, False)
@@ -77,28 +69,9 @@ with torch.no_grad():
 clip_feat = out_dict['clip_feat']
 print(f'[forward] clip_feat shape: {clip_feat.shape}')
 
-
 # Score against CLIP text embeddings of the 20 ScanNet classes
-class_names = list(CLASS_LABELS_20)
-prompted_names = [f"a {c} in a scene" if "other" not in c else "other" for c in class_names]
-
-clip_encoder = lit_model.clip_encoder.to(device)
-
-hf_tokenizer = clip_encoder.text_tokenizer.tokenizer
-context_length = clip_encoder.text_tokenizer.context_length
-
-encoded = hf_tokenizer(
-    prompted_names,
-    return_tensors=None,
-    max_length=context_length,
-    padding='max_length',
-    truncation=True,
-)
-text_tokens = torch.tensor(encoded['input_ids'], dtype=torch.long).to(device)
-
-with torch.no_grad():
-    text_features = clip_encoder.encode_text(text_tokens).float()
-    text_features = torch.nn.functional.normalize(text_features, dim=-1)
+class_names = wrapper.class_names
+text_features = wrapper.get_text_features()
 print(f'[text embeddings] shape: {text_features.shape}')
 
 # Score using Mosaic3D's own CLIPAlignmentEval.
@@ -137,5 +110,23 @@ print(f'predicted classes, first 20 points: {preds[:20].tolist()}')
 print(f'number of distinct predicted classes: {num_distinct_classes}')
 print(f'softmax probs for point 0: {probs_point0.tolist()}')
 print(f'sum of probs for point 0 (should be ~1.0): {prob_sum}')
+
+gt_segment = sample['segment']
+if not torch.is_tensor(gt_segment):
+    gt_segment = torch.as_tensor(gt_segment)
+gt_segment = gt_segment.to(device)
+
+valid_mask = gt_segment >= 0  # -1 marks ignore/unlabeled points, per the segment20.npy convention
+
+print('\n--- ground truth comparison ---')
+print('num valid (labeled) points:', valid_mask.sum().item(), '/', gt_segment.shape[0])
+
+correct = (preds[valid_mask] == gt_segment[valid_mask]).sum().item()
+total = valid_mask.sum().item()
+accuracy = correct / total if total > 0 else float('nan')
+print('per-point accuracy (pred == ground truth, labeled points only): {:.4f}'.format(accuracy))
+
+print('unique ground-truth classes present:', torch.unique(gt_segment[valid_mask]).tolist())
+print('unique predicted classes:', torch.unique(preds).tolist())
 
 print('\nALL CHECKS PASSED')

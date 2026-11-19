@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.join('external_src', 'segmentation', 'openscene', 'mo
 
 from disnet import DisNet
 from util import config
+from util.util import extract_text_feature
+from dataset.label_constants import SCANNET_LABELS_20
 
 class OpenSceneModel(object):
 	'''
@@ -32,6 +34,7 @@ class OpenSceneModel(object):
 		         device=torch.device('cuda')):
 		         
 		self.dataset_name = dataset_name
+		self.class_names = list(SCANNET_LABELS_20)
 
 		self.config = config.load_cfg_from_cfg_file(config_path)
 		self.model = DisNet(cfg=self.config)
@@ -161,3 +164,21 @@ class OpenSceneModel(object):
 		torch.save(
 			checkpoint,
 			model_checkpoint_path)
+			
+	def get_text_features(self, class_names=None):
+		'''
+		Computes CLIP text embeddings for the given class names
+		(defaults to this model's own class list)
+
+		Arg(s):
+			class_names : list[str] or None
+
+		Return(s):
+			torch.Tensor[float32]
+				text embedding per class
+		'''
+
+		if class_names is None:
+			class_names = self.class_names
+
+		return extract_text_feature(class_names, self.config)
