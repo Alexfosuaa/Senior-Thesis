@@ -2,19 +2,22 @@
 __pycache__/
 *.pyc
 
-# Conda env (lives on Bouchet)
-ycrc_conda/
+# Conda environments (ycrc_conda/envs on Bouchet)
+ycrc_conda
 
-# Data, teacher outputs, checkpoints, logs: too big for git, kept on Bouchet
-openscene/
-precomputed_logits/
-student_checkpoints/
-student_checkpoints_v2/
-checkpoints/
-logs/
+# Data and teacher checkpoints (see src/paths.py)
+data/
 
-# Safety net for large model and data files anywhere in the repo
+# Outputs
+outputs/*
+!outputs/runs/
+!outputs/weights/
+
+# Large model and data files anywhere in the repo
 *.pt
 *.pth
 *.ckpt
 *.out
+!outputs/weights/*.pt
+
+*.tmp
