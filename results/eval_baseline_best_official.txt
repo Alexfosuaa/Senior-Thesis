@@ -1,0 +1,3 @@
+[setup] device: cuda
+[data] val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}

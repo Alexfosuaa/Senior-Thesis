@@ -23,17 +23,21 @@ published numbers.
 
 ScanNet v2 validation (312 scenes), 20-class mIoU. Students are evaluated at
 the final epoch after BatchNorm recalibration on 300 fixed training scenes.
+Student rows are the mean of seeds 0 and 1, with the individual seeds in
+parentheses.
 
 | Model | Params | mIoU | Accuracy |
 |---|---|---|---|
 | RegionPLC (B15/N4) | ~11M | 59.89 | 85.49 |
 | Mosaic3D (spunet34c) | ~34M | 46.54 | 75.01 |
 | OpenScene 3D (5 passes) | 15.6M | 46.13 | 69.77 |
-| Student, agreement-gated KD, T = 4 | 6.2M | 45.14 | 76.98 |
-| Student, agreement-gated KD, T = 0.25 | 6.2M | 44.75 | 76.89 |
-| Student, labels only | 6.2M | 42.02 | 75.86 |
+| Student, agreement-gated KD, T = 4 | 6.2M | 44.93 (45.14, 44.72) | 77.03 |
+| Student, agreement-gated KD, T = 0.25 | 6.2M | 43.53 (42.58, 44.48) | 77.57 |
+| Student, labels only | 6.2M | 41.80 (42.02, 41.58) | 75.77 |
 
-Teacher parameter counts other than OpenScene's are approximate.
+Teacher parameter counts other than OpenScene's are approximate. The same
+configuration varies by up to about 2 mIoU points between seeds, so smaller
+single-seed differences in the logs should be read as inconclusive.
 
 ## Repository structure
 
@@ -139,12 +143,14 @@ automatically on first use.
    The per-class teacher weights (`outputs/weights/teacher_class_weights.pt`)
    are included in the repository.
 
-4. Train a student. The main configuration:
+4. Train a student. Agreement-gated distillation with per-class teacher
+   weights:
 
        python -u scripts/training/train_minkunet_student.py --run_name student_kd_agreement_e60 \
            --teacher_weights outputs/weights/teacher_class_weights.pt --agreement_gated_kd
 
-   Other runs differ only in flags:
+   The best configuration adds `--temperature 4`. Other runs differ only in
+   flags:
 
    | Run | Flags |
    |---|---|
