@@ -1,0 +1,86 @@
+[setup] device: cuda
+[data] val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}
+[checkpoint] student_kd_agreement_wide_s0_e60: epoch 53, val loss 0.7677, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] student_kd_agreement_wide_s1_e60: epoch 37, val loss 0.7743, BatchNorm recalibrated (33 layers, 300 train scenes)
+  50/312 scenes done
+  100/312 scenes done
+  150/312 scenes done
+  200/312 scenes done
+  250/312 scenes done
+  300/312 scenes done
+
+--- results (312 val scenes) ---
+model                               acc (20)  mIoU (20)  acc (19)  mIoU (19)
+student_kd_agreement_wide_s0_e60      0.7738     0.4242    0.7900     0.4417
+student_kd_agreement_wide_s1_e60      0.7768     0.4417    0.7899     0.4589
+pla                                   0.8549     0.5989    0.8957     0.6844
+openscene                             0.6977     0.4613    0.7254     0.5084
+mosaic3d                              0.7501     0.4654    0.7822     0.5136
+
+--- per-class IoU (20-class) ---
+class             student_kd_agreement_wide_s0_e60  student_kd_agreement_wide_s1_e60                               pla                         openscene                          mosaic3d
+wall                                        0.7034                            0.7129                            0.8326                            0.6260                            0.6264
+floor                                       0.9237                            0.9216                            0.9477                            0.7998                            0.8641
+cabinet                                     0.4153                            0.4275                            0.6349                            0.2812                            0.4459
+bed                                         0.2586                            0.1180                            0.7921                            0.7096                            0.7112
+chair                                       0.7531                            0.7856                            0.8698                            0.5240                            0.7272
+sofa                                        0.6431                            0.6304                            0.7382                            0.5134                            0.6080
+table                                       0.5275                            0.5357                            0.6991                            0.3726                            0.5945
+door                                        0.3873                            0.3470                            0.5985                            0.3811                            0.4474
+window                                      0.4326                            0.4339                            0.5979                            0.4947                            0.4617
+bookshelf                                   0.4918                            0.5716                            0.6066                            0.6279                            0.5581
+picture                                     0.1486                            0.1658                            0.3045                            0.1617                            0.2799
+counter                                     0.3834                            0.4757                            0.5827                            0.4254                            0.4495
+desk                                        0.2610                            0.1718                            0.4242                            0.2678                            0.4019
+curtain                                     0.1442                            0.1428                            0.7022                            0.6170                            0.5853
+refrigerator                                0.2937                            0.3251                            0.4452                            0.3685                            0.1727
+shower curtain                              0.1241                            0.1262                            0.6445                            0.3267                            0.3488
+toilet                                      0.5868                            0.6402                            0.1453                            0.6562                            0.1773
+sink                                        0.4696                            0.4926                            0.5739                            0.2340                            0.3288
+bathtub                                     0.2908                            0.5419                            0.8390                            0.7638                            0.4423
+otherfurniture                              0.2452                            0.2673                            0.0000                            0.0748                            0.0772
+
+--- desk ---
+  true points are predicted as:
+    student_kd_agreement_wide_s0_e60  desk 30%, table 24%, cabinet 16%, wall 16%
+    student_kd_agreement_wide_s1_e60  table 47%, desk 19%, otherfurniture 11%, wall 10%
+    pla                               desk 77%, table 11%, wall 4%, cabinet 3%
+    openscene                         desk 72%, cabinet 13%, otherfurniture 6%, table 5%
+    mosaic3d                          desk 81%, table 6%, cabinet 6%, bookshelf 3%
+  points predicted as this class are actually:
+    student_kd_agreement_wide_s0_e60  desk 69%, table 22%, bed 2%, cabinet 2%
+    student_kd_agreement_wide_s1_e60  desk 65%, table 18%, cabinet 5%, bed 5%
+
+--- curtain ---
+  true points are predicted as:
+    student_kd_agreement_wide_s0_e60  wall 57%, window 17%, curtain 15%, door 9%
+    student_kd_agreement_wide_s1_e60  wall 57%, window 22%, curtain 14%, door 3%
+    pla                               curtain 80%, wall 12%, window 6%, shower curtain 1%
+    openscene                         curtain 72%, window 15%, wall 5%, door 2%
+    mosaic3d                          curtain 71%, window 16%, wall 6%, shower curtain 3%
+  points predicted as this class are actually:
+    student_kd_agreement_wide_s0_e60  curtain 76%, shower curtain 12%, window 4%, wall 3%
+    student_kd_agreement_wide_s1_e60  curtain 91%, window 3%, wall 2%, door 2%
+
+--- shower curtain ---
+  true points are predicted as:
+    student_kd_agreement_wide_s0_e60  door 42%, wall 27%, shower curtain 12%, curtain 10%
+    student_kd_agreement_wide_s1_e60  wall 40%, door 40%, shower curtain 13%, otherfurniture 3%
+    pla                               shower curtain 71%, wall 15%, door 8%, curtain 5%
+    openscene                         shower curtain 51%, curtain 31%, door 16%, otherfurniture 1%
+    mosaic3d                          shower curtain 89%, door 9%, curtain 1%, bathtub 0%
+  points predicted as this class are actually:
+    student_kd_agreement_wide_s0_e60  shower curtain 95%, cabinet 2%, wall 1%, door 1%
+    student_kd_agreement_wide_s1_e60  shower curtain 98%, bathtub 1%, curtain 1%, wall 1%
+
+--- bed ---
+  true points are predicted as:
+    student_kd_agreement_wide_s0_e60  otherfurniture 35%, bed 26%, wall 23%, floor 5%
+    student_kd_agreement_wide_s1_e60  otherfurniture 52%, wall 16%, bed 12%, sofa 8%
+    pla                               bed 84%, floor 4%, bookshelf 3%, desk 3%
+    openscene                         bed 80%, cabinet 8%, otherfurniture 5%, floor 3%
+    mosaic3d                          bed 85%, floor 3%, door 3%, bookshelf 2%
+  points predicted as this class are actually:
+    student_kd_agreement_wide_s0_e60  bed 94%, otherfurniture 3%, sofa 2%, table 1%
+    student_kd_agreement_wide_s1_e60  bed 95%, sofa 3%, table 1%, floor 1%

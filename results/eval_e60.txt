@@ -1,0 +1,212 @@
+[setup] device: cuda
+[data] val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}
+[checkpoint] gt_e20: epoch 19, val loss 1.1462, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] kd_e20: epoch 19, val loss 0.9025, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] gt_e60: epoch 59, val loss 1.3077, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] kd_e60: epoch 59, val loss 0.8455, BatchNorm recalibrated (33 layers, 300 train scenes)
+  50/312 scenes done
+  100/312 scenes done
+  150/312 scenes done
+  200/312 scenes done
+  250/312 scenes done
+  300/312 scenes done
+
+--- results (all on the same 312 val scenes) ---
+model             acc (20)  mIoU (20)  acc (19)  mIoU (19)
+gt_e20              0.7434     0.4145    0.7612     0.4359
+kd_e20              0.7421     0.3678    0.7626     0.3872
+gt_e60              0.7571     0.4200    0.7691     0.4335
+kd_e60              0.7693     0.4148    0.7843     0.4308
+pla                 0.8549     0.5989    0.8957     0.6844
+openscene           0.6977     0.4613    0.7254     0.5084
+mosaic3d            0.7501     0.4654    0.7822     0.5136
+
+--- per-class IoU (20-class) ---
+class                 gt_e20      kd_e20      gt_e60      kd_e60         pla   openscene    mosaic3d
+wall                  0.6633      0.6789      0.6896      0.7036      0.8326      0.6260      0.6264
+floor                 0.9246      0.9262      0.9264      0.9270      0.9477      0.7998      0.8641
+cabinet               0.3805      0.3817      0.4158      0.4065      0.6349      0.2812      0.4459
+bed                   0.3990      0.0575      0.0914      0.1690      0.7921      0.7096      0.7112
+chair                 0.6951      0.6990      0.7190      0.7396      0.8698      0.5240      0.7272
+sofa                  0.5129      0.5021      0.5707      0.6014      0.7382      0.5134      0.6080
+table                 0.4751      0.4498      0.4719      0.5247      0.6991      0.3726      0.5945
+door                  0.2815      0.2883      0.3241      0.3592      0.5985      0.3811      0.4474
+window                0.3714      0.3680      0.3951      0.4101      0.5979      0.4947      0.4617
+bookshelf             0.5102      0.5623      0.4363      0.5428      0.6066      0.6279      0.5581
+picture               0.1507      0.1251      0.1434      0.1333      0.3045      0.1617      0.2799
+counter               0.3325      0.3855      0.3211      0.3999      0.5827      0.4254      0.4495
+desk                  0.2788      0.1207      0.2843      0.1727      0.4242      0.2678      0.4019
+curtain               0.1241      0.1653      0.2198      0.1411      0.7022      0.6170      0.5853
+refrigerator          0.2687      0.1801      0.2493      0.2387      0.4452      0.3685      0.1727
+shower curtain        0.1040      0.0221      0.1756      0.0278      0.6445      0.3267      0.3488
+toilet                0.6427      0.4905      0.7220      0.7201      0.1453      0.6562      0.1773
+sink                  0.4246      0.4498      0.4221      0.5125      0.5739      0.2340      0.3288
+bathtub               0.5079      0.3028      0.5405      0.2953      0.8390      0.7638      0.4423
+otherfurniture        0.2430      0.1999      0.2815      0.2711      0.0000      0.0748      0.0772
+
+--- desk ---
+  true points are predicted as:
+    gt_e20          desk 38%, table 34%, wall 8%, cabinet 7%
+    kd_e20          table 49%, cabinet 15%, desk 14%, wall 9%
+    gt_e60          table 40%, desk 34%, wall 9%, cabinet 6%
+    kd_e60          table 45%, desk 19%, cabinet 16%, wall 11%
+    pla             desk 77%, table 11%, wall 4%, cabinet 3%
+    openscene       desk 72%, cabinet 13%, otherfurniture 6%, table 5%
+    mosaic3d        desk 81%, table 6%, cabinet 6%, bookshelf 3%
+  points predicted as this class are actually:
+    gt_e20          desk 52%, table 19%, wall 6%, cabinet 5%
+    kd_e20          desk 46%, table 25%, wall 6%, cabinet 5%
+    gt_e60          desk 62%, table 18%, bed 4%, cabinet 4%
+    kd_e60          desk 70%, table 10%, cabinet 6%, wall 3%
+
+--- curtain ---
+  true points are predicted as:
+    gt_e20          wall 41%, window 22%, door 21%, curtain 13%
+    kd_e20          wall 45%, window 23%, curtain 18%, door 13%
+    gt_e60          wall 42%, curtain 25%, window 23%, door 8%
+    kd_e60          wall 53%, window 16%, door 15%, curtain 15%
+    pla             curtain 80%, wall 12%, window 6%, shower curtain 1%
+    openscene       curtain 72%, window 15%, wall 5%, door 2%
+    mosaic3d        curtain 71%, window 16%, wall 6%, shower curtain 3%
+  points predicted as this class are actually:
+    gt_e20          curtain 71%, wall 15%, window 6%, door 3%
+    kd_e20          curtain 70%, wall 10%, window 6%, door 5%
+    gt_e60          curtain 67%, wall 10%, window 9%, cabinet 6%
+    kd_e60          curtain 79%, shower curtain 9%, window 7%, door 2%
+
+--- shower curtain ---
+  true points are predicted as:
+    gt_e20          door 52%, wall 27%, shower curtain 11%, window 6%
+    kd_e20          door 54%, wall 39%, curtain 3%, shower curtain 2%
+    gt_e60          door 45%, wall 28%, shower curtain 18%, otherfurniture 2%
+    kd_e60          door 45%, wall 42%, curtain 7%, shower curtain 3%
+    pla             shower curtain 71%, wall 15%, door 8%, curtain 5%
+    openscene       shower curtain 51%, curtain 31%, door 16%, otherfurniture 1%
+    mosaic3d        shower curtain 89%, door 9%, curtain 1%, bathtub 0%
+  points predicted as this class are actually:
+    gt_e20          shower curtain 70%, curtain 9%, bathtub 8%, wall 7%
+    kd_e20          shower curtain 81%, bathtub 7%, curtain 5%, window 3%
+    gt_e60          shower curtain 81%, curtain 10%, wall 5%, bathtub 3%
+    kd_e60          shower curtain 87%, curtain 9%, bathtub 4%, picture 0%
+
+--- bed ---
+  true points are predicted as:
+    gt_e20          bed 48%, wall 13%, otherfurniture 11%, table 8%
+    kd_e20          otherfurniture 30%, table 26%, wall 19%, sofa 7%
+    gt_e60          otherfurniture 32%, wall 23%, table 12%, sofa 10%
+    kd_e60          otherfurniture 44%, bed 17%, wall 17%, sofa 6%
+    pla             bed 84%, floor 4%, bookshelf 3%, desk 3%
+    openscene       bed 80%, cabinet 8%, otherfurniture 5%, floor 3%
+    mosaic3d        bed 85%, floor 3%, door 3%, bookshelf 2%
+  points predicted as this class are actually:
+    gt_e20          bed 70%, table 8%, sofa 6%, otherfurniture 5%
+    kd_e20          bed 91%, sofa 2%, table 2%, otherfurniture 1%
+    gt_e60          bed 86%, floor 5%, otherfurniture 3%, sofa 2%
+    kd_e60          bed 94%, sofa 2%, otherfurniture 2%, floor 1%
+[setup] device: cuda
+[data] val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}
+[checkpoint] gt_e20: epoch 19, val loss 1.1462, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] kd_e20: epoch 19, val loss 0.9025, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] gt_e60: epoch 59, val loss 1.3077, BatchNorm recalibrated (33 layers, 300 train scenes)
+[checkpoint] kd_e60: epoch 59, val loss 0.8455, BatchNorm recalibrated (33 layers, 300 train scenes)
+  50/312 scenes done
+  100/312 scenes done
+  150/312 scenes done
+  200/312 scenes done
+  250/312 scenes done
+  300/312 scenes done
+
+--- results (all on the same 312 val scenes) ---
+model             acc (20)  mIoU (20)  acc (19)  mIoU (19)
+gt_e20              0.7434     0.4145    0.7612     0.4359
+kd_e20              0.7421     0.3678    0.7626     0.3872
+gt_e60              0.7571     0.4200    0.7691     0.4335
+kd_e60              0.7693     0.4148    0.7843     0.4308
+pla                 0.8549     0.5989    0.8957     0.6844
+openscene           0.6977     0.4613    0.7254     0.5084
+mosaic3d            0.7501     0.4654    0.7822     0.5136
+
+--- per-class IoU (20-class) ---
+class                 gt_e20      kd_e20      gt_e60      kd_e60         pla   openscene    mosaic3d
+wall                  0.6633      0.6789      0.6896      0.7036      0.8326      0.6260      0.6264
+floor                 0.9246      0.9262      0.9264      0.9270      0.9477      0.7998      0.8641
+cabinet               0.3805      0.3817      0.4158      0.4066      0.6349      0.2812      0.4459
+bed                   0.3990      0.0575      0.0914      0.1690      0.7921      0.7096      0.7112
+chair                 0.6951      0.6990      0.7190      0.7396      0.8698      0.5240      0.7272
+sofa                  0.5129      0.5021      0.5708      0.6014      0.7382      0.5134      0.6080
+table                 0.4751      0.4498      0.4719      0.5247      0.6991      0.3726      0.5945
+door                  0.2815      0.2883      0.3241      0.3592      0.5985      0.3811      0.4474
+window                0.3714      0.3680      0.3951      0.4101      0.5979      0.4947      0.4617
+bookshelf             0.5102      0.5623      0.4364      0.5428      0.6066      0.6279      0.5581
+picture               0.1507      0.1252      0.1434      0.1333      0.3045      0.1617      0.2799
+counter               0.3324      0.3855      0.3211      0.3999      0.5827      0.4254      0.4495
+desk                  0.2788      0.1207      0.2844      0.1727      0.4242      0.2678      0.4019
+curtain               0.1241      0.1653      0.2198      0.1411      0.7022      0.6170      0.5853
+refrigerator          0.2687      0.1801      0.2493      0.2387      0.4452      0.3685      0.1727
+shower curtain        0.1040      0.0221      0.1756      0.0278      0.6445      0.3267      0.3488
+toilet                0.6427      0.4905      0.7220      0.7201      0.1453      0.6562      0.1773
+sink                  0.4246      0.4498      0.4222      0.5125      0.5739      0.2340      0.3288
+bathtub               0.5079      0.3028      0.5406      0.2954      0.8390      0.7638      0.4423
+otherfurniture        0.2430      0.1999      0.2815      0.2711      0.0000      0.0748      0.0772
+
+--- desk ---
+  true points are predicted as:
+    gt_e20          desk 38%, table 34%, wall 8%, cabinet 7%
+    kd_e20          table 49%, cabinet 15%, desk 14%, wall 9%
+    gt_e60          table 40%, desk 34%, wall 9%, cabinet 6%
+    kd_e60          table 45%, desk 19%, cabinet 16%, wall 11%
+    pla             desk 77%, table 11%, wall 4%, cabinet 3%
+    openscene       desk 72%, cabinet 13%, otherfurniture 6%, table 5%
+    mosaic3d        desk 81%, table 6%, cabinet 6%, bookshelf 3%
+  points predicted as this class are actually:
+    gt_e20          desk 52%, table 19%, wall 6%, cabinet 5%
+    kd_e20          desk 46%, table 25%, wall 6%, cabinet 5%
+    gt_e60          desk 62%, table 18%, bed 4%, cabinet 4%
+    kd_e60          desk 70%, table 10%, cabinet 6%, wall 3%
+
+--- curtain ---
+  true points are predicted as:
+    gt_e20          wall 41%, window 22%, door 21%, curtain 13%
+    kd_e20          wall 45%, window 23%, curtain 18%, door 13%
+    gt_e60          wall 42%, curtain 25%, window 23%, door 8%
+    kd_e60          wall 53%, window 16%, door 15%, curtain 15%
+    pla             curtain 80%, wall 12%, window 6%, shower curtain 1%
+    openscene       curtain 72%, window 15%, wall 5%, door 2%
+    mosaic3d        curtain 71%, window 16%, wall 6%, shower curtain 3%
+  points predicted as this class are actually:
+    gt_e20          curtain 71%, wall 15%, window 6%, door 3%
+    kd_e20          curtain 70%, wall 10%, window 6%, door 5%
+    gt_e60          curtain 67%, wall 10%, window 9%, cabinet 6%
+    kd_e60          curtain 79%, shower curtain 9%, window 7%, door 2%
+
+--- shower curtain ---
+  true points are predicted as:
+    gt_e20          door 52%, wall 27%, shower curtain 11%, window 6%
+    kd_e20          door 54%, wall 39%, curtain 3%, shower curtain 2%
+    gt_e60          door 45%, wall 28%, shower curtain 18%, otherfurniture 2%
+    kd_e60          door 45%, wall 42%, curtain 7%, shower curtain 3%
+    pla             shower curtain 71%, wall 15%, door 8%, curtain 5%
+    openscene       shower curtain 51%, curtain 31%, door 16%, otherfurniture 1%
+    mosaic3d        shower curtain 89%, door 9%, curtain 1%, bathtub 0%
+  points predicted as this class are actually:
+    gt_e20          shower curtain 70%, curtain 9%, bathtub 8%, wall 7%
+    kd_e20          shower curtain 81%, bathtub 7%, curtain 5%, window 3%
+    gt_e60          shower curtain 81%, curtain 10%, wall 5%, bathtub 3%
+    kd_e60          shower curtain 87%, curtain 9%, bathtub 4%, picture 0%
+
+--- bed ---
+  true points are predicted as:
+    gt_e20          bed 48%, wall 13%, otherfurniture 11%, table 8%
+    kd_e20          otherfurniture 30%, table 26%, wall 19%, sofa 7%
+    gt_e60          otherfurniture 32%, wall 23%, table 12%, sofa 10%
+    kd_e60          otherfurniture 44%, bed 17%, wall 17%, sofa 6%
+    pla             bed 84%, floor 4%, bookshelf 3%, desk 3%
+    openscene       bed 80%, cabinet 8%, otherfurniture 5%, floor 3%
+    mosaic3d        bed 85%, floor 3%, door 3%, bookshelf 2%
+  points predicted as this class are actually:
+    gt_e20          bed 70%, table 8%, sofa 6%, otherfurniture 5%
+    kd_e20          bed 91%, sofa 2%, table 2%, otherfurniture 1%
+    gt_e60          bed 86%, floor 5%, otherfurniture 3%, sofa 2%
+    kd_e60          bed 94%, sofa 2%, otherfurniture 2%, floor 1%

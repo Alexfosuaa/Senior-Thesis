@@ -1,0 +1,38 @@
+[checkpoint] full_resunet_w22_s0_e60/latest.pt architecture=resunet epoch=59
+[checkpoint] originally selected mIoU=0.4482039511203766
+[BN] recalibrating 38 layers on 300 fixed TRAIN scenes
+  BN: 100/300
+  BN: 200/300
+  BN: 300/300
+  validation: 50/312
+  validation: 100/312
+  validation: 150/312
+  validation: 200/312
+  validation: 250/312
+  validation: 300/312
+
+--- FULL VALIDATION: 312 SCENES ---
+Params: 6168206
+Accuracy20=0.7710 mIoU20=0.4173
+Accuracy19=0.7859 mIoU19=0.4324
+wall               0.7023
+floor              0.9287
+cabinet            0.4076
+bed                0.1497
+chair              0.7774
+sofa               0.6058
+table              0.5466
+door               0.3714
+window             0.4098
+bookshelf          0.4443
+picture            0.1502
+counter            0.3229
+desk               0.3373
+curtain            0.0066
+refrigerator       0.3243
+shower curtain     0.1215
+toilet             0.6529
+sink               0.4508
+bathtub            0.3800
+otherfurniture     0.2554
+EVALUATION COMPLETE

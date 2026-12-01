@@ -1,0 +1,6 @@
+student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60 | epoch 59 | 6,200,608 parameters
+BN calibration 100/300
+BN calibration 200/300
+BN calibration 300/300
+RESULT | starting lr=0.0005 | mIoU20=44.38% | Accuracy20=78.01%
+Difference from lr=0.001 | mIoU -0.37 points | accuracy +1.12 points

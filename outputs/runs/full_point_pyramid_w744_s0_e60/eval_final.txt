@@ -1,0 +1,35 @@
+[checkpoint] full_point_pyramid_w744_s0_e60/latest.pt architecture=point_pyramid epoch=59
+[checkpoint] originally selected mIoU=0.29006171226501465
+[BN] skipped: pure-PyTorch point student uses LayerNorm (no running stats)
+  validation: 50/312
+  validation: 100/312
+  validation: 150/312
+  validation: 200/312
+  validation: 250/312
+  validation: 300/312
+
+--- FULL VALIDATION: 312 SCENES ---
+Params: 7793420
+Accuracy20=0.6581 mIoU20=0.2901
+Accuracy19=0.6802 mIoU19=0.3105
+wall               0.5907
+floor              0.9017
+cabinet            0.1671
+bed                0.3882
+chair              0.4604
+sofa               0.1990
+table              0.2976
+door               0.1840
+window             0.2844
+bookshelf          0.3382
+picture            0.0644
+counter            0.2692
+desk               0.2496
+curtain            0.1167
+refrigerator       0.1190
+shower curtain     0.1215
+toilet             0.3128
+sink               0.1999
+bathtub            0.4095
+otherfurniture     0.1271
+EVALUATION COMPLETE

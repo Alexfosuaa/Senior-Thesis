@@ -1,159 +1,188 @@
-# Point Cloud Semantic Segmentation via Knowledge Distillation
+# Distilling Open-Vocabulary 3D Teachers into a Compact Point Cloud Segmentation Model
 
-CS Senior Thesis — Yale University
+CS Senior Thesis, Yale University (CPSC 4900, Fall 2026)
 Author: Alexandra Owusu
 Advisor: Alex Wong
-Course: CPSC 4900
 
 ## Overview
 
-This project builds a smaller ("student") point cloud semantic segmentation
-model via knowledge distillation from larger, open-vocabulary 3D scene
-understanding models ("teachers"). Performance is evaluated using mIoU.
+A 6.2M-parameter sparse-convolutional student is trained for ScanNet v2
+semantic segmentation from ground-truth labels and the combined per-point
+predictions of three open-vocabulary 3D teachers:
 
-Teacher models currently integrated:
-- [OpenScene](https://github.com/pengsongyou/openscene)
-- [PLA](https://github.com/CVMI-Lab/PLA)
-- [Mosaic3D](https://github.com/NVlabs/Mosaic3D)
+- [OpenScene](https://github.com/pengsongyou/openscene) (3D distilled model)
+- [RegionPLC](https://arxiv.org/abs/2304.00962) (B15/N4 checkpoint, run through the [PLA](https://github.com/CVMI-Lab/PLA) codebase)
+- [Mosaic3D](https://github.com/NVlabs/Mosaic3D) (spunet34c)
 
-Dataset: [ScanNet](http://www.scan-net.org/) (official access obtained).
+Teacher outputs are standardized per point, weighted per class by each
+teacher's training-set IoU, and distilled with a KL term alongside
+class-weighted cross-entropy. Each teacher was first reproduced against its
+published numbers.
 
-## Repository Structure
-├── src/
-│ └── segmentation/ # Wrapper code for each teacher model
-│ ├── openscene_model.py
-│ ├── pla_model.py
-│ ├── mosaic3d_model.py
-│ └── template_model.py
-├── external_src/
-│ └── segmentation/ # Original teacher codebases (git submodules)
-│ ├── openscene/
-│ ├── pla/
-│ └── mosaic3d/
-├── tests/
-│ ├── verify_openscene_logits.py # Confirms OpenScene's wrapper forward pass,
-│ │ # combined with text-feature scoring, produces
-│ │ # correctly shaped per-point logits on real
-│ │ # ScanNet data
-│ └── verify_mosaic3d_logits.py # Same check for the Mosaic3D wrapper
-└── .gitignore
+## Results
 
+ScanNet v2 validation (312 scenes), 20-class mIoU. Students are evaluated at
+the final epoch after BatchNorm recalibration on 300 fixed training scenes.
+
+| Model | Params | mIoU | Accuracy |
+|---|---|---|---|
+| RegionPLC (B15/N4) | ~11M | 59.89 | 85.49 |
+| Mosaic3D (spunet34c) | ~34M | 46.54 | 75.01 |
+| OpenScene 3D (5 passes) | 15.6M | 46.13 | 69.77 |
+| Student, agreement-gated KD, T = 4 | 6.2M | 45.14 | 76.98 |
+| Student, agreement-gated KD, T = 0.25 | 6.2M | 44.75 | 76.89 |
+| Student, labels only | 6.2M | 42.02 | 75.86 |
+
+Teacher parameter counts other than OpenScene's are approximate.
+
+## Repository structure
+
+    src/
+      paths.py                   all filesystem paths
+      segmentation/              wrappers around each teacher codebase
+      student/                   student networks and the voxelized forward pass
+      losses/                    distillation loss
+      datasets/                  scene loader and augmentation
+    scripts/
+      data/                      RegionPLC input preprocessing
+      teachers/                  precompute teacher logits
+      training/                  train students (ablations/: launchers as run)
+      evaluation/                evaluation and teacher reproduction checks
+    tests/                       manual checks on real scenes (GPU and data required)
+    results/                     logs and evaluation output behind the thesis numbers
+    envs/                        conda environment files
+    external_src/segmentation/   teacher codebases (git submodules)
 
 The `external_src/segmentation/*` folders are git submodules pinned to the
-exact commit of each original codebase this project was built and verified
-against. Each wrapper in `src/segmentation/` loads the corresponding
-submodule and exposes a consistent interface (primarily `forward()`) for
-use in the distillation pipeline.
+exact commit of each original codebase. Each wrapper in `src/segmentation/`
+loads its submodule and exposes the same interface (`forward()`).
 
-Both OpenScene and Mosaic3D use the identical 20-class ScanNet label set, in
-the identical order (confirmed directly against each codebase's own label
-constants), so their per-class logits index consistently against each other
-for the student model — no remapping needed.
+All three teachers use the 20-class ScanNet label set in the same order, so
+their per-class logits line up without remapping. In code and folder names,
+`pla` refers to the RegionPLC checkpoint.
 
 ## Setup
 
-### Clone with submodules
+    git clone --recurse-submodules https://github.com/Alexfosuaa/Senior-Thesis
 
-```bash
-git clone --recurse-submodules https://github.com/Alexfosuaa/Senior-Thesis
-```
+If already cloned without submodules: `git submodule update --init --recursive`.
 
-If you already cloned without `--recurse-submodules`, run:
+The code was run on Yale's Bouchet cluster (A40 GPUs). Each teacher has its
+own conda environment, kept under `ycrc_conda/envs/` outside version control;
+`envs/*.yml` lists each one. Student training and evaluation use `openscene`.
 
-```bash
-git submodule update --init --recursive
-```
+| Environment | Used for | PyTorch | Sparse convolution |
+|---|---|---|---|
+| `openscene` | OpenScene teacher, student training and evaluation | 1.7.1 (CUDA 11.0) | MinkowskiEngine 0.5.4 |
+| `pla` | RegionPLC teacher | 1.8.1 (CUDA 11.1) | spconv 2.1.25 |
+| `mosaic3d` | Mosaic3D teacher | 2.2.2 (CUDA 12.1) | spconv 2.3.6 |
 
-### Environment
+    module load miniconda
+    conda activate openscene   # or: pla, mosaic3d for those teachers' scripts
 
-Each teacher model uses its own conda environment on the HPC cluster
-(environments kept outside version control under `ycrc_conda/`, see
-`.gitignore`):
+The CUDA builds of PyTorch, MinkowskiEngine and spconv may need to be
+installed separately, following each teacher's own instructions.
 
-```bash
-module load miniconda
-conda activate openscene   # or: pla, mosaic3d
-```
+## Data and checkpoints
 
-### Dataset
+Paths are defined in `src/paths.py` and resolve inside the repository by
+default. Set `THESIS_DATA_ROOT` or `THESIS_OUTPUT_ROOT` to keep data or
+outputs elsewhere.
+
+    data/
+      scannet_3d/               OpenScene's preprocessed ScanNet (scripts/download_dataset.sh in OpenScene)
+      scannet_raw/              official ScanNet v2 scans
+      pla_scannet_pointgroup/   RegionPLC inputs, from scripts/data/preprocess_pla_scannet.py
+      mosaic3d_scannet/         Mosaic3D inputs
+      checkpoints/              b15_707.pth (RegionPLC), spunet34c.ckpt (Mosaic3D)
+    outputs/
+      precomputed_logits/       teacher outputs, one file per scene
+      runs/                     student checkpoints and training/evaluation logs, one directory per run
+      weights/                  class weights and per-class teacher weights
 
 ScanNet access requires agreeing to the official
-[Terms of Use](http://kaldir.vc.cit.tum.de/scannet/ScanNet_TOS.pdf) and
-emailing it to scannet@googlegroups.com. Each teacher model expects its
-own specific preprocessed format:
+[Terms of Use](http://kaldir.vc.cit.tum.de/scannet/ScanNet_TOS.pdf).
+Each teacher expects its own format:
 
-- **OpenScene**: preprocessed release downloaded via
-  `scripts/download_dataset.sh` in the OpenScene submodule, split into
-  `scannet_3d/{train,val}` (`.pth` files: coords, colors, labels) and
-  `scannet_2d/<scene>/` (fused 2D features). Downloaded and verified.
-- **PLA**: preprocessed `.pth` files + caption/text-embedding data; see
-  `external_src/segmentation/pla/docs/DATASET.md`. **Blocked**: the
-  required SharePoint download link is dead (404), a known, unresolved
-  issue upstream ([CVMI-Lab/PLA#63](https://github.com/CVMI-Lab/PLA/issues/63)).
-  Deferred; may fall back to raw ScanNet + PointGroup preprocessing.
-- **Mosaic3D**: geometry/labels from
-  [Pointcept/scannet-compressed](https://huggingface.co/datasets/Pointcept/scannet-compressed)
-  merged with caption/point_indices annotations from
-  [Mosaic3D on Hugging Face](https://huggingface.co/datasets/junhalee/Mosaic3D),
-  into flat per-scene folders under `data/scannet/<scene_name>/`. Downloaded
-  and verified: 1,513 train/val scenes fully populated with all 12 expected
-  files; the 100 official ScanNet test-split scenes correctly contain only
-  raw geometry (no public labels, by ScanNet's own design).
+- **OpenScene**: the preprocessed release from OpenScene's
+  `scripts/download_dataset.sh` (`scannet_3d/{train,val}`: coords, colors,
+  labels). This copy also provides the ground truth for every evaluation.
+- **RegionPLC**: PLA's preprocessed data is behind a dead link
+  ([CVMI-Lab/PLA#63](https://github.com/CVMI-Lab/PLA/issues/63)), so the
+  scenes are rebuilt from raw ScanNet with a port of PointGroup's
+  preprocessing (`scripts/data/preprocess_pla_scannet.py`). Its output matches
+  OpenScene's points and labels on every scene. The checkpoint is
+  `b15_707.pth` from [jihanyang/RegionPLC](https://huggingface.co/jihanyang/RegionPLC).
+- **Mosaic3D**: geometry and labels from
+  [Pointcept/scannet-compressed](https://huggingface.co/datasets/Pointcept/scannet-compressed),
+  with annotations from [junhalee/Mosaic3D](https://huggingface.co/datasets/junhalee/Mosaic3D).
+  The checkpoint is `spunet34c.ckpt`, linked from the Mosaic3D README.
 
-## Usage
+The OpenScene checkpoint (`scannet_openseg.pth.tar`) is downloaded
+automatically on first use.
 
-Example: running the OpenScene wrapper's forward pass on a loaded point
-cloud (see `tests/verify_openscene_logits.py` for the full worked example,
-including voxelization and converting the output into per-class logits):
+## Reproducing the results
 
-```python
-import sys, os
-sys.path.insert(0, 'src/segmentation')
-from openscene_model import OpenSceneModel
+1. Teacher logits (each in its teacher's environment):
 
-model = OpenSceneModel(
-    dataset_name='scannet',
-    config_path='external_src/segmentation/openscene/config/scannet/ours_openseg.yaml',
-    model_restore_path=None,  # or path to a pretrained checkpoint
-)
+       python scripts/teachers/precompute_openscene_logits.py --repeats 1
+       python scripts/teachers/precompute_openscene_logits.py --repeats 5
+       python scripts/data/preprocess_pla_scannet.py
+       python scripts/teachers/precompute_pla_logits.py
+       python scripts/teachers/precompute_mosaic3d_logits.py
 
-# sinput: a MinkowskiEngine.SparseTensor built from voxelized point coordinates
-point_features = model.forward(sinput)  # -> [N_voxels, 768] per-point embeddings
-```
+2. Teacher reproduction against the published numbers:
 
-Example: running the Mosaic3D wrapper's forward pass (see
-`tests/verify_mosaic3d_logits.py` for the full worked example, including
-building a real batch from the dataset and converting the output into
-per-class logits):
+       python scripts/evaluation/verify_published_numbers.py
 
-```python
-import sys, os
-sys.path.insert(0, 'src/segmentation')
-from mosaic3d_model import Mosaic3DModel
+3. Class weights: `python scripts/training/compute_class_weights.py`.
+   The per-class teacher weights (`outputs/weights/teacher_class_weights.pt`)
+   are included in the repository.
 
-model = Mosaic3DModel(
-    dataset_name='scannet',
-    cfg_file='external_src/segmentation/mosaic3d/configs',
-    model_restore_path=None,  # or path to a pretrained checkpoint
-)
+4. Train a student. The main configuration:
 
-# batch: a Pointcept-style batch dict (coord, feat, offset, condition, ...)
-out_dict = model.forward(batch)
-clip_feat = out_dict['clip_feat']  # -> [N_points, 768] per-point embeddings
-```
+       python -u scripts/training/train_minkunet_student.py --run_name student_kd_agreement_e60 \
+           --teacher_weights outputs/weights/teacher_class_weights.pt --agreement_gated_kd
 
-## Status
+   Other runs differ only in flags:
 
-- [x] OpenScene wrapper
-- [x] PLA wrapper
-- [x] Mosaic3D wrapper
-- [x] OpenScene dataset downloaded and verified
-- [ ] PLA dataset downloaded and verified (blocked — dead upstream link, see Dataset section)
-- [x] Mosaic3D dataset downloaded and verified
-- [x] OpenScene output verification (wrapper's forward pass + text-feature scoring
-      produces correctly shaped, per-point logits on real ScanNet data — see
-      `tests/verify_openscene_logits.py`)
-- [ ] PLA output verification
-- [x] Mosaic3D output verification (wrapper's forward pass + CLIP text-feature
-      scoring produces correctly shaped, per-point logits on real ScanNet data — see
-      `tests/verify_mosaic3d_logits.py`)
+   | Run | Flags |
+   |---|---|
+   | labels only | `--alpha 1.0` |
+   | teachers only | `--alpha 0` |
+   | equal teacher weighting | omit `--teacher_weights` |
+   | T = 4 | `--temperature 4` |
+   | Hinton-style KD | `--temperature 4 --hinton_kd` |
+   | wider student | `--width_mult 1.125` |
+   | learning rate | `--lr 5e-4` |
+   | 20 / 30 epochs | `--epochs 20` / `--epochs 30` |
+   | second seed | `--seed 1` |
+
+   Alternative architectures:
+
+       python -u scripts/training/train_alt_students.py --arch resunet --width 22 \
+           --run_name full_resunet_w22_s0_e60 --agreement_gated_kd \
+           --teacher_weights outputs/weights/teacher_class_weights.pt
+
+5. Evaluate:
+
+       python scripts/evaluation/evaluate_all.py --runs student_kd_agreement_e60
+       python scripts/evaluation/eval_alt_students.py --run_name full_resunet_w22_s0_e60
+       python scripts/evaluation/score_train_val.py --run_name <run> --checkpoints 'epoch_*.pt'
+
+## Using a teacher wrapper
+
+    import sys
+    sys.path.insert(0, 'src/segmentation')
+    from openscene_model import OpenSceneModel
+
+    model = OpenSceneModel(
+        dataset_name='scannet',
+        config_path='external_src/segmentation/openscene/config/scannet/ours_openseg_pretrained.yaml',
+        model_restore_path=None,
+    )
+    # sinput: MinkowskiEngine.SparseTensor from voxelized coordinates
+    point_features = model.forward(sinput)   # [N_voxels, 768]
+
+`scripts/teachers/` shows the full pipeline from scene to per-class logits
+for each teacher.

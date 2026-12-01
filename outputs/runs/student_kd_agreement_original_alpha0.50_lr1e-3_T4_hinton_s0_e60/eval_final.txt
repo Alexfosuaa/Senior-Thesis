@@ -1,0 +1,4 @@
+BN calibration 100/300
+BN calibration 200/300
+BN calibration 300/300
+RESULT | T=4 | starting lr=0.001 | epoch 59 | mIoU20=45.18% | Accuracy20=77.68%

@@ -1,0 +1,30 @@
+Epoch 31 | best.pt
+  BN calibration 100/300
+  BN calibration 200/300
+  BN calibration 300/300
+  train: 200/1201
+  train: 400/1201
+  train: 600/1201
+  train: 800/1201
+  train: 1000/1201
+  train: 1200/1201
+  train | mIoU20=53.09% | Accuracy20=80.57%
+  val: 200/312
+  val | mIoU20=46.03% | Accuracy20=77.72%
+Epoch 59 | latest.pt
+  BN calibration 100/300
+  BN calibration 200/300
+  BN calibration 300/300
+  train: 200/1201
+  train: 400/1201
+  train: 600/1201
+  train: 800/1201
+  train: 1000/1201
+  train: 1200/1201
+  train | mIoU20=52.39% | Accuracy20=81.13%
+  val: 200/312
+  val | mIoU20=44.38% | Accuracy20=78.01%
+CHANGE FROM EPOCH 31 TO 59
+Training mIoU20:   -0.70 points
+Validation mIoU20: -1.65 points
+Train-val gap:     +0.95 points

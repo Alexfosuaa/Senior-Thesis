@@ -1,0 +1,6 @@
+BN calibration 100/300
+BN calibration 200/300
+BN calibration 300/300
+Epoch 31, recalibrated | mIoU20=46.03% | Accuracy20=77.72%
+Epoch 59, prior evaluation | mIoU20=44.38% | Accuracy20=78.01%
+Change from epoch 31 to 59 | mIoU -1.65 points | accuracy +0.29 points

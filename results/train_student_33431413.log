@@ -1,0 +1,2 @@
+/var/spool/slurmd/job33431413/slurm_script: line 9: activate: No such file or directory
+python3: can't open file '/nfs/roberts/scratch/cpsc4900/cpsc4900_afo6/scripts/train_minkunet_student.py': [Errno 2] No such file or directory

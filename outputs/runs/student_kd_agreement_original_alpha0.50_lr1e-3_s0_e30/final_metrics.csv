@@ -1,0 +1,2 @@
+starting_lr,epoch,val_mIoU20_pct,val_accuracy20_pct
+0.001,29,40.937635,75.507055

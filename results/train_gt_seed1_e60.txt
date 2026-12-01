@@ -1,0 +1,865 @@
+[setup] {'run_name': 'student_gt_only_seed1_e60', 'alpha': 1.0, 'temperature': 0.25, 'epochs': 60, 'seed': 1, 'class_weighted_kd': False, 'teacher_weights': '', 'agreement_gated_kd': False}
+[setup] device: cuda
+[data] train scenes: 1201, val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}
+[setup] teacher weighting: equal
+  epoch 0: 100/1201 scenes, avg loss so far 2.5552
+  epoch 0: 200/1201 scenes, avg loss so far 2.4056
+  epoch 0: 300/1201 scenes, avg loss so far 2.2932
+  epoch 0: 400/1201 scenes, avg loss so far 2.2179
+  epoch 0: 500/1201 scenes, avg loss so far 2.1588
+  epoch 0: 600/1201 scenes, avg loss so far 2.1245
+  epoch 0: 700/1201 scenes, avg loss so far 2.1098
+  epoch 0: 800/1201 scenes, avg loss so far 2.0823
+  epoch 0: 900/1201 scenes, avg loss so far 2.0531
+  epoch 0: 1000/1201 scenes, avg loss so far 2.0375
+  epoch 0: 1100/1201 scenes, avg loss so far 2.0169
+  epoch 0: 1200/1201 scenes, avg loss so far 1.9965
+[epoch 0] lr: 1.00e-03 | train hard 1.9966 soft 1.3617 | val hard 1.8341 soft 1.1881 agree 0.506 mIoU 0.1451
+[checkpoint] saved at epoch 0
+[checkpoint] new best (val mIoU 0.1451)
+  epoch 1: 100/1201 scenes, avg loss so far 1.6998
+  epoch 1: 200/1201 scenes, avg loss so far 1.7185
+  epoch 1: 300/1201 scenes, avg loss so far 1.7328
+  epoch 1: 400/1201 scenes, avg loss so far 1.7333
+  epoch 1: 500/1201 scenes, avg loss so far 1.7190
+  epoch 1: 600/1201 scenes, avg loss so far 1.7129
+  epoch 1: 700/1201 scenes, avg loss so far 1.7019
+  epoch 1: 800/1201 scenes, avg loss so far 1.6924
+  epoch 1: 900/1201 scenes, avg loss so far 1.6829
+  epoch 1: 1000/1201 scenes, avg loss so far 1.6697
+  epoch 1: 1100/1201 scenes, avg loss so far 1.6635
+  epoch 1: 1200/1201 scenes, avg loss so far 1.6519
+[epoch 1] lr: 9.99e-04 | train hard 1.6521 soft 1.2162 | val hard 1.6287 soft 1.1196 agree 0.552 mIoU 0.2071
+[checkpoint] saved at epoch 1
+[checkpoint] new best (val mIoU 0.2071)
+  epoch 2: 100/1201 scenes, avg loss so far 1.4694
+  epoch 2: 200/1201 scenes, avg loss so far 1.4996
+  epoch 2: 300/1201 scenes, avg loss so far 1.5338
+  epoch 2: 400/1201 scenes, avg loss so far 1.5229
+  epoch 2: 500/1201 scenes, avg loss so far 1.5096
+  epoch 2: 600/1201 scenes, avg loss so far 1.4999
+  epoch 2: 700/1201 scenes, avg loss so far 1.4882
+  epoch 2: 800/1201 scenes, avg loss so far 1.4861
+  epoch 2: 900/1201 scenes, avg loss so far 1.4783
+  epoch 2: 1000/1201 scenes, avg loss so far 1.4735
+  epoch 2: 1100/1201 scenes, avg loss so far 1.4706
+  epoch 2: 1200/1201 scenes, avg loss so far 1.4611
+[epoch 2] lr: 9.97e-04 | train hard 1.4611 soft 1.1497 | val hard 1.4995 soft 1.0761 agree 0.572 mIoU 0.2519
+[checkpoint] saved at epoch 2
+[checkpoint] new best (val mIoU 0.2519)
+  epoch 3: 100/1201 scenes, avg loss so far 1.2967
+  epoch 3: 200/1201 scenes, avg loss so far 1.3576
+  epoch 3: 300/1201 scenes, avg loss so far 1.3611
+  epoch 3: 400/1201 scenes, avg loss so far 1.3556
+  epoch 3: 500/1201 scenes, avg loss so far 1.3494
+  epoch 3: 600/1201 scenes, avg loss so far 1.3477
+  epoch 3: 700/1201 scenes, avg loss so far 1.3454
+  epoch 3: 800/1201 scenes, avg loss so far 1.3388
+  epoch 3: 900/1201 scenes, avg loss so far 1.3411
+  epoch 3: 1000/1201 scenes, avg loss so far 1.3413
+  epoch 3: 1100/1201 scenes, avg loss so far 1.3334
+  epoch 3: 1200/1201 scenes, avg loss so far 1.3269
+[epoch 3] lr: 9.94e-04 | train hard 1.3272 soft 1.1030 | val hard 1.4729 soft 1.0186 agree 0.586 mIoU 0.2474
+[checkpoint] saved at epoch 3
+  epoch 4: 100/1201 scenes, avg loss so far 1.2248
+  epoch 4: 200/1201 scenes, avg loss so far 1.2561
+  epoch 4: 300/1201 scenes, avg loss so far 1.2525
+  epoch 4: 400/1201 scenes, avg loss so far 1.2352
+  epoch 4: 500/1201 scenes, avg loss so far 1.2448
+  epoch 4: 600/1201 scenes, avg loss so far 1.2435
+  epoch 4: 700/1201 scenes, avg loss so far 1.2330
+  epoch 4: 800/1201 scenes, avg loss so far 1.2278
+  epoch 4: 900/1201 scenes, avg loss so far 1.2290
+  epoch 4: 1000/1201 scenes, avg loss so far 1.2276
+  epoch 4: 1100/1201 scenes, avg loss so far 1.2252
+  epoch 4: 1200/1201 scenes, avg loss so far 1.2220
+[epoch 4] lr: 9.89e-04 | train hard 1.2213 soft 1.0702 | val hard 1.3909 soft 1.0556 agree 0.588 mIoU 0.2799
+[checkpoint] saved at epoch 4
+[checkpoint] new best (val mIoU 0.2799)
+  epoch 5: 100/1201 scenes, avg loss so far 1.1690
+  epoch 5: 200/1201 scenes, avg loss so far 1.1593
+  epoch 5: 300/1201 scenes, avg loss so far 1.1473
+  epoch 5: 400/1201 scenes, avg loss so far 1.1600
+  epoch 5: 500/1201 scenes, avg loss so far 1.1625
+  epoch 5: 600/1201 scenes, avg loss so far 1.1651
+  epoch 5: 700/1201 scenes, avg loss so far 1.1570
+  epoch 5: 800/1201 scenes, avg loss so far 1.1484
+  epoch 5: 900/1201 scenes, avg loss so far 1.1424
+  epoch 5: 1000/1201 scenes, avg loss so far 1.1472
+  epoch 5: 1100/1201 scenes, avg loss so far 1.1455
+  epoch 5: 1200/1201 scenes, avg loss so far 1.1475
+[epoch 5] lr: 9.83e-04 | train hard 1.1491 soft 1.0519 | val hard 1.3690 soft 0.9760 agree 0.619 mIoU 0.2965
+[checkpoint] saved at epoch 5
+[checkpoint] new best (val mIoU 0.2965)
+  epoch 6: 100/1201 scenes, avg loss so far 1.1286
+  epoch 6: 200/1201 scenes, avg loss so far 1.0961
+  epoch 6: 300/1201 scenes, avg loss so far 1.0941
+  epoch 6: 400/1201 scenes, avg loss so far 1.0825
+  epoch 6: 500/1201 scenes, avg loss so far 1.0692
+  epoch 6: 600/1201 scenes, avg loss so far 1.0877
+  epoch 6: 700/1201 scenes, avg loss so far 1.0982
+  epoch 6: 800/1201 scenes, avg loss so far 1.0902
+  epoch 6: 900/1201 scenes, avg loss so far 1.0866
+  epoch 6: 1000/1201 scenes, avg loss so far 1.0749
+  epoch 6: 1100/1201 scenes, avg loss so far 1.0750
+  epoch 6: 1200/1201 scenes, avg loss so far 1.0756
+[epoch 6] lr: 9.76e-04 | train hard 1.0765 soft 1.0299 | val hard 1.3543 soft 0.9901 agree 0.606 mIoU 0.3023
+[checkpoint] saved at epoch 6
+[checkpoint] new best (val mIoU 0.3023)
+  epoch 7: 100/1201 scenes, avg loss so far 1.0279
+  epoch 7: 200/1201 scenes, avg loss so far 1.0233
+  epoch 7: 300/1201 scenes, avg loss so far 1.0147
+  epoch 7: 400/1201 scenes, avg loss so far 1.0077
+  epoch 7: 500/1201 scenes, avg loss so far 1.0052
+  epoch 7: 600/1201 scenes, avg loss so far 0.9984
+  epoch 7: 700/1201 scenes, avg loss so far 1.0081
+  epoch 7: 800/1201 scenes, avg loss so far 1.0162
+  epoch 7: 900/1201 scenes, avg loss so far 1.0105
+  epoch 7: 1000/1201 scenes, avg loss so far 1.0154
+  epoch 7: 1100/1201 scenes, avg loss so far 1.0171
+  epoch 7: 1200/1201 scenes, avg loss so far 1.0146
+[epoch 7] lr: 9.67e-04 | train hard 1.0145 soft 1.0121 | val hard 1.2949 soft 0.9892 agree 0.634 mIoU 0.3362
+[checkpoint] saved at epoch 7
+[checkpoint] new best (val mIoU 0.3362)
+  epoch 8: 100/1201 scenes, avg loss so far 1.0131
+  epoch 8: 200/1201 scenes, avg loss so far 1.0047
+  epoch 8: 300/1201 scenes, avg loss so far 0.9893
+  epoch 8: 400/1201 scenes, avg loss so far 0.9764
+  epoch 8: 500/1201 scenes, avg loss so far 0.9760
+  epoch 8: 600/1201 scenes, avg loss so far 0.9726
+  epoch 8: 700/1201 scenes, avg loss so far 0.9694
+  epoch 8: 800/1201 scenes, avg loss so far 0.9719
+  epoch 8: 900/1201 scenes, avg loss so far 0.9650
+  epoch 8: 1000/1201 scenes, avg loss so far 0.9679
+  epoch 8: 1100/1201 scenes, avg loss so far 0.9651
+  epoch 8: 1200/1201 scenes, avg loss so far 0.9628
+[epoch 8] lr: 9.57e-04 | train hard 0.9630 soft 1.0017 | val hard 1.2175 soft 0.9373 agree 0.636 mIoU 0.3576
+[checkpoint] saved at epoch 8
+[checkpoint] new best (val mIoU 0.3576)
+  epoch 9: 100/1201 scenes, avg loss so far 0.8963
+  epoch 9: 200/1201 scenes, avg loss so far 0.9186
+  epoch 9: 300/1201 scenes, avg loss so far 0.9200
+  epoch 9: 400/1201 scenes, avg loss so far 0.9232
+  epoch 9: 500/1201 scenes, avg loss so far 0.9204
+  epoch 9: 600/1201 scenes, avg loss so far 0.9223
+  epoch 9: 700/1201 scenes, avg loss so far 0.9279
+  epoch 9: 800/1201 scenes, avg loss so far 0.9244
+  epoch 9: 900/1201 scenes, avg loss so far 0.9242
+  epoch 9: 1000/1201 scenes, avg loss so far 0.9280
+  epoch 9: 1100/1201 scenes, avg loss so far 0.9287
+  epoch 9: 1200/1201 scenes, avg loss so far 0.9255
+[epoch 9] lr: 9.46e-04 | train hard 0.9252 soft 0.9972 | val hard 1.1865 soft 0.9011 agree 0.648 mIoU 0.3686
+[checkpoint] saved at epoch 9
+[checkpoint] new best (val mIoU 0.3686)
+  epoch 10: 100/1201 scenes, avg loss so far 0.8637
+  epoch 10: 200/1201 scenes, avg loss so far 0.8961
+  epoch 10: 300/1201 scenes, avg loss so far 0.8890
+  epoch 10: 400/1201 scenes, avg loss so far 0.8748
+  epoch 10: 500/1201 scenes, avg loss so far 0.8720
+  epoch 10: 600/1201 scenes, avg loss so far 0.8715
+  epoch 10: 700/1201 scenes, avg loss so far 0.8796
+  epoch 10: 800/1201 scenes, avg loss so far 0.8819
+  epoch 10: 900/1201 scenes, avg loss so far 0.8822
+  epoch 10: 1000/1201 scenes, avg loss so far 0.8855
+  epoch 10: 1100/1201 scenes, avg loss so far 0.8874
+  epoch 10: 1200/1201 scenes, avg loss so far 0.8853
+[epoch 10] lr: 9.34e-04 | train hard 0.8852 soft 0.9917 | val hard 1.2775 soft 0.9678 agree 0.632 mIoU 0.3414
+[checkpoint] saved at epoch 10
+  epoch 11: 100/1201 scenes, avg loss so far 0.8938
+  epoch 11: 200/1201 scenes, avg loss so far 0.8184
+  epoch 11: 300/1201 scenes, avg loss so far 0.8253
+  epoch 11: 400/1201 scenes, avg loss so far 0.8288
+  epoch 11: 500/1201 scenes, avg loss so far 0.8441
+  epoch 11: 600/1201 scenes, avg loss so far 0.8487
+  epoch 11: 700/1201 scenes, avg loss so far 0.8529
+  epoch 11: 800/1201 scenes, avg loss so far 0.8450
+  epoch 11: 900/1201 scenes, avg loss so far 0.8412
+  epoch 11: 1000/1201 scenes, avg loss so far 0.8436
+  epoch 11: 1100/1201 scenes, avg loss so far 0.8458
+  epoch 11: 1200/1201 scenes, avg loss so far 0.8403
+[epoch 11] lr: 9.20e-04 | train hard 0.8400 soft 0.9812 | val hard 1.2529 soft 0.9630 agree 0.641 mIoU 0.3534
+[checkpoint] saved at epoch 11
+  epoch 12: 100/1201 scenes, avg loss so far 0.8034
+  epoch 12: 200/1201 scenes, avg loss so far 0.8308
+  epoch 12: 300/1201 scenes, avg loss so far 0.8155
+  epoch 12: 400/1201 scenes, avg loss so far 0.7988
+  epoch 12: 500/1201 scenes, avg loss so far 0.8012
+  epoch 12: 600/1201 scenes, avg loss so far 0.8077
+  epoch 12: 700/1201 scenes, avg loss so far 0.8125
+  epoch 12: 800/1201 scenes, avg loss so far 0.8075
+  epoch 12: 900/1201 scenes, avg loss so far 0.8078
+  epoch 12: 1000/1201 scenes, avg loss so far 0.8065
+  epoch 12: 1100/1201 scenes, avg loss so far 0.8052
+  epoch 12: 1200/1201 scenes, avg loss so far 0.8054
+[epoch 12] lr: 9.05e-04 | train hard 0.8054 soft 0.9817 | val hard 1.2515 soft 1.0062 agree 0.639 mIoU 0.3558
+[checkpoint] saved at epoch 12
+  epoch 13: 100/1201 scenes, avg loss so far 0.7611
+  epoch 13: 200/1201 scenes, avg loss so far 0.7523
+  epoch 13: 300/1201 scenes, avg loss so far 0.7632
+  epoch 13: 400/1201 scenes, avg loss so far 0.7511
+  epoch 13: 500/1201 scenes, avg loss so far 0.7648
+  epoch 13: 600/1201 scenes, avg loss so far 0.7714
+  epoch 13: 700/1201 scenes, avg loss so far 0.7803
+  epoch 13: 800/1201 scenes, avg loss so far 0.7800
+  epoch 13: 900/1201 scenes, avg loss so far 0.7839
+  epoch 13: 1000/1201 scenes, avg loss so far 0.7832
+  epoch 13: 1100/1201 scenes, avg loss so far 0.7822
+  epoch 13: 1200/1201 scenes, avg loss so far 0.7834
+[epoch 13] lr: 8.90e-04 | train hard 0.7838 soft 0.9918 | val hard 1.1773 soft 0.9770 agree 0.652 mIoU 0.3804
+[checkpoint] saved at epoch 13
+[checkpoint] new best (val mIoU 0.3804)
+  epoch 14: 100/1201 scenes, avg loss so far 0.7383
+  epoch 14: 200/1201 scenes, avg loss so far 0.7370
+  epoch 14: 300/1201 scenes, avg loss so far 0.7320
+  epoch 14: 400/1201 scenes, avg loss so far 0.7454
+  epoch 14: 500/1201 scenes, avg loss so far 0.7533
+  epoch 14: 600/1201 scenes, avg loss so far 0.7441
+  epoch 14: 700/1201 scenes, avg loss so far 0.7434
+  epoch 14: 800/1201 scenes, avg loss so far 0.7386
+  epoch 14: 900/1201 scenes, avg loss so far 0.7413
+  epoch 14: 1000/1201 scenes, avg loss so far 0.7438
+  epoch 14: 1100/1201 scenes, avg loss so far 0.7539
+  epoch 14: 1200/1201 scenes, avg loss so far 0.7469
+[epoch 14] lr: 8.73e-04 | train hard 0.7465 soft 0.9862 | val hard 1.1723 soft 0.9754 agree 0.648 mIoU 0.3850
+[checkpoint] saved at epoch 14
+[checkpoint] new best (val mIoU 0.3850)
+  epoch 15: 100/1201 scenes, avg loss so far 0.7034
+  epoch 15: 200/1201 scenes, avg loss so far 0.6937
+  epoch 15: 300/1201 scenes, avg loss so far 0.7001
+  epoch 15: 400/1201 scenes, avg loss so far 0.7032
+  epoch 15: 500/1201 scenes, avg loss so far 0.7002
+  epoch 15: 600/1201 scenes, avg loss so far 0.7128
+  epoch 15: 700/1201 scenes, avg loss so far 0.7159
+  epoch 15: 800/1201 scenes, avg loss so far 0.7130
+  epoch 15: 900/1201 scenes, avg loss so far 0.7135
+  epoch 15: 1000/1201 scenes, avg loss so far 0.7228
+  epoch 15: 1100/1201 scenes, avg loss so far 0.7261
+  epoch 15: 1200/1201 scenes, avg loss so far 0.7246
+[epoch 15] lr: 8.55e-04 | train hard 0.7242 soft 0.9866 | val hard 1.2223 soft 1.0257 agree 0.626 mIoU 0.3650
+[checkpoint] saved at epoch 15
+  epoch 16: 100/1201 scenes, avg loss so far 0.6701
+  epoch 16: 200/1201 scenes, avg loss so far 0.6651
+  epoch 16: 300/1201 scenes, avg loss so far 0.6595
+  epoch 16: 400/1201 scenes, avg loss so far 0.6662
+  epoch 16: 500/1201 scenes, avg loss so far 0.6714
+  epoch 16: 600/1201 scenes, avg loss so far 0.6734
+  epoch 16: 700/1201 scenes, avg loss so far 0.6808
+  epoch 16: 800/1201 scenes, avg loss so far 0.6872
+  epoch 16: 900/1201 scenes, avg loss so far 0.6854
+  epoch 16: 1000/1201 scenes, avg loss so far 0.6919
+  epoch 16: 1100/1201 scenes, avg loss so far 0.6924
+  epoch 16: 1200/1201 scenes, avg loss so far 0.6978
+[epoch 16] lr: 8.36e-04 | train hard 0.6981 soft 0.9941 | val hard 1.1611 soft 0.9211 agree 0.662 mIoU 0.3908
+[checkpoint] saved at epoch 16
+[checkpoint] new best (val mIoU 0.3908)
+  epoch 17: 100/1201 scenes, avg loss so far 0.6970
+  epoch 17: 200/1201 scenes, avg loss so far 0.6600
+  epoch 17: 300/1201 scenes, avg loss so far 0.6524
+  epoch 17: 400/1201 scenes, avg loss so far 0.6704
+  epoch 17: 500/1201 scenes, avg loss so far 0.6739
+  epoch 17: 600/1201 scenes, avg loss so far 0.6735
+  epoch 17: 700/1201 scenes, avg loss so far 0.6701
+  epoch 17: 800/1201 scenes, avg loss so far 0.6779
+  epoch 17: 900/1201 scenes, avg loss so far 0.6742
+  epoch 17: 1000/1201 scenes, avg loss so far 0.6745
+  epoch 17: 1100/1201 scenes, avg loss so far 0.6713
+  epoch 17: 1200/1201 scenes, avg loss so far 0.6742
+[epoch 17] lr: 8.17e-04 | train hard 0.6743 soft 1.0008 | val hard 1.2061 soft 0.9743 agree 0.662 mIoU 0.3799
+[checkpoint] saved at epoch 17
+  epoch 18: 100/1201 scenes, avg loss so far 0.6920
+  epoch 18: 200/1201 scenes, avg loss so far 0.6812
+  epoch 18: 300/1201 scenes, avg loss so far 0.6992
+  epoch 18: 400/1201 scenes, avg loss so far 0.6997
+  epoch 18: 500/1201 scenes, avg loss so far 0.6877
+  epoch 18: 600/1201 scenes, avg loss so far 0.6735
+  epoch 18: 700/1201 scenes, avg loss so far 0.6697
+  epoch 18: 800/1201 scenes, avg loss so far 0.6681
+  epoch 18: 900/1201 scenes, avg loss so far 0.6675
+  epoch 18: 1000/1201 scenes, avg loss so far 0.6630
+  epoch 18: 1100/1201 scenes, avg loss so far 0.6634
+  epoch 18: 1200/1201 scenes, avg loss so far 0.6609
+[epoch 18] lr: 7.96e-04 | train hard 0.6620 soft 1.0085 | val hard 1.2228 soft 1.0070 agree 0.658 mIoU 0.3734
+[checkpoint] saved at epoch 18
+  epoch 19: 100/1201 scenes, avg loss so far 0.6159
+  epoch 19: 200/1201 scenes, avg loss so far 0.6607
+  epoch 19: 300/1201 scenes, avg loss so far 0.6684
+  epoch 19: 400/1201 scenes, avg loss so far 0.6494
+  epoch 19: 500/1201 scenes, avg loss so far 0.6553
+  epoch 19: 600/1201 scenes, avg loss so far 0.6512
+  epoch 19: 700/1201 scenes, avg loss so far 0.6546
+  epoch 19: 800/1201 scenes, avg loss so far 0.6422
+  epoch 19: 900/1201 scenes, avg loss so far 0.6378
+  epoch 19: 1000/1201 scenes, avg loss so far 0.6371
+  epoch 19: 1100/1201 scenes, avg loss so far 0.6399
+  epoch 19: 1200/1201 scenes, avg loss so far 0.6360
+[epoch 19] lr: 7.75e-04 | train hard 0.6360 soft 1.0019 | val hard 1.1820 soft 0.9836 agree 0.654 mIoU 0.3747
+[checkpoint] saved at epoch 19
+  epoch 20: 100/1201 scenes, avg loss so far 0.6191
+  epoch 20: 200/1201 scenes, avg loss so far 0.6269
+  epoch 20: 300/1201 scenes, avg loss so far 0.6185
+  epoch 20: 400/1201 scenes, avg loss so far 0.6218
+  epoch 20: 500/1201 scenes, avg loss so far 0.6146
+  epoch 20: 600/1201 scenes, avg loss so far 0.6100
+  epoch 20: 700/1201 scenes, avg loss so far 0.6055
+  epoch 20: 800/1201 scenes, avg loss so far 0.6010
+  epoch 20: 900/1201 scenes, avg loss so far 0.6050
+  epoch 20: 1000/1201 scenes, avg loss so far 0.6119
+  epoch 20: 1100/1201 scenes, avg loss so far 0.6161
+  epoch 20: 1200/1201 scenes, avg loss so far 0.6185
+[epoch 20] lr: 7.53e-04 | train hard 0.6185 soft 1.0214 | val hard 1.2391 soft 1.0097 agree 0.663 mIoU 0.3697
+[checkpoint] saved at epoch 20
+  epoch 21: 100/1201 scenes, avg loss so far 0.6050
+  epoch 21: 200/1201 scenes, avg loss so far 0.5962
+  epoch 21: 300/1201 scenes, avg loss so far 0.6075
+  epoch 21: 400/1201 scenes, avg loss so far 0.6161
+  epoch 21: 500/1201 scenes, avg loss so far 0.6069
+  epoch 21: 600/1201 scenes, avg loss so far 0.6034
+  epoch 21: 700/1201 scenes, avg loss so far 0.6077
+  epoch 21: 800/1201 scenes, avg loss so far 0.6149
+  epoch 21: 900/1201 scenes, avg loss so far 0.6123
+  epoch 21: 1000/1201 scenes, avg loss so far 0.6092
+  epoch 21: 1100/1201 scenes, avg loss so far 0.6070
+  epoch 21: 1200/1201 scenes, avg loss so far 0.6037
+[epoch 21] lr: 7.30e-04 | train hard 0.6036 soft 1.0272 | val hard 1.1998 soft 1.0382 agree 0.656 mIoU 0.3994
+[checkpoint] saved at epoch 21
+[checkpoint] new best (val mIoU 0.3994)
+  epoch 22: 100/1201 scenes, avg loss so far 0.5868
+  epoch 22: 200/1201 scenes, avg loss so far 0.5823
+  epoch 22: 300/1201 scenes, avg loss so far 0.5723
+  epoch 22: 400/1201 scenes, avg loss so far 0.5727
+  epoch 22: 500/1201 scenes, avg loss so far 0.5785
+  epoch 22: 600/1201 scenes, avg loss so far 0.5798
+  epoch 22: 700/1201 scenes, avg loss so far 0.5765
+  epoch 22: 800/1201 scenes, avg loss so far 0.5782
+  epoch 22: 900/1201 scenes, avg loss so far 0.5834
+  epoch 22: 1000/1201 scenes, avg loss so far 0.5812
+  epoch 22: 1100/1201 scenes, avg loss so far 0.5837
+  epoch 22: 1200/1201 scenes, avg loss so far 0.5833
+[epoch 22] lr: 7.06e-04 | train hard 0.5834 soft 1.0360 | val hard 1.2024 soft 0.9986 agree 0.659 mIoU 0.3872
+[checkpoint] saved at epoch 22
+  epoch 23: 100/1201 scenes, avg loss so far 0.5704
+  epoch 23: 200/1201 scenes, avg loss so far 0.5613
+  epoch 23: 300/1201 scenes, avg loss so far 0.5545
+  epoch 23: 400/1201 scenes, avg loss so far 0.5546
+  epoch 23: 500/1201 scenes, avg loss so far 0.5578
+  epoch 23: 600/1201 scenes, avg loss so far 0.5556
+  epoch 23: 700/1201 scenes, avg loss so far 0.5601
+  epoch 23: 800/1201 scenes, avg loss so far 0.5650
+  epoch 23: 900/1201 scenes, avg loss so far 0.5638
+  epoch 23: 1000/1201 scenes, avg loss so far 0.5660
+  epoch 23: 1100/1201 scenes, avg loss so far 0.5665
+  epoch 23: 1200/1201 scenes, avg loss so far 0.5630
+[epoch 23] lr: 6.82e-04 | train hard 0.5628 soft 1.0434 | val hard 1.2328 soft 1.0500 agree 0.647 mIoU 0.3952
+[checkpoint] saved at epoch 23
+  epoch 24: 100/1201 scenes, avg loss so far 0.5168
+  epoch 24: 200/1201 scenes, avg loss so far 0.5304
+  epoch 24: 300/1201 scenes, avg loss so far 0.5440
+  epoch 24: 400/1201 scenes, avg loss so far 0.5455
+  epoch 24: 500/1201 scenes, avg loss so far 0.5448
+  epoch 24: 600/1201 scenes, avg loss so far 0.5487
+  epoch 24: 700/1201 scenes, avg loss so far 0.5495
+  epoch 24: 800/1201 scenes, avg loss so far 0.5520
+  epoch 24: 900/1201 scenes, avg loss so far 0.5517
+  epoch 24: 1000/1201 scenes, avg loss so far 0.5552
+  epoch 24: 1100/1201 scenes, avg loss so far 0.5541
+  epoch 24: 1200/1201 scenes, avg loss so far 0.5546
+[epoch 24] lr: 6.58e-04 | train hard 0.5551 soft 1.0546 | val hard 1.1395 soft 1.0045 agree 0.671 mIoU 0.4307
+[checkpoint] saved at epoch 24
+[checkpoint] new best (val mIoU 0.4307)
+  epoch 25: 100/1201 scenes, avg loss so far 0.4919
+  epoch 25: 200/1201 scenes, avg loss so far 0.5171
+  epoch 25: 300/1201 scenes, avg loss so far 0.5179
+  epoch 25: 400/1201 scenes, avg loss so far 0.5297
+  epoch 25: 500/1201 scenes, avg loss so far 0.5237
+  epoch 25: 600/1201 scenes, avg loss so far 0.5303
+  epoch 25: 700/1201 scenes, avg loss so far 0.5332
+  epoch 25: 800/1201 scenes, avg loss so far 0.5364
+  epoch 25: 900/1201 scenes, avg loss so far 0.5356
+  epoch 25: 1000/1201 scenes, avg loss so far 0.5379
+  epoch 25: 1100/1201 scenes, avg loss so far 0.5378
+  epoch 25: 1200/1201 scenes, avg loss so far 0.5378
+[epoch 25] lr: 6.33e-04 | train hard 0.5376 soft 1.0614 | val hard 1.2192 soft 1.0369 agree 0.655 mIoU 0.3824
+[checkpoint] saved at epoch 25
+  epoch 26: 100/1201 scenes, avg loss so far 0.4648
+  epoch 26: 200/1201 scenes, avg loss so far 0.4860
+  epoch 26: 300/1201 scenes, avg loss so far 0.4770
+  epoch 26: 400/1201 scenes, avg loss so far 0.4857
+  epoch 26: 500/1201 scenes, avg loss so far 0.4881
+  epoch 26: 600/1201 scenes, avg loss so far 0.4945
+  epoch 26: 700/1201 scenes, avg loss so far 0.5053
+  epoch 26: 800/1201 scenes, avg loss so far 0.5150
+  epoch 26: 900/1201 scenes, avg loss so far 0.5258
+  epoch 26: 1000/1201 scenes, avg loss so far 0.5326
+  epoch 26: 1100/1201 scenes, avg loss so far 0.5301
+  epoch 26: 1200/1201 scenes, avg loss so far 0.5283
+[epoch 26] lr: 6.08e-04 | train hard 0.5282 soft 1.0675 | val hard 1.2087 soft 1.0608 agree 0.653 mIoU 0.3906
+[checkpoint] saved at epoch 26
+  epoch 27: 100/1201 scenes, avg loss so far 0.5228
+  epoch 27: 200/1201 scenes, avg loss so far 0.5046
+  epoch 27: 300/1201 scenes, avg loss so far 0.4893
+  epoch 27: 400/1201 scenes, avg loss so far 0.4913
+  epoch 27: 500/1201 scenes, avg loss so far 0.4902
+  epoch 27: 600/1201 scenes, avg loss so far 0.4925
+  epoch 27: 700/1201 scenes, avg loss so far 0.4955
+  epoch 27: 800/1201 scenes, avg loss so far 0.5013
+  epoch 27: 900/1201 scenes, avg loss so far 0.5033
+  epoch 27: 1000/1201 scenes, avg loss so far 0.5047
+  epoch 27: 1100/1201 scenes, avg loss so far 0.5082
+  epoch 27: 1200/1201 scenes, avg loss so far 0.5112
+[epoch 27] lr: 5.82e-04 | train hard 0.5112 soft 1.0798 | val hard 1.1486 soft 1.0574 agree 0.657 mIoU 0.4332
+[checkpoint] saved at epoch 27
+[checkpoint] new best (val mIoU 0.4332)
+  epoch 28: 100/1201 scenes, avg loss so far 0.4962
+  epoch 28: 200/1201 scenes, avg loss so far 0.4889
+  epoch 28: 300/1201 scenes, avg loss so far 0.4987
+  epoch 28: 400/1201 scenes, avg loss so far 0.5053
+  epoch 28: 500/1201 scenes, avg loss so far 0.4994
+  epoch 28: 600/1201 scenes, avg loss so far 0.5042
+  epoch 28: 700/1201 scenes, avg loss so far 0.4974
+  epoch 28: 800/1201 scenes, avg loss so far 0.4949
+  epoch 28: 900/1201 scenes, avg loss so far 0.4944
+  epoch 28: 1000/1201 scenes, avg loss so far 0.4938
+  epoch 28: 1100/1201 scenes, avg loss so far 0.4949
+  epoch 28: 1200/1201 scenes, avg loss so far 0.4949
+[epoch 28] lr: 5.57e-04 | train hard 0.4949 soft 1.0897 | val hard 1.1406 soft 1.0325 agree 0.674 mIoU 0.4272
+[checkpoint] saved at epoch 28
+  epoch 29: 100/1201 scenes, avg loss so far 0.4954
+  epoch 29: 200/1201 scenes, avg loss so far 0.4708
+  epoch 29: 300/1201 scenes, avg loss so far 0.4773
+  epoch 29: 400/1201 scenes, avg loss so far 0.4770
+  epoch 29: 500/1201 scenes, avg loss so far 0.4793
+  epoch 29: 600/1201 scenes, avg loss so far 0.4806
+  epoch 29: 700/1201 scenes, avg loss so far 0.4811
+  epoch 29: 800/1201 scenes, avg loss so far 0.4815
+  epoch 29: 900/1201 scenes, avg loss so far 0.4843
+  epoch 29: 1000/1201 scenes, avg loss so far 0.4818
+  epoch 29: 1100/1201 scenes, avg loss so far 0.4821
+  epoch 29: 1200/1201 scenes, avg loss so far 0.4836
+[epoch 29] lr: 5.31e-04 | train hard 0.4835 soft 1.1003 | val hard 1.2451 soft 1.0726 agree 0.658 mIoU 0.3782
+[checkpoint] saved at epoch 29
+  epoch 30: 100/1201 scenes, avg loss so far 0.4663
+  epoch 30: 200/1201 scenes, avg loss so far 0.4716
+  epoch 30: 300/1201 scenes, avg loss so far 0.4711
+  epoch 30: 400/1201 scenes, avg loss so far 0.4704
+  epoch 30: 500/1201 scenes, avg loss so far 0.4705
+  epoch 30: 600/1201 scenes, avg loss so far 0.4712
+  epoch 30: 700/1201 scenes, avg loss so far 0.4682
+  epoch 30: 800/1201 scenes, avg loss so far 0.4659
+  epoch 30: 900/1201 scenes, avg loss so far 0.4695
+  epoch 30: 1000/1201 scenes, avg loss so far 0.4695
+  epoch 30: 1100/1201 scenes, avg loss so far 0.4731
+  epoch 30: 1200/1201 scenes, avg loss so far 0.4746
+[epoch 30] lr: 5.05e-04 | train hard 0.4746 soft 1.1130 | val hard 1.2815 soft 1.2067 agree 0.640 mIoU 0.3914
+[checkpoint] saved at epoch 30
+  epoch 31: 100/1201 scenes, avg loss so far 0.4604
+  epoch 31: 200/1201 scenes, avg loss so far 0.4517
+  epoch 31: 300/1201 scenes, avg loss so far 0.4565
+  epoch 31: 400/1201 scenes, avg loss so far 0.4668
+  epoch 31: 500/1201 scenes, avg loss so far 0.4575
+  epoch 31: 600/1201 scenes, avg loss so far 0.4611
+  epoch 31: 700/1201 scenes, avg loss so far 0.4580
+  epoch 31: 800/1201 scenes, avg loss so far 0.4672
+  epoch 31: 900/1201 scenes, avg loss so far 0.4633
+  epoch 31: 1000/1201 scenes, avg loss so far 0.4638
+  epoch 31: 1100/1201 scenes, avg loss so far 0.4628
+  epoch 31: 1200/1201 scenes, avg loss so far 0.4605
+[epoch 31] lr: 4.79e-04 | train hard 0.4605 soft 1.1323 | val hard 1.2694 soft 1.1683 agree 0.648 mIoU 0.3799
+[checkpoint] saved at epoch 31
+  epoch 32: 100/1201 scenes, avg loss so far 0.4155
+  epoch 32: 200/1201 scenes, avg loss so far 0.4340
+  epoch 32: 300/1201 scenes, avg loss so far 0.4363
+  epoch 32: 400/1201 scenes, avg loss so far 0.4418
+  epoch 32: 500/1201 scenes, avg loss so far 0.4406
+  epoch 32: 600/1201 scenes, avg loss so far 0.4413
+  epoch 32: 700/1201 scenes, avg loss so far 0.4500
+  epoch 32: 800/1201 scenes, avg loss so far 0.4497
+  epoch 32: 900/1201 scenes, avg loss so far 0.4491
+  epoch 32: 1000/1201 scenes, avg loss so far 0.4514
+  epoch 32: 1100/1201 scenes, avg loss so far 0.4540
+  epoch 32: 1200/1201 scenes, avg loss so far 0.4494
+[epoch 32] lr: 4.53e-04 | train hard 0.4492 soft 1.1353 | val hard 1.2194 soft 1.1195 agree 0.654 mIoU 0.4093
+[checkpoint] saved at epoch 32
+  epoch 33: 100/1201 scenes, avg loss so far 0.4414
+  epoch 33: 200/1201 scenes, avg loss so far 0.4456
+  epoch 33: 300/1201 scenes, avg loss so far 0.4305
+  epoch 33: 400/1201 scenes, avg loss so far 0.4364
+  epoch 33: 500/1201 scenes, avg loss so far 0.4351
+  epoch 33: 600/1201 scenes, avg loss so far 0.4308
+  epoch 33: 700/1201 scenes, avg loss so far 0.4308
+  epoch 33: 800/1201 scenes, avg loss so far 0.4307
+  epoch 33: 900/1201 scenes, avg loss so far 0.4397
+  epoch 33: 1000/1201 scenes, avg loss so far 0.4399
+  epoch 33: 1100/1201 scenes, avg loss so far 0.4408
+  epoch 33: 1200/1201 scenes, avg loss so far 0.4394
+[epoch 33] lr: 4.28e-04 | train hard 0.4392 soft 1.1569 | val hard 1.2496 soft 1.1229 agree 0.668 mIoU 0.3989
+[checkpoint] saved at epoch 33
+  epoch 34: 100/1201 scenes, avg loss so far 0.4327
+  epoch 34: 200/1201 scenes, avg loss so far 0.4276
+  epoch 34: 300/1201 scenes, avg loss so far 0.4186
+  epoch 34: 400/1201 scenes, avg loss so far 0.4271
+  epoch 34: 500/1201 scenes, avg loss so far 0.4313
+  epoch 34: 600/1201 scenes, avg loss so far 0.4295
+  epoch 34: 700/1201 scenes, avg loss so far 0.4229
+  epoch 34: 800/1201 scenes, avg loss so far 0.4208
+  epoch 34: 900/1201 scenes, avg loss so far 0.4199
+  epoch 34: 1000/1201 scenes, avg loss so far 0.4233
+  epoch 34: 1100/1201 scenes, avg loss so far 0.4254
+  epoch 34: 1200/1201 scenes, avg loss so far 0.4255
+[epoch 34] lr: 4.02e-04 | train hard 0.4253 soft 1.1646 | val hard 1.1541 soft 1.0611 agree 0.677 mIoU 0.4328
+[checkpoint] saved at epoch 34
+  epoch 35: 100/1201 scenes, avg loss so far 0.3732
+  epoch 35: 200/1201 scenes, avg loss so far 0.4083
+  epoch 35: 300/1201 scenes, avg loss so far 0.4061
+  epoch 35: 400/1201 scenes, avg loss so far 0.4199
+  epoch 35: 500/1201 scenes, avg loss so far 0.4123
+  epoch 35: 600/1201 scenes, avg loss so far 0.4125
+  epoch 35: 700/1201 scenes, avg loss so far 0.4159
+  epoch 35: 800/1201 scenes, avg loss so far 0.4210
+  epoch 35: 900/1201 scenes, avg loss so far 0.4187
+  epoch 35: 1000/1201 scenes, avg loss so far 0.4232
+  epoch 35: 1100/1201 scenes, avg loss so far 0.4186
+  epoch 35: 1200/1201 scenes, avg loss so far 0.4210
+[epoch 35] lr: 3.77e-04 | train hard 0.4209 soft 1.1731 | val hard 1.1606 soft 1.0732 agree 0.661 mIoU 0.4360
+[checkpoint] saved at epoch 35
+[checkpoint] new best (val mIoU 0.4360)
+  epoch 36: 100/1201 scenes, avg loss so far 0.3864
+  epoch 36: 200/1201 scenes, avg loss so far 0.3929
+  epoch 36: 300/1201 scenes, avg loss so far 0.3964
+  epoch 36: 400/1201 scenes, avg loss so far 0.4040
+  epoch 36: 500/1201 scenes, avg loss so far 0.4038
+  epoch 36: 600/1201 scenes, avg loss so far 0.4110
+  epoch 36: 700/1201 scenes, avg loss so far 0.4081
+  epoch 36: 800/1201 scenes, avg loss so far 0.4083
+  epoch 36: 900/1201 scenes, avg loss so far 0.4053
+  epoch 36: 1000/1201 scenes, avg loss so far 0.4085
+  epoch 36: 1100/1201 scenes, avg loss so far 0.4094
+  epoch 36: 1200/1201 scenes, avg loss so far 0.4104
+[epoch 36] lr: 3.52e-04 | train hard 0.4103 soft 1.1813 | val hard 1.1792 soft 1.0792 agree 0.669 mIoU 0.4234
+[checkpoint] saved at epoch 36
+  epoch 37: 100/1201 scenes, avg loss so far 0.3913
+  epoch 37: 200/1201 scenes, avg loss so far 0.4052
+  epoch 37: 300/1201 scenes, avg loss so far 0.4019
+  epoch 37: 400/1201 scenes, avg loss so far 0.4124
+  epoch 37: 500/1201 scenes, avg loss so far 0.4071
+  epoch 37: 600/1201 scenes, avg loss so far 0.4061
+  epoch 37: 700/1201 scenes, avg loss so far 0.4044
+  epoch 37: 800/1201 scenes, avg loss so far 0.3994
+  epoch 37: 900/1201 scenes, avg loss so far 0.3994
+  epoch 37: 1000/1201 scenes, avg loss so far 0.3964
+  epoch 37: 1100/1201 scenes, avg loss so far 0.3952
+  epoch 37: 1200/1201 scenes, avg loss so far 0.3978
+[epoch 37] lr: 3.28e-04 | train hard 0.3980 soft 1.1938 | val hard 1.1319 soft 1.0780 agree 0.676 mIoU 0.4438
+[checkpoint] saved at epoch 37
+[checkpoint] new best (val mIoU 0.4438)
+  epoch 38: 100/1201 scenes, avg loss so far 0.3890
+  epoch 38: 200/1201 scenes, avg loss so far 0.3989
+  epoch 38: 300/1201 scenes, avg loss so far 0.3899
+  epoch 38: 400/1201 scenes, avg loss so far 0.3885
+  epoch 38: 500/1201 scenes, avg loss so far 0.3917
+  epoch 38: 600/1201 scenes, avg loss so far 0.3882
+  epoch 38: 700/1201 scenes, avg loss so far 0.3906
+  epoch 38: 800/1201 scenes, avg loss so far 0.3922
+  epoch 38: 900/1201 scenes, avg loss so far 0.3907
+  epoch 38: 1000/1201 scenes, avg loss so far 0.3906
+  epoch 38: 1100/1201 scenes, avg loss so far 0.3930
+  epoch 38: 1200/1201 scenes, avg loss so far 0.3912
+[epoch 38] lr: 3.04e-04 | train hard 0.3916 soft 1.2074 | val hard 1.1683 soft 1.1069 agree 0.676 mIoU 0.4212
+[checkpoint] saved at epoch 38
+  epoch 39: 100/1201 scenes, avg loss so far 0.3793
+  epoch 39: 200/1201 scenes, avg loss so far 0.3541
+  epoch 39: 300/1201 scenes, avg loss so far 0.3649
+  epoch 39: 400/1201 scenes, avg loss so far 0.3721
+  epoch 39: 500/1201 scenes, avg loss so far 0.3696
+  epoch 39: 600/1201 scenes, avg loss so far 0.3729
+  epoch 39: 700/1201 scenes, avg loss so far 0.3756
+  epoch 39: 800/1201 scenes, avg loss so far 0.3798
+  epoch 39: 900/1201 scenes, avg loss so far 0.3766
+  epoch 39: 1000/1201 scenes, avg loss so far 0.3778
+  epoch 39: 1100/1201 scenes, avg loss so far 0.3826
+  epoch 39: 1200/1201 scenes, avg loss so far 0.3846
+[epoch 39] lr: 2.80e-04 | train hard 0.3848 soft 1.2190 | val hard 1.1019 soft 1.1158 agree 0.673 mIoU 0.4621
+[checkpoint] saved at epoch 39
+[checkpoint] new best (val mIoU 0.4621)
+  epoch 40: 100/1201 scenes, avg loss so far 0.3621
+  epoch 40: 200/1201 scenes, avg loss so far 0.3606
+  epoch 40: 300/1201 scenes, avg loss so far 0.3635
+  epoch 40: 400/1201 scenes, avg loss so far 0.3657
+  epoch 40: 500/1201 scenes, avg loss so far 0.3726
+  epoch 40: 600/1201 scenes, avg loss so far 0.3754
+  epoch 40: 700/1201 scenes, avg loss so far 0.3761
+  epoch 40: 800/1201 scenes, avg loss so far 0.3753
+  epoch 40: 900/1201 scenes, avg loss so far 0.3758
+  epoch 40: 1000/1201 scenes, avg loss so far 0.3760
+  epoch 40: 1100/1201 scenes, avg loss so far 0.3773
+  epoch 40: 1200/1201 scenes, avg loss so far 0.3760
+[epoch 40] lr: 2.58e-04 | train hard 0.3761 soft 1.2291 | val hard 1.2335 soft 1.1466 agree 0.658 mIoU 0.4086
+[checkpoint] saved at epoch 40
+  epoch 41: 100/1201 scenes, avg loss so far 0.3958
+  epoch 41: 200/1201 scenes, avg loss so far 0.3856
+  epoch 41: 300/1201 scenes, avg loss so far 0.3799
+  epoch 41: 400/1201 scenes, avg loss so far 0.3714
+  epoch 41: 500/1201 scenes, avg loss so far 0.3677
+  epoch 41: 600/1201 scenes, avg loss so far 0.3705
+  epoch 41: 700/1201 scenes, avg loss so far 0.3731
+  epoch 41: 800/1201 scenes, avg loss so far 0.3718
+  epoch 41: 900/1201 scenes, avg loss so far 0.3696
+  epoch 41: 1000/1201 scenes, avg loss so far 0.3713
+  epoch 41: 1100/1201 scenes, avg loss so far 0.3712
+  epoch 41: 1200/1201 scenes, avg loss so far 0.3708
+[epoch 41] lr: 2.35e-04 | train hard 0.3706 soft 1.2431 | val hard 1.4546 soft 1.2977 agree 0.633 mIoU 0.3476
+[checkpoint] saved at epoch 41
+  epoch 42: 100/1201 scenes, avg loss so far 0.3528
+  epoch 42: 200/1201 scenes, avg loss so far 0.3425
+  epoch 42: 300/1201 scenes, avg loss so far 0.3464
+  epoch 42: 400/1201 scenes, avg loss so far 0.3491
+  epoch 42: 500/1201 scenes, avg loss so far 0.3536
+  epoch 42: 600/1201 scenes, avg loss so far 0.3536
+  epoch 42: 700/1201 scenes, avg loss so far 0.3551
+  epoch 42: 800/1201 scenes, avg loss so far 0.3561
+  epoch 42: 900/1201 scenes, avg loss so far 0.3553
+  epoch 42: 1000/1201 scenes, avg loss so far 0.3572
+  epoch 42: 1100/1201 scenes, avg loss so far 0.3596
+  epoch 42: 1200/1201 scenes, avg loss so far 0.3603
+[epoch 42] lr: 2.14e-04 | train hard 0.3602 soft 1.2450 | val hard 1.2864 soft 1.1790 agree 0.662 mIoU 0.3786
+[checkpoint] saved at epoch 42
+  epoch 43: 100/1201 scenes, avg loss so far 0.3524
+  epoch 43: 200/1201 scenes, avg loss so far 0.3469
+  epoch 43: 300/1201 scenes, avg loss so far 0.3389
+  epoch 43: 400/1201 scenes, avg loss so far 0.3389
+  epoch 43: 500/1201 scenes, avg loss so far 0.3433
+  epoch 43: 600/1201 scenes, avg loss so far 0.3461
+  epoch 43: 700/1201 scenes, avg loss so far 0.3480
+  epoch 43: 800/1201 scenes, avg loss so far 0.3484
+  epoch 43: 900/1201 scenes, avg loss so far 0.3499
+  epoch 43: 1000/1201 scenes, avg loss so far 0.3522
+  epoch 43: 1100/1201 scenes, avg loss so far 0.3531
+  epoch 43: 1200/1201 scenes, avg loss so far 0.3543
+[epoch 43] lr: 1.93e-04 | train hard 0.3542 soft 1.2625 | val hard 1.1923 soft 1.1454 agree 0.666 mIoU 0.4333
+[checkpoint] saved at epoch 43
+  epoch 44: 100/1201 scenes, avg loss so far 0.3360
+  epoch 44: 200/1201 scenes, avg loss so far 0.3420
+  epoch 44: 300/1201 scenes, avg loss so far 0.3450
+  epoch 44: 400/1201 scenes, avg loss so far 0.3463
+  epoch 44: 500/1201 scenes, avg loss so far 0.3430
+  epoch 44: 600/1201 scenes, avg loss so far 0.3447
+  epoch 44: 700/1201 scenes, avg loss so far 0.3421
+  epoch 44: 800/1201 scenes, avg loss so far 0.3438
+  epoch 44: 900/1201 scenes, avg loss so far 0.3443
+  epoch 44: 1000/1201 scenes, avg loss so far 0.3469
+  epoch 44: 1100/1201 scenes, avg loss so far 0.3477
+  epoch 44: 1200/1201 scenes, avg loss so far 0.3487
+[epoch 44] lr: 1.74e-04 | train hard 0.3490 soft 1.2829 | val hard 1.2405 soft 1.2266 agree 0.663 mIoU 0.4274
+[checkpoint] saved at epoch 44
+  epoch 45: 100/1201 scenes, avg loss so far 0.3122
+  epoch 45: 200/1201 scenes, avg loss so far 0.3335
+  epoch 45: 300/1201 scenes, avg loss so far 0.3337
+  epoch 45: 400/1201 scenes, avg loss so far 0.3290
+  epoch 45: 500/1201 scenes, avg loss so far 0.3326
+  epoch 45: 600/1201 scenes, avg loss so far 0.3360
+  epoch 45: 700/1201 scenes, avg loss so far 0.3370
+  epoch 45: 800/1201 scenes, avg loss so far 0.3380
+  epoch 45: 900/1201 scenes, avg loss so far 0.3398
+  epoch 45: 1000/1201 scenes, avg loss so far 0.3392
+  epoch 45: 1100/1201 scenes, avg loss so far 0.3435
+  epoch 45: 1200/1201 scenes, avg loss so far 0.3461
+[epoch 45] lr: 1.55e-04 | train hard 0.3461 soft 1.2767 | val hard 1.2266 soft 1.1674 agree 0.668 mIoU 0.4155
+[checkpoint] saved at epoch 45
+  epoch 46: 100/1201 scenes, avg loss so far 0.3508
+  epoch 46: 200/1201 scenes, avg loss so far 0.3305
+  epoch 46: 300/1201 scenes, avg loss so far 0.3263
+  epoch 46: 400/1201 scenes, avg loss so far 0.3322
+  epoch 46: 500/1201 scenes, avg loss so far 0.3300
+  epoch 46: 600/1201 scenes, avg loss so far 0.3286
+  epoch 46: 700/1201 scenes, avg loss so far 0.3355
+  epoch 46: 800/1201 scenes, avg loss so far 0.3377
+  epoch 46: 900/1201 scenes, avg loss so far 0.3368
+  epoch 46: 1000/1201 scenes, avg loss so far 0.3363
+  epoch 46: 1100/1201 scenes, avg loss so far 0.3374
+  epoch 46: 1200/1201 scenes, avg loss so far 0.3385
+[epoch 46] lr: 1.37e-04 | train hard 0.3384 soft 1.2858 | val hard 1.2869 soft 1.2391 agree 0.656 mIoU 0.3936
+[checkpoint] saved at epoch 46
+  epoch 47: 100/1201 scenes, avg loss so far 0.3611
+  epoch 47: 200/1201 scenes, avg loss so far 0.3441
+  epoch 47: 300/1201 scenes, avg loss so far 0.3392
+  epoch 47: 400/1201 scenes, avg loss so far 0.3370
+  epoch 47: 500/1201 scenes, avg loss so far 0.3369
+  epoch 47: 600/1201 scenes, avg loss so far 0.3378
+  epoch 47: 700/1201 scenes, avg loss so far 0.3355
+  epoch 47: 800/1201 scenes, avg loss so far 0.3362
+  epoch 47: 900/1201 scenes, avg loss so far 0.3326
+  epoch 47: 1000/1201 scenes, avg loss so far 0.3323
+  epoch 47: 1100/1201 scenes, avg loss so far 0.3313
+  epoch 47: 1200/1201 scenes, avg loss so far 0.3318
+[epoch 47] lr: 1.20e-04 | train hard 0.3317 soft 1.2969 | val hard 1.2428 soft 1.1919 agree 0.669 mIoU 0.4135
+[checkpoint] saved at epoch 47
+  epoch 48: 100/1201 scenes, avg loss so far 0.3312
+  epoch 48: 200/1201 scenes, avg loss so far 0.3238
+  epoch 48: 300/1201 scenes, avg loss so far 0.3296
+  epoch 48: 400/1201 scenes, avg loss so far 0.3258
+  epoch 48: 500/1201 scenes, avg loss so far 0.3280
+  epoch 48: 600/1201 scenes, avg loss so far 0.3305
+  epoch 48: 700/1201 scenes, avg loss so far 0.3323
+  epoch 48: 800/1201 scenes, avg loss so far 0.3317
+  epoch 48: 900/1201 scenes, avg loss so far 0.3279
+  epoch 48: 1000/1201 scenes, avg loss so far 0.3256
+  epoch 48: 1100/1201 scenes, avg loss so far 0.3299
+  epoch 48: 1200/1201 scenes, avg loss so far 0.3282
+[epoch 48] lr: 1.05e-04 | train hard 0.3284 soft 1.2976 | val hard 1.1978 soft 1.2474 agree 0.671 mIoU 0.4518
+[checkpoint] saved at epoch 48
+  epoch 49: 100/1201 scenes, avg loss so far 0.3209
+  epoch 49: 200/1201 scenes, avg loss so far 0.3261
+  epoch 49: 300/1201 scenes, avg loss so far 0.3228
+  epoch 49: 400/1201 scenes, avg loss so far 0.3276
+  epoch 49: 500/1201 scenes, avg loss so far 0.3250
+  epoch 49: 600/1201 scenes, avg loss so far 0.3257
+  epoch 49: 700/1201 scenes, avg loss so far 0.3240
+  epoch 49: 800/1201 scenes, avg loss so far 0.3195
+  epoch 49: 900/1201 scenes, avg loss so far 0.3163
+  epoch 49: 1000/1201 scenes, avg loss so far 0.3216
+  epoch 49: 1100/1201 scenes, avg loss so far 0.3227
+  epoch 49: 1200/1201 scenes, avg loss so far 0.3245
+[epoch 49] lr: 8.99e-05 | train hard 0.3244 soft 1.3086 | val hard 1.2903 soft 1.3279 agree 0.646 mIoU 0.4257
+[checkpoint] saved at epoch 49
+  epoch 50: 100/1201 scenes, avg loss so far 0.2926
+  epoch 50: 200/1201 scenes, avg loss so far 0.3162
+  epoch 50: 300/1201 scenes, avg loss so far 0.3164
+  epoch 50: 400/1201 scenes, avg loss so far 0.3166
+  epoch 50: 500/1201 scenes, avg loss so far 0.3158
+  epoch 50: 600/1201 scenes, avg loss so far 0.3183
+  epoch 50: 700/1201 scenes, avg loss so far 0.3177
+  epoch 50: 800/1201 scenes, avg loss so far 0.3201
+  epoch 50: 900/1201 scenes, avg loss so far 0.3212
+  epoch 50: 1000/1201 scenes, avg loss so far 0.3214
+  epoch 50: 1100/1201 scenes, avg loss so far 0.3225
+  epoch 50: 1200/1201 scenes, avg loss so far 0.3224
+[epoch 50] lr: 7.63e-05 | train hard 0.3224 soft 1.3117 | val hard 1.1722 soft 1.1921 agree 0.677 mIoU 0.4597
+[checkpoint] saved at epoch 50
+  epoch 51: 100/1201 scenes, avg loss so far 0.3485
+  epoch 51: 200/1201 scenes, avg loss so far 0.3456
+  epoch 51: 300/1201 scenes, avg loss so far 0.3355
+  epoch 51: 400/1201 scenes, avg loss so far 0.3284
+  epoch 51: 500/1201 scenes, avg loss so far 0.3226
+  epoch 51: 600/1201 scenes, avg loss so far 0.3259
+  epoch 51: 700/1201 scenes, avg loss so far 0.3217
+  epoch 51: 800/1201 scenes, avg loss so far 0.3181
+  epoch 51: 900/1201 scenes, avg loss so far 0.3190
+  epoch 51: 1000/1201 scenes, avg loss so far 0.3195
+  epoch 51: 1100/1201 scenes, avg loss so far 0.3189
+  epoch 51: 1200/1201 scenes, avg loss so far 0.3184
+[epoch 51] lr: 6.40e-05 | train hard 0.3182 soft 1.3212 | val hard 1.3633 soft 1.3004 agree 0.657 mIoU 0.3856
+[checkpoint] saved at epoch 51
+  epoch 52: 100/1201 scenes, avg loss so far 0.3137
+  epoch 52: 200/1201 scenes, avg loss so far 0.3164
+  epoch 52: 300/1201 scenes, avg loss so far 0.3185
+  epoch 52: 400/1201 scenes, avg loss so far 0.3221
+  epoch 52: 500/1201 scenes, avg loss so far 0.3203
+  epoch 52: 600/1201 scenes, avg loss so far 0.3203
+  epoch 52: 700/1201 scenes, avg loss so far 0.3178
+  epoch 52: 800/1201 scenes, avg loss so far 0.3181
+  epoch 52: 900/1201 scenes, avg loss so far 0.3178
+  epoch 52: 1000/1201 scenes, avg loss so far 0.3169
+  epoch 52: 1100/1201 scenes, avg loss so far 0.3180
+  epoch 52: 1200/1201 scenes, avg loss so far 0.3193
+[epoch 52] lr: 5.28e-05 | train hard 0.3196 soft 1.3236 | val hard 1.2366 soft 1.2411 agree 0.656 mIoU 0.4247
+[checkpoint] saved at epoch 52
+  epoch 53: 100/1201 scenes, avg loss so far 0.3242
+  epoch 53: 200/1201 scenes, avg loss so far 0.3131
+  epoch 53: 300/1201 scenes, avg loss so far 0.3118
+  epoch 53: 400/1201 scenes, avg loss so far 0.3150
+  epoch 53: 500/1201 scenes, avg loss so far 0.3152
+  epoch 53: 600/1201 scenes, avg loss so far 0.3144
+  epoch 53: 700/1201 scenes, avg loss so far 0.3143
+  epoch 53: 800/1201 scenes, avg loss so far 0.3163
+  epoch 53: 900/1201 scenes, avg loss so far 0.3155
+  epoch 53: 1000/1201 scenes, avg loss so far 0.3169
+  epoch 53: 1100/1201 scenes, avg loss so far 0.3145
+  epoch 53: 1200/1201 scenes, avg loss so far 0.3132
+[epoch 53] lr: 4.29e-05 | train hard 0.3132 soft 1.3285 | val hard 1.2942 soft 1.2437 agree 0.662 mIoU 0.3991
+[checkpoint] saved at epoch 53
+  epoch 54: 100/1201 scenes, avg loss so far 0.3188
+  epoch 54: 200/1201 scenes, avg loss so far 0.3158
+  epoch 54: 300/1201 scenes, avg loss so far 0.3153
+  epoch 54: 400/1201 scenes, avg loss so far 0.3158
+  epoch 54: 500/1201 scenes, avg loss so far 0.3151
+  epoch 54: 600/1201 scenes, avg loss so far 0.3143
+  epoch 54: 700/1201 scenes, avg loss so far 0.3158
+  epoch 54: 800/1201 scenes, avg loss so far 0.3131
+  epoch 54: 900/1201 scenes, avg loss so far 0.3123
+  epoch 54: 1000/1201 scenes, avg loss so far 0.3126
+  epoch 54: 1100/1201 scenes, avg loss so far 0.3144
+  epoch 54: 1200/1201 scenes, avg loss so far 0.3127
+[epoch 54] lr: 3.42e-05 | train hard 0.3126 soft 1.3291 | val hard 1.2912 soft 1.2240 agree 0.659 mIoU 0.3970
+[checkpoint] saved at epoch 54
+  epoch 55: 100/1201 scenes, avg loss so far 0.2890
+  epoch 55: 200/1201 scenes, avg loss so far 0.2937
+  epoch 55: 300/1201 scenes, avg loss so far 0.2992
+  epoch 55: 400/1201 scenes, avg loss so far 0.3103
+  epoch 55: 500/1201 scenes, avg loss so far 0.3085
+  epoch 55: 600/1201 scenes, avg loss so far 0.3118
+  epoch 55: 700/1201 scenes, avg loss so far 0.3118
+  epoch 55: 800/1201 scenes, avg loss so far 0.3130
+  epoch 55: 900/1201 scenes, avg loss so far 0.3154
+  epoch 55: 1000/1201 scenes, avg loss so far 0.3136
+  epoch 55: 1100/1201 scenes, avg loss so far 0.3137
+  epoch 55: 1200/1201 scenes, avg loss so far 0.3112
+[epoch 55] lr: 2.69e-05 | train hard 0.3110 soft 1.3290 | val hard 1.2835 soft 1.2174 agree 0.656 mIoU 0.4045
+[checkpoint] saved at epoch 55
+  epoch 56: 100/1201 scenes, avg loss so far 0.3392
+  epoch 56: 200/1201 scenes, avg loss so far 0.3165
+  epoch 56: 300/1201 scenes, avg loss so far 0.3034
+  epoch 56: 400/1201 scenes, avg loss so far 0.3031
+  epoch 56: 500/1201 scenes, avg loss so far 0.3105
+  epoch 56: 600/1201 scenes, avg loss so far 0.3118
+  epoch 56: 700/1201 scenes, avg loss so far 0.3092
+  epoch 56: 800/1201 scenes, avg loss so far 0.3116
+  epoch 56: 900/1201 scenes, avg loss so far 0.3120
+  epoch 56: 1000/1201 scenes, avg loss so far 0.3111
+  epoch 56: 1100/1201 scenes, avg loss so far 0.3109
+  epoch 56: 1200/1201 scenes, avg loss so far 0.3105
+[epoch 56] lr: 2.08e-05 | train hard 0.3105 soft 1.3288 | val hard 1.2290 soft 1.2046 agree 0.672 mIoU 0.4205
+[checkpoint] saved at epoch 56
+  epoch 57: 100/1201 scenes, avg loss so far 0.3076
+  epoch 57: 200/1201 scenes, avg loss so far 0.2993
+  epoch 57: 300/1201 scenes, avg loss so far 0.3066
+  epoch 57: 400/1201 scenes, avg loss so far 0.3034
+  epoch 57: 500/1201 scenes, avg loss so far 0.3110
+  epoch 57: 600/1201 scenes, avg loss so far 0.3099
+  epoch 57: 700/1201 scenes, avg loss so far 0.3092
+  epoch 57: 800/1201 scenes, avg loss so far 0.3080
+  epoch 57: 900/1201 scenes, avg loss so far 0.3081
+  epoch 57: 1000/1201 scenes, avg loss so far 0.3092
+  epoch 57: 1100/1201 scenes, avg loss so far 0.3086
+  epoch 57: 1200/1201 scenes, avg loss so far 0.3075
+[epoch 57] lr: 1.61e-05 | train hard 0.3075 soft 1.3347 | val hard 1.2706 soft 1.2558 agree 0.668 mIoU 0.4162
+[checkpoint] saved at epoch 57
+  epoch 58: 100/1201 scenes, avg loss so far 0.3063
+  epoch 58: 200/1201 scenes, avg loss so far 0.3115
+  epoch 58: 300/1201 scenes, avg loss so far 0.3113
+  epoch 58: 400/1201 scenes, avg loss so far 0.3099
+  epoch 58: 500/1201 scenes, avg loss so far 0.3084
+  epoch 58: 600/1201 scenes, avg loss so far 0.3081
+  epoch 58: 700/1201 scenes, avg loss so far 0.3094
+  epoch 58: 800/1201 scenes, avg loss so far 0.3088
+  epoch 58: 900/1201 scenes, avg loss so far 0.3092
+  epoch 58: 1000/1201 scenes, avg loss so far 0.3104
+  epoch 58: 1100/1201 scenes, avg loss so far 0.3079
+  epoch 58: 1200/1201 scenes, avg loss so far 0.3093
+[epoch 58] lr: 1.27e-05 | train hard 0.3092 soft 1.3357 | val hard 1.2649 soft 1.2381 agree 0.668 mIoU 0.4151
+[checkpoint] saved at epoch 58
+  epoch 59: 100/1201 scenes, avg loss so far 0.2976
+  epoch 59: 200/1201 scenes, avg loss so far 0.2865
+  epoch 59: 300/1201 scenes, avg loss so far 0.2947
+  epoch 59: 400/1201 scenes, avg loss so far 0.3040
+  epoch 59: 500/1201 scenes, avg loss so far 0.3063
+  epoch 59: 600/1201 scenes, avg loss so far 0.3074
+  epoch 59: 700/1201 scenes, avg loss so far 0.3058
+  epoch 59: 800/1201 scenes, avg loss so far 0.3030
+  epoch 59: 900/1201 scenes, avg loss so far 0.3027
+  epoch 59: 1000/1201 scenes, avg loss so far 0.3028
+  epoch 59: 1100/1201 scenes, avg loss so far 0.3062
+  epoch 59: 1200/1201 scenes, avg loss so far 0.3085
+[epoch 59] lr: 1.07e-05 | train hard 0.3085 soft 1.3354 | val hard 1.2253 soft 1.2228 agree 0.662 mIoU 0.4350
+[checkpoint] saved at epoch 59
+
+TRAINING DONE

@@ -1,0 +1,30 @@
+Epoch 44: calibrated on 300 training scenes
+Epoch 44: mIoU20=43.887% | saved curve=43.888% | difference=-0.001 points
+Epoch 46: calibrated on 300 training scenes
+Epoch 46: mIoU20=40.831% | saved curve=40.832% | difference=-0.000 points
+Epoch 51: calibrated on 300 training scenes
+Epoch 51: mIoU20=43.794% | saved curve=43.794% | difference=-0.000 points
+
+Class             IoU44   IoU46   IoU51    44→46    46→51
+toilet            54.36   42.86   52.03   -11.50    +9.16
+curtain           24.57   15.42   22.47    -9.15    +7.05
+bed               34.80   26.30   29.06    -8.50    +2.77
+counter           44.98   37.13   45.86    -7.85    +8.73
+refrigerator      28.38   23.32   27.63    -5.06    +4.31
+desk              26.85   22.64   24.27    -4.22    +1.64
+shower curtain    17.91   14.09   22.32    -3.82    +8.23
+picture           16.35   12.71   14.60    -3.64    +1.89
+sofa              60.89   58.37   60.86    -2.52    +2.49
+bathtub           28.98   26.70   34.29    -2.28    +7.59
+cabinet           42.92   41.12   42.78    -1.80    +1.65
+sink              46.08   44.61   46.22    -1.46    +1.60
+bookshelf         56.55   56.03   54.83    -0.51    -1.20
+wall              70.64   70.42   71.16    -0.23    +0.74
+otherfurniture    26.94   26.77   27.63    -0.17    +0.86
+window            40.92   40.81   41.23    -0.11    +0.42
+floor             92.86   92.82   92.83    -0.04    +0.01
+door              36.37   36.52   37.88    +0.15    +1.36
+table             50.93   51.69   51.11    +0.76    -0.58
+chair             75.47   76.30   76.83    +0.83    +0.53
+
+Saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/class_dip_44_46_51.csv

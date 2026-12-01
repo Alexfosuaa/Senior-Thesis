@@ -1,0 +1,923 @@
+[curve] Original RGB student | seed 0 | Adam starting lr 0.0005
+[setup] {'run_name': 'student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve', 'alpha': 0.5, 'temperature': 0.25, 'epochs': 60, 'seed': 0, 'class_weighted_kd': False, 'teacher_weights': '/home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_checkpoints/teacher_class_weights.pt', 'agreement_gated_kd': True}
+[setup] device: cuda
+[data] train scenes: 1201, val scenes: 312
+[data] teacher sources: {'pla': ('pla_pg_calib', '_vh_clean_2.pt', 1.0), 'openscene': ('openscene_repeat5', '_vh_clean_2.pt', 0.2), 'mosaic3d': ('mosaic3d', '.pt', 1.0)}
+[setup] teacher weighting: per-class
+  epoch 0: 100/1201 scenes, avg loss so far 2.0918
+  epoch 0: 200/1201 scenes, avg loss so far 1.9498
+  epoch 0: 300/1201 scenes, avg loss so far 1.8926
+  epoch 0: 400/1201 scenes, avg loss so far 1.8447
+  epoch 0: 500/1201 scenes, avg loss so far 1.8000
+  epoch 0: 600/1201 scenes, avg loss so far 1.7606
+  epoch 0: 700/1201 scenes, avg loss so far 1.7228
+  epoch 0: 800/1201 scenes, avg loss so far 1.6879
+  epoch 0: 900/1201 scenes, avg loss so far 1.6618
+  epoch 0: 1000/1201 scenes, avg loss so far 1.6478
+  epoch 0: 1100/1201 scenes, avg loss so far 1.6317
+  epoch 0: 1200/1201 scenes, avg loss so far 1.6119
+[epoch 0] lr: 5.00e-04 | train hard 2.0077 soft 1.2175 | val hard 1.7828 soft 0.9571 agree 0.575 mIoU 0.1720
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_00.pt
+[checkpoint] saved at epoch 0
+[checkpoint] new best (val mIoU 0.1720)
+  epoch 1: 100/1201 scenes, avg loss so far 1.3812
+  epoch 1: 200/1201 scenes, avg loss so far 1.3588
+  epoch 1: 300/1201 scenes, avg loss so far 1.3467
+  epoch 1: 400/1201 scenes, avg loss so far 1.3398
+  epoch 1: 500/1201 scenes, avg loss so far 1.3287
+  epoch 1: 600/1201 scenes, avg loss so far 1.3204
+  epoch 1: 700/1201 scenes, avg loss so far 1.3110
+  epoch 1: 800/1201 scenes, avg loss so far 1.3141
+  epoch 1: 900/1201 scenes, avg loss so far 1.3149
+  epoch 1: 1000/1201 scenes, avg loss so far 1.3070
+  epoch 1: 1100/1201 scenes, avg loss so far 1.2999
+  epoch 1: 1200/1201 scenes, avg loss so far 1.2910
+[epoch 1] lr: 5.00e-04 | train hard 1.6083 soft 0.9729 | val hard 1.5777 soft 0.8218 agree 0.608 mIoU 0.2170
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_01.pt
+[checkpoint] saved at epoch 1
+[checkpoint] new best (val mIoU 0.2170)
+  epoch 2: 100/1201 scenes, avg loss so far 1.1703
+  epoch 2: 200/1201 scenes, avg loss so far 1.1657
+  epoch 2: 300/1201 scenes, avg loss so far 1.1687
+  epoch 2: 400/1201 scenes, avg loss so far 1.1622
+  epoch 2: 500/1201 scenes, avg loss so far 1.1700
+  epoch 2: 600/1201 scenes, avg loss so far 1.1658
+  epoch 2: 700/1201 scenes, avg loss so far 1.1646
+  epoch 2: 800/1201 scenes, avg loss so far 1.1650
+  epoch 2: 900/1201 scenes, avg loss so far 1.1650
+  epoch 2: 1000/1201 scenes, avg loss so far 1.1552
+  epoch 2: 1100/1201 scenes, avg loss so far 1.1534
+  epoch 2: 1200/1201 scenes, avg loss so far 1.1472
+[epoch 2] lr: 4.99e-04 | train hard 1.4239 soft 0.8706 | val hard 1.4968 soft 0.7686 agree 0.622 mIoU 0.2511
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_02.pt
+[checkpoint] saved at epoch 2
+[checkpoint] new best (val mIoU 0.2511)
+  epoch 3: 100/1201 scenes, avg loss so far 1.0649
+  epoch 3: 200/1201 scenes, avg loss so far 1.0641
+  epoch 3: 300/1201 scenes, avg loss so far 1.0762
+  epoch 3: 400/1201 scenes, avg loss so far 1.0514
+  epoch 3: 500/1201 scenes, avg loss so far 1.0458
+  epoch 3: 600/1201 scenes, avg loss so far 1.0407
+  epoch 3: 700/1201 scenes, avg loss so far 1.0438
+  epoch 3: 800/1201 scenes, avg loss so far 1.0495
+  epoch 3: 900/1201 scenes, avg loss so far 1.0499
+  epoch 3: 1000/1201 scenes, avg loss so far 1.0502
+  epoch 3: 1100/1201 scenes, avg loss so far 1.0462
+  epoch 3: 1200/1201 scenes, avg loss so far 1.0438
+[epoch 3] lr: 4.97e-04 | train hard 1.2904 soft 0.7965 | val hard 1.3798 soft 0.7021 agree 0.644 mIoU 0.2986
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_03.pt
+[checkpoint] saved at epoch 3
+[checkpoint] new best (val mIoU 0.2986)
+  epoch 4: 100/1201 scenes, avg loss so far 1.0455
+  epoch 4: 200/1201 scenes, avg loss so far 1.0329
+  epoch 4: 300/1201 scenes, avg loss so far 1.0102
+  epoch 4: 400/1201 scenes, avg loss so far 1.0039
+  epoch 4: 500/1201 scenes, avg loss so far 0.9916
+  epoch 4: 600/1201 scenes, avg loss so far 0.9888
+  epoch 4: 700/1201 scenes, avg loss so far 0.9788
+  epoch 4: 800/1201 scenes, avg loss so far 0.9742
+  epoch 4: 900/1201 scenes, avg loss so far 0.9737
+  epoch 4: 1000/1201 scenes, avg loss so far 0.9691
+  epoch 4: 1100/1201 scenes, avg loss so far 0.9674
+  epoch 4: 1200/1201 scenes, avg loss so far 0.9604
+[epoch 4] lr: 4.95e-04 | train hard 1.1834 soft 0.7372 | val hard 1.3404 soft 0.6579 agree 0.669 mIoU 0.3205
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_04.pt
+[checkpoint] saved at epoch 4
+[checkpoint] new best (val mIoU 0.3205)
+  epoch 5: 100/1201 scenes, avg loss so far 0.9279
+  epoch 5: 200/1201 scenes, avg loss so far 0.9158
+  epoch 5: 300/1201 scenes, avg loss so far 0.9176
+  epoch 5: 400/1201 scenes, avg loss so far 0.9292
+  epoch 5: 500/1201 scenes, avg loss so far 0.9175
+  epoch 5: 600/1201 scenes, avg loss so far 0.9148
+  epoch 5: 700/1201 scenes, avg loss so far 0.9089
+  epoch 5: 800/1201 scenes, avg loss so far 0.8994
+  epoch 5: 900/1201 scenes, avg loss so far 0.8947
+  epoch 5: 1000/1201 scenes, avg loss so far 0.8918
+  epoch 5: 1100/1201 scenes, avg loss so far 0.8955
+  epoch 5: 1200/1201 scenes, avg loss so far 0.8936
+[epoch 5] lr: 4.92e-04 | train hard 1.1011 soft 0.6857 | val hard 1.3200 soft 0.6521 agree 0.658 mIoU 0.3231
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_05.pt
+[checkpoint] saved at epoch 5
+[checkpoint] new best (val mIoU 0.3231)
+  epoch 6: 100/1201 scenes, avg loss so far 0.8080
+  epoch 6: 200/1201 scenes, avg loss so far 0.8225
+  epoch 6: 300/1201 scenes, avg loss so far 0.8129
+  epoch 6: 400/1201 scenes, avg loss so far 0.8254
+  epoch 6: 500/1201 scenes, avg loss so far 0.8264
+  epoch 6: 600/1201 scenes, avg loss so far 0.8269
+  epoch 6: 700/1201 scenes, avg loss so far 0.8282
+  epoch 6: 800/1201 scenes, avg loss so far 0.8252
+  epoch 6: 900/1201 scenes, avg loss so far 0.8282
+  epoch 6: 1000/1201 scenes, avg loss so far 0.8256
+  epoch 6: 1100/1201 scenes, avg loss so far 0.8363
+  epoch 6: 1200/1201 scenes, avg loss so far 0.8355
+[epoch 6] lr: 4.88e-04 | train hard 1.0293 soft 0.6417 | val hard 1.2383 soft 0.6386 agree 0.672 mIoU 0.3515
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_06.pt
+[checkpoint] saved at epoch 6
+[checkpoint] new best (val mIoU 0.3515)
+  epoch 7: 100/1201 scenes, avg loss so far 0.7791
+  epoch 7: 200/1201 scenes, avg loss so far 0.7860
+  epoch 7: 300/1201 scenes, avg loss so far 0.8009
+  epoch 7: 400/1201 scenes, avg loss so far 0.7918
+  epoch 7: 500/1201 scenes, avg loss so far 0.7926
+  epoch 7: 600/1201 scenes, avg loss so far 0.7920
+  epoch 7: 700/1201 scenes, avg loss so far 0.7939
+  epoch 7: 800/1201 scenes, avg loss so far 0.7949
+  epoch 7: 900/1201 scenes, avg loss so far 0.7878
+  epoch 7: 1000/1201 scenes, avg loss so far 0.7850
+  epoch 7: 1100/1201 scenes, avg loss so far 0.7896
+  epoch 7: 1200/1201 scenes, avg loss so far 0.7895
+[epoch 7] lr: 4.84e-04 | train hard 0.9716 soft 0.6074 | val hard 1.2724 soft 0.6288 agree 0.673 mIoU 0.3480
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_07.pt
+[checkpoint] saved at epoch 7
+  epoch 8: 100/1201 scenes, avg loss so far 0.7786
+  epoch 8: 200/1201 scenes, avg loss so far 0.7830
+  epoch 8: 300/1201 scenes, avg loss so far 0.7687
+  epoch 8: 400/1201 scenes, avg loss so far 0.7494
+  epoch 8: 500/1201 scenes, avg loss so far 0.7587
+  epoch 8: 600/1201 scenes, avg loss so far 0.7601
+  epoch 8: 700/1201 scenes, avg loss so far 0.7538
+  epoch 8: 800/1201 scenes, avg loss so far 0.7552
+  epoch 8: 900/1201 scenes, avg loss so far 0.7545
+  epoch 8: 1000/1201 scenes, avg loss so far 0.7522
+  epoch 8: 1100/1201 scenes, avg loss so far 0.7534
+  epoch 8: 1200/1201 scenes, avg loss so far 0.7530
+[epoch 8] lr: 4.79e-04 | train hard 0.9259 soft 0.5804 | val hard 1.2461 soft 0.6075 agree 0.688 mIoU 0.3608
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_08.pt
+[checkpoint] saved at epoch 8
+[checkpoint] new best (val mIoU 0.3608)
+  epoch 9: 100/1201 scenes, avg loss so far 0.7272
+  epoch 9: 200/1201 scenes, avg loss so far 0.7286
+  epoch 9: 300/1201 scenes, avg loss so far 0.7124
+  epoch 9: 400/1201 scenes, avg loss so far 0.7156
+  epoch 9: 500/1201 scenes, avg loss so far 0.7083
+  epoch 9: 600/1201 scenes, avg loss so far 0.7081
+  epoch 9: 700/1201 scenes, avg loss so far 0.7125
+  epoch 9: 800/1201 scenes, avg loss so far 0.7102
+  epoch 9: 900/1201 scenes, avg loss so far 0.7171
+  epoch 9: 1000/1201 scenes, avg loss so far 0.7169
+  epoch 9: 1100/1201 scenes, avg loss so far 0.7199
+  epoch 9: 1200/1201 scenes, avg loss so far 0.7224
+[epoch 9] lr: 4.73e-04 | train hard 0.8868 soft 0.5576 | val hard 1.1822 soft 0.5718 agree 0.691 mIoU 0.3907
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_09.pt
+[checkpoint] saved at epoch 9
+[checkpoint] new best (val mIoU 0.3907)
+  epoch 10: 100/1201 scenes, avg loss so far 0.7224
+  epoch 10: 200/1201 scenes, avg loss so far 0.7031
+  epoch 10: 300/1201 scenes, avg loss so far 0.7017
+  epoch 10: 400/1201 scenes, avg loss so far 0.7012
+  epoch 10: 500/1201 scenes, avg loss so far 0.6974
+  epoch 10: 600/1201 scenes, avg loss so far 0.6869
+  epoch 10: 700/1201 scenes, avg loss so far 0.6878
+  epoch 10: 800/1201 scenes, avg loss so far 0.6854
+  epoch 10: 900/1201 scenes, avg loss so far 0.6892
+  epoch 10: 1000/1201 scenes, avg loss so far 0.6875
+  epoch 10: 1100/1201 scenes, avg loss so far 0.6877
+  epoch 10: 1200/1201 scenes, avg loss so far 0.6861
+[epoch 10] lr: 4.67e-04 | train hard 0.8416 soft 0.5308 | val hard 1.2558 soft 0.5836 agree 0.695 mIoU 0.3530
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_10.pt
+[checkpoint] saved at epoch 10
+  epoch 11: 100/1201 scenes, avg loss so far 0.6520
+  epoch 11: 200/1201 scenes, avg loss so far 0.6496
+  epoch 11: 300/1201 scenes, avg loss so far 0.6606
+  epoch 11: 400/1201 scenes, avg loss so far 0.6691
+  epoch 11: 500/1201 scenes, avg loss so far 0.6707
+  epoch 11: 600/1201 scenes, avg loss so far 0.6675
+  epoch 11: 700/1201 scenes, avg loss so far 0.6701
+  epoch 11: 800/1201 scenes, avg loss so far 0.6706
+  epoch 11: 900/1201 scenes, avg loss so far 0.6695
+  epoch 11: 1000/1201 scenes, avg loss so far 0.6644
+  epoch 11: 1100/1201 scenes, avg loss so far 0.6644
+  epoch 11: 1200/1201 scenes, avg loss so far 0.6622
+[epoch 11] lr: 4.60e-04 | train hard 0.8116 soft 0.5130 | val hard 1.2106 soft 0.5761 agree 0.683 mIoU 0.3728
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_11.pt
+[checkpoint] saved at epoch 11
+  epoch 12: 100/1201 scenes, avg loss so far 0.6680
+  epoch 12: 200/1201 scenes, avg loss so far 0.6537
+  epoch 12: 300/1201 scenes, avg loss so far 0.6376
+  epoch 12: 400/1201 scenes, avg loss so far 0.6426
+  epoch 12: 500/1201 scenes, avg loss so far 0.6407
+  epoch 12: 600/1201 scenes, avg loss so far 0.6387
+  epoch 12: 700/1201 scenes, avg loss so far 0.6373
+  epoch 12: 800/1201 scenes, avg loss so far 0.6407
+  epoch 12: 900/1201 scenes, avg loss so far 0.6431
+  epoch 12: 1000/1201 scenes, avg loss so far 0.6418
+  epoch 12: 1100/1201 scenes, avg loss so far 0.6399
+  epoch 12: 1200/1201 scenes, avg loss so far 0.6397
+[epoch 12] lr: 4.53e-04 | train hard 0.7823 soft 0.4969 | val hard 1.1971 soft 0.5468 agree 0.705 mIoU 0.3950
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_12.pt
+[checkpoint] saved at epoch 12
+[checkpoint] new best (val mIoU 0.3950)
+  epoch 13: 100/1201 scenes, avg loss so far 0.5743
+  epoch 13: 200/1201 scenes, avg loss so far 0.5938
+  epoch 13: 300/1201 scenes, avg loss so far 0.6075
+  epoch 13: 400/1201 scenes, avg loss so far 0.6102
+  epoch 13: 500/1201 scenes, avg loss so far 0.6124
+  epoch 13: 600/1201 scenes, avg loss so far 0.6107
+  epoch 13: 700/1201 scenes, avg loss so far 0.6192
+  epoch 13: 800/1201 scenes, avg loss so far 0.6234
+  epoch 13: 900/1201 scenes, avg loss so far 0.6248
+  epoch 13: 1000/1201 scenes, avg loss so far 0.6234
+  epoch 13: 1100/1201 scenes, avg loss so far 0.6191
+  epoch 13: 1200/1201 scenes, avg loss so far 0.6180
+[epoch 13] lr: 4.45e-04 | train hard 0.7561 soft 0.4795 | val hard 1.1170 soft 0.5265 agree 0.708 mIoU 0.4156
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_13.pt
+[checkpoint] saved at epoch 13
+[checkpoint] new best (val mIoU 0.4156)
+  epoch 14: 100/1201 scenes, avg loss so far 0.5940
+  epoch 14: 200/1201 scenes, avg loss so far 0.6107
+  epoch 14: 300/1201 scenes, avg loss so far 0.6146
+  epoch 14: 400/1201 scenes, avg loss so far 0.6111
+  epoch 14: 500/1201 scenes, avg loss so far 0.6074
+  epoch 14: 600/1201 scenes, avg loss so far 0.6017
+  epoch 14: 700/1201 scenes, avg loss so far 0.5958
+  epoch 14: 800/1201 scenes, avg loss so far 0.5961
+  epoch 14: 900/1201 scenes, avg loss so far 0.5945
+  epoch 14: 1000/1201 scenes, avg loss so far 0.5982
+  epoch 14: 1100/1201 scenes, avg loss so far 0.5982
+  epoch 14: 1200/1201 scenes, avg loss so far 0.5987
+[epoch 14] lr: 4.37e-04 | train hard 0.7294 soft 0.4678 | val hard 1.2758 soft 0.5924 agree 0.694 mIoU 0.3323
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_14.pt
+[checkpoint] saved at epoch 14
+  epoch 15: 100/1201 scenes, avg loss so far 0.5653
+  epoch 15: 200/1201 scenes, avg loss so far 0.5638
+  epoch 15: 300/1201 scenes, avg loss so far 0.5621
+  epoch 15: 400/1201 scenes, avg loss so far 0.5603
+  epoch 15: 500/1201 scenes, avg loss so far 0.5585
+  epoch 15: 600/1201 scenes, avg loss so far 0.5639
+  epoch 15: 700/1201 scenes, avg loss so far 0.5708
+  epoch 15: 800/1201 scenes, avg loss so far 0.5701
+  epoch 15: 900/1201 scenes, avg loss so far 0.5687
+  epoch 15: 1000/1201 scenes, avg loss so far 0.5738
+  epoch 15: 1100/1201 scenes, avg loss so far 0.5766
+  epoch 15: 1200/1201 scenes, avg loss so far 0.5804
+[epoch 15] lr: 4.28e-04 | train hard 0.7068 soft 0.4535 | val hard 1.1753 soft 0.5374 agree 0.712 mIoU 0.3826
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_15.pt
+[checkpoint] saved at epoch 15
+  epoch 16: 100/1201 scenes, avg loss so far 0.5384
+  epoch 16: 200/1201 scenes, avg loss so far 0.5403
+  epoch 16: 300/1201 scenes, avg loss so far 0.5399
+  epoch 16: 400/1201 scenes, avg loss so far 0.5466
+  epoch 16: 500/1201 scenes, avg loss so far 0.5449
+  epoch 16: 600/1201 scenes, avg loss so far 0.5485
+  epoch 16: 700/1201 scenes, avg loss so far 0.5528
+  epoch 16: 800/1201 scenes, avg loss so far 0.5520
+  epoch 16: 900/1201 scenes, avg loss so far 0.5539
+  epoch 16: 1000/1201 scenes, avg loss so far 0.5554
+  epoch 16: 1100/1201 scenes, avg loss so far 0.5595
+  epoch 16: 1200/1201 scenes, avg loss so far 0.5582
+[epoch 16] lr: 4.19e-04 | train hard 0.6787 soft 0.4374 | val hard 1.1803 soft 0.5476 agree 0.702 mIoU 0.3828
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_16.pt
+[checkpoint] saved at epoch 16
+  epoch 17: 100/1201 scenes, avg loss so far 0.5307
+  epoch 17: 200/1201 scenes, avg loss so far 0.5355
+  epoch 17: 300/1201 scenes, avg loss so far 0.5376
+  epoch 17: 400/1201 scenes, avg loss so far 0.5458
+  epoch 17: 500/1201 scenes, avg loss so far 0.5378
+  epoch 17: 600/1201 scenes, avg loss so far 0.5438
+  epoch 17: 700/1201 scenes, avg loss so far 0.5472
+  epoch 17: 800/1201 scenes, avg loss so far 0.5440
+  epoch 17: 900/1201 scenes, avg loss so far 0.5471
+  epoch 17: 1000/1201 scenes, avg loss so far 0.5482
+  epoch 17: 1100/1201 scenes, avg loss so far 0.5474
+  epoch 17: 1200/1201 scenes, avg loss so far 0.5473
+[epoch 17] lr: 4.09e-04 | train hard 0.6642 soft 0.4310 | val hard 1.1745 soft 0.5397 agree 0.716 mIoU 0.3838
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_17.pt
+[checkpoint] saved at epoch 17
+  epoch 18: 100/1201 scenes, avg loss so far 0.5461
+  epoch 18: 200/1201 scenes, avg loss so far 0.5493
+  epoch 18: 300/1201 scenes, avg loss so far 0.5427
+  epoch 18: 400/1201 scenes, avg loss so far 0.5389
+  epoch 18: 500/1201 scenes, avg loss so far 0.5343
+  epoch 18: 600/1201 scenes, avg loss so far 0.5342
+  epoch 18: 700/1201 scenes, avg loss so far 0.5346
+  epoch 18: 800/1201 scenes, avg loss so far 0.5336
+  epoch 18: 900/1201 scenes, avg loss so far 0.5378
+  epoch 18: 1000/1201 scenes, avg loss so far 0.5418
+  epoch 18: 1100/1201 scenes, avg loss so far 0.5433
+  epoch 18: 1200/1201 scenes, avg loss so far 0.5427
+[epoch 18] lr: 3.99e-04 | train hard 0.6593 soft 0.4256 | val hard 1.1680 soft 0.5487 agree 0.700 mIoU 0.3734
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_18.pt
+[checkpoint] saved at epoch 18
+  epoch 19: 100/1201 scenes, avg loss so far 0.5059
+  epoch 19: 200/1201 scenes, avg loss so far 0.5208
+  epoch 19: 300/1201 scenes, avg loss so far 0.5155
+  epoch 19: 400/1201 scenes, avg loss so far 0.5136
+  epoch 19: 500/1201 scenes, avg loss so far 0.5175
+  epoch 19: 600/1201 scenes, avg loss so far 0.5137
+  epoch 19: 700/1201 scenes, avg loss so far 0.5128
+  epoch 19: 800/1201 scenes, avg loss so far 0.5146
+  epoch 19: 900/1201 scenes, avg loss so far 0.5166
+  epoch 19: 1000/1201 scenes, avg loss so far 0.5157
+  epoch 19: 1100/1201 scenes, avg loss so far 0.5149
+  epoch 19: 1200/1201 scenes, avg loss so far 0.5170
+[epoch 19] lr: 3.88e-04 | train hard 0.6246 soft 0.4088 | val hard 1.2134 soft 0.5750 agree 0.692 mIoU 0.3746
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_19.pt
+[checkpoint] saved at epoch 19
+  epoch 20: 100/1201 scenes, avg loss so far 0.4846
+  epoch 20: 200/1201 scenes, avg loss so far 0.4999
+  epoch 20: 300/1201 scenes, avg loss so far 0.4999
+  epoch 20: 400/1201 scenes, avg loss so far 0.5007
+  epoch 20: 500/1201 scenes, avg loss so far 0.5035
+  epoch 20: 600/1201 scenes, avg loss so far 0.5024
+  epoch 20: 700/1201 scenes, avg loss so far 0.5009
+  epoch 20: 800/1201 scenes, avg loss so far 0.5006
+  epoch 20: 900/1201 scenes, avg loss so far 0.5041
+  epoch 20: 1000/1201 scenes, avg loss so far 0.5042
+  epoch 20: 1100/1201 scenes, avg loss so far 0.5072
+  epoch 20: 1200/1201 scenes, avg loss so far 0.5078
+[epoch 20] lr: 3.78e-04 | train hard 0.6117 soft 0.4036 | val hard 1.1769 soft 0.5394 agree 0.715 mIoU 0.3982
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_20.pt
+[checkpoint] saved at epoch 20
+  epoch 21: 100/1201 scenes, avg loss so far 0.4659
+  epoch 21: 200/1201 scenes, avg loss so far 0.4748
+  epoch 21: 300/1201 scenes, avg loss so far 0.4789
+  epoch 21: 400/1201 scenes, avg loss so far 0.4857
+  epoch 21: 500/1201 scenes, avg loss so far 0.4833
+  epoch 21: 600/1201 scenes, avg loss so far 0.4888
+  epoch 21: 700/1201 scenes, avg loss so far 0.4876
+  epoch 21: 800/1201 scenes, avg loss so far 0.4879
+  epoch 21: 900/1201 scenes, avg loss so far 0.4885
+  epoch 21: 1000/1201 scenes, avg loss so far 0.4916
+  epoch 21: 1100/1201 scenes, avg loss so far 0.4959
+  epoch 21: 1200/1201 scenes, avg loss so far 0.4964
+[epoch 21] lr: 3.66e-04 | train hard 0.5986 soft 0.3948 | val hard 1.1418 soft 0.5179 agree 0.719 mIoU 0.4329
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_21.pt
+[checkpoint] saved at epoch 21
+[checkpoint] new best (val mIoU 0.4329)
+  epoch 22: 100/1201 scenes, avg loss so far 0.4552
+  epoch 22: 200/1201 scenes, avg loss so far 0.4583
+  epoch 22: 300/1201 scenes, avg loss so far 0.4684
+  epoch 22: 400/1201 scenes, avg loss so far 0.4804
+  epoch 22: 500/1201 scenes, avg loss so far 0.4812
+  epoch 22: 600/1201 scenes, avg loss so far 0.4847
+  epoch 22: 700/1201 scenes, avg loss so far 0.4827
+  epoch 22: 800/1201 scenes, avg loss so far 0.4802
+  epoch 22: 900/1201 scenes, avg loss so far 0.4842
+  epoch 22: 1000/1201 scenes, avg loss so far 0.4858
+  epoch 22: 1100/1201 scenes, avg loss so far 0.4853
+  epoch 22: 1200/1201 scenes, avg loss so far 0.4849
+[epoch 22] lr: 3.55e-04 | train hard 0.5839 soft 0.3858 | val hard 1.1162 soft 0.5198 agree 0.711 mIoU 0.4220
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_22.pt
+[checkpoint] saved at epoch 22
+  epoch 23: 100/1201 scenes, avg loss so far 0.4765
+  epoch 23: 200/1201 scenes, avg loss so far 0.4741
+  epoch 23: 300/1201 scenes, avg loss so far 0.4661
+  epoch 23: 400/1201 scenes, avg loss so far 0.4554
+  epoch 23: 500/1201 scenes, avg loss so far 0.4615
+  epoch 23: 600/1201 scenes, avg loss so far 0.4603
+  epoch 23: 700/1201 scenes, avg loss so far 0.4665
+  epoch 23: 800/1201 scenes, avg loss so far 0.4636
+  epoch 23: 900/1201 scenes, avg loss so far 0.4651
+  epoch 23: 1000/1201 scenes, avg loss so far 0.4655
+  epoch 23: 1100/1201 scenes, avg loss so far 0.4659
+  epoch 23: 1200/1201 scenes, avg loss so far 0.4687
+[epoch 23] lr: 3.43e-04 | train hard 0.5606 soft 0.3767 | val hard 1.1143 soft 0.5023 agree 0.724 mIoU 0.4327
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_23.pt
+[checkpoint] saved at epoch 23
+  epoch 24: 100/1201 scenes, avg loss so far 0.4670
+  epoch 24: 200/1201 scenes, avg loss so far 0.4598
+  epoch 24: 300/1201 scenes, avg loss so far 0.4576
+  epoch 24: 400/1201 scenes, avg loss so far 0.4532
+  epoch 24: 500/1201 scenes, avg loss so far 0.4524
+  epoch 24: 600/1201 scenes, avg loss so far 0.4536
+  epoch 24: 700/1201 scenes, avg loss so far 0.4539
+  epoch 24: 800/1201 scenes, avg loss so far 0.4599
+  epoch 24: 900/1201 scenes, avg loss so far 0.4601
+  epoch 24: 1000/1201 scenes, avg loss so far 0.4612
+  epoch 24: 1100/1201 scenes, avg loss so far 0.4639
+  epoch 24: 1200/1201 scenes, avg loss so far 0.4630
+[epoch 24] lr: 3.31e-04 | train hard 0.5538 soft 0.3718 | val hard 1.1008 soft 0.5161 agree 0.718 mIoU 0.4275
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_24.pt
+[checkpoint] saved at epoch 24
+  epoch 25: 100/1201 scenes, avg loss so far 0.4546
+  epoch 25: 200/1201 scenes, avg loss so far 0.4546
+  epoch 25: 300/1201 scenes, avg loss so far 0.4437
+  epoch 25: 400/1201 scenes, avg loss so far 0.4497
+  epoch 25: 500/1201 scenes, avg loss so far 0.4485
+  epoch 25: 600/1201 scenes, avg loss so far 0.4472
+  epoch 25: 700/1201 scenes, avg loss so far 0.4498
+  epoch 25: 800/1201 scenes, avg loss so far 0.4478
+  epoch 25: 900/1201 scenes, avg loss so far 0.4483
+  epoch 25: 1000/1201 scenes, avg loss so far 0.4566
+  epoch 25: 1100/1201 scenes, avg loss so far 0.4546
+  epoch 25: 1200/1201 scenes, avg loss so far 0.4529
+[epoch 25] lr: 3.18e-04 | train hard 0.5411 soft 0.3649 | val hard 1.1230 soft 0.5036 agree 0.722 mIoU 0.4136
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_25.pt
+[checkpoint] saved at epoch 25
+  epoch 26: 100/1201 scenes, avg loss so far 0.4571
+  epoch 26: 200/1201 scenes, avg loss so far 0.4428
+  epoch 26: 300/1201 scenes, avg loss so far 0.4366
+  epoch 26: 400/1201 scenes, avg loss so far 0.4342
+  epoch 26: 500/1201 scenes, avg loss so far 0.4329
+  epoch 26: 600/1201 scenes, avg loss so far 0.4369
+  epoch 26: 700/1201 scenes, avg loss so far 0.4361
+  epoch 26: 800/1201 scenes, avg loss so far 0.4349
+  epoch 26: 900/1201 scenes, avg loss so far 0.4356
+  epoch 26: 1000/1201 scenes, avg loss so far 0.4376
+  epoch 26: 1100/1201 scenes, avg loss so far 0.4377
+  epoch 26: 1200/1201 scenes, avg loss so far 0.4387
+[epoch 26] lr: 3.06e-04 | train hard 0.5220 soft 0.3552 | val hard 1.1618 soft 0.5336 agree 0.712 mIoU 0.3943
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_26.pt
+[checkpoint] saved at epoch 26
+  epoch 27: 100/1201 scenes, avg loss so far 0.4222
+  epoch 27: 200/1201 scenes, avg loss so far 0.4111
+  epoch 27: 300/1201 scenes, avg loss so far 0.4272
+  epoch 27: 400/1201 scenes, avg loss so far 0.4325
+  epoch 27: 500/1201 scenes, avg loss so far 0.4348
+  epoch 27: 600/1201 scenes, avg loss so far 0.4364
+  epoch 27: 700/1201 scenes, avg loss so far 0.4364
+  epoch 27: 800/1201 scenes, avg loss so far 0.4355
+  epoch 27: 900/1201 scenes, avg loss so far 0.4356
+  epoch 27: 1000/1201 scenes, avg loss so far 0.4318
+  epoch 27: 1100/1201 scenes, avg loss so far 0.4328
+  epoch 27: 1200/1201 scenes, avg loss so far 0.4346
+[epoch 27] lr: 2.93e-04 | train hard 0.5163 soft 0.3530 | val hard 1.1616 soft 0.5463 agree 0.710 mIoU 0.3948
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_27.pt
+[checkpoint] saved at epoch 27
+  epoch 28: 100/1201 scenes, avg loss so far 0.4053
+  epoch 28: 200/1201 scenes, avg loss so far 0.4065
+  epoch 28: 300/1201 scenes, avg loss so far 0.4110
+  epoch 28: 400/1201 scenes, avg loss so far 0.4153
+  epoch 28: 500/1201 scenes, avg loss so far 0.4201
+  epoch 28: 600/1201 scenes, avg loss so far 0.4216
+  epoch 28: 700/1201 scenes, avg loss so far 0.4178
+  epoch 28: 800/1201 scenes, avg loss so far 0.4183
+  epoch 28: 900/1201 scenes, avg loss so far 0.4203
+  epoch 28: 1000/1201 scenes, avg loss so far 0.4215
+  epoch 28: 1100/1201 scenes, avg loss so far 0.4222
+  epoch 28: 1200/1201 scenes, avg loss so far 0.4226
+[epoch 28] lr: 2.81e-04 | train hard 0.5005 soft 0.3448 | val hard 1.0869 soft 0.4954 agree 0.724 mIoU 0.4440
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_28.pt
+[checkpoint] saved at epoch 28
+[checkpoint] new best (val mIoU 0.4440)
+  epoch 29: 100/1201 scenes, avg loss so far 0.4396
+  epoch 29: 200/1201 scenes, avg loss so far 0.4363
+  epoch 29: 300/1201 scenes, avg loss so far 0.4336
+  epoch 29: 400/1201 scenes, avg loss so far 0.4200
+  epoch 29: 500/1201 scenes, avg loss so far 0.4251
+  epoch 29: 600/1201 scenes, avg loss so far 0.4243
+  epoch 29: 700/1201 scenes, avg loss so far 0.4181
+  epoch 29: 800/1201 scenes, avg loss so far 0.4136
+  epoch 29: 900/1201 scenes, avg loss so far 0.4155
+  epoch 29: 1000/1201 scenes, avg loss so far 0.4166
+  epoch 29: 1100/1201 scenes, avg loss so far 0.4166
+  epoch 29: 1200/1201 scenes, avg loss so far 0.4171
+[epoch 29] lr: 2.68e-04 | train hard 0.4931 soft 0.3406 | val hard 1.1074 soft 0.5103 agree 0.723 mIoU 0.4395
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_29.pt
+[checkpoint] saved at epoch 29
+  epoch 30: 100/1201 scenes, avg loss so far 0.3841
+  epoch 30: 200/1201 scenes, avg loss so far 0.4061
+  epoch 30: 300/1201 scenes, avg loss so far 0.4046
+  epoch 30: 400/1201 scenes, avg loss so far 0.4037
+  epoch 30: 500/1201 scenes, avg loss so far 0.4044
+  epoch 30: 600/1201 scenes, avg loss so far 0.4041
+  epoch 30: 700/1201 scenes, avg loss so far 0.4049
+  epoch 30: 800/1201 scenes, avg loss so far 0.4082
+  epoch 30: 900/1201 scenes, avg loss so far 0.4086
+  epoch 30: 1000/1201 scenes, avg loss so far 0.4069
+  epoch 30: 1100/1201 scenes, avg loss so far 0.4067
+  epoch 30: 1200/1201 scenes, avg loss so far 0.4075
+[epoch 30] lr: 2.55e-04 | train hard 0.4804 soft 0.3342 | val hard 1.1284 soft 0.5114 agree 0.723 mIoU 0.3975
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_30.pt
+[checkpoint] saved at epoch 30
+  epoch 31: 100/1201 scenes, avg loss so far 0.3904
+  epoch 31: 200/1201 scenes, avg loss so far 0.4015
+  epoch 31: 300/1201 scenes, avg loss so far 0.3918
+  epoch 31: 400/1201 scenes, avg loss so far 0.3949
+  epoch 31: 500/1201 scenes, avg loss so far 0.3984
+  epoch 31: 600/1201 scenes, avg loss so far 0.3989
+  epoch 31: 700/1201 scenes, avg loss so far 0.4001
+  epoch 31: 800/1201 scenes, avg loss so far 0.3993
+  epoch 31: 900/1201 scenes, avg loss so far 0.3983
+  epoch 31: 1000/1201 scenes, avg loss so far 0.3990
+  epoch 31: 1100/1201 scenes, avg loss so far 0.3986
+  epoch 31: 1200/1201 scenes, avg loss so far 0.3991
+[epoch 31] lr: 2.42e-04 | train hard 0.4685 soft 0.3295 | val hard 1.0097 soft 0.4665 agree 0.736 mIoU 0.4770
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_31.pt
+[checkpoint] saved at epoch 31
+[checkpoint] new best (val mIoU 0.4770)
+  epoch 32: 100/1201 scenes, avg loss so far 0.3903
+  epoch 32: 200/1201 scenes, avg loss so far 0.3906
+  epoch 32: 300/1201 scenes, avg loss so far 0.3893
+  epoch 32: 400/1201 scenes, avg loss so far 0.3969
+  epoch 32: 500/1201 scenes, avg loss so far 0.3947
+  epoch 32: 600/1201 scenes, avg loss so far 0.3944
+  epoch 32: 700/1201 scenes, avg loss so far 0.3937
+  epoch 32: 800/1201 scenes, avg loss so far 0.3942
+  epoch 32: 900/1201 scenes, avg loss so far 0.3948
+  epoch 32: 1000/1201 scenes, avg loss so far 0.3942
+  epoch 32: 1100/1201 scenes, avg loss so far 0.3939
+  epoch 32: 1200/1201 scenes, avg loss so far 0.3938
+[epoch 32] lr: 2.29e-04 | train hard 0.4627 soft 0.3251 | val hard 1.0762 soft 0.4854 agree 0.728 mIoU 0.4508
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_32.pt
+[checkpoint] saved at epoch 32
+  epoch 33: 100/1201 scenes, avg loss so far 0.3976
+  epoch 33: 200/1201 scenes, avg loss so far 0.3884
+  epoch 33: 300/1201 scenes, avg loss so far 0.3826
+  epoch 33: 400/1201 scenes, avg loss so far 0.3816
+  epoch 33: 500/1201 scenes, avg loss so far 0.3833
+  epoch 33: 600/1201 scenes, avg loss so far 0.3833
+  epoch 33: 700/1201 scenes, avg loss so far 0.3836
+  epoch 33: 800/1201 scenes, avg loss so far 0.3850
+  epoch 33: 900/1201 scenes, avg loss so far 0.3860
+  epoch 33: 1000/1201 scenes, avg loss so far 0.3863
+  epoch 33: 1100/1201 scenes, avg loss so far 0.3863
+  epoch 33: 1200/1201 scenes, avg loss so far 0.3862
+[epoch 33] lr: 2.17e-04 | train hard 0.4517 soft 0.3209 | val hard 1.1465 soft 0.5399 agree 0.721 mIoU 0.4177
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_33.pt
+[checkpoint] saved at epoch 33
+  epoch 34: 100/1201 scenes, avg loss so far 0.3650
+  epoch 34: 200/1201 scenes, avg loss so far 0.3704
+  epoch 34: 300/1201 scenes, avg loss so far 0.3738
+  epoch 34: 400/1201 scenes, avg loss so far 0.3756
+  epoch 34: 500/1201 scenes, avg loss so far 0.3760
+  epoch 34: 600/1201 scenes, avg loss so far 0.3789
+  epoch 34: 700/1201 scenes, avg loss so far 0.3760
+  epoch 34: 800/1201 scenes, avg loss so far 0.3759
+  epoch 34: 900/1201 scenes, avg loss so far 0.3807
+  epoch 34: 1000/1201 scenes, avg loss so far 0.3803
+  epoch 34: 1100/1201 scenes, avg loss so far 0.3780
+  epoch 34: 1200/1201 scenes, avg loss so far 0.3785
+[epoch 34] lr: 2.04e-04 | train hard 0.4415 soft 0.3154 | val hard 1.0825 soft 0.5094 agree 0.717 mIoU 0.4320
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_34.pt
+[checkpoint] saved at epoch 34
+  epoch 35: 100/1201 scenes, avg loss so far 0.3801
+  epoch 35: 200/1201 scenes, avg loss so far 0.3711
+  epoch 35: 300/1201 scenes, avg loss so far 0.3712
+  epoch 35: 400/1201 scenes, avg loss so far 0.3706
+  epoch 35: 500/1201 scenes, avg loss so far 0.3716
+  epoch 35: 600/1201 scenes, avg loss so far 0.3720
+  epoch 35: 700/1201 scenes, avg loss so far 0.3736
+  epoch 35: 800/1201 scenes, avg loss so far 0.3717
+  epoch 35: 900/1201 scenes, avg loss so far 0.3730
+  epoch 35: 1000/1201 scenes, avg loss so far 0.3723
+  epoch 35: 1100/1201 scenes, avg loss so far 0.3737
+  epoch 35: 1200/1201 scenes, avg loss so far 0.3738
+[epoch 35] lr: 1.92e-04 | train hard 0.4363 soft 0.3112 | val hard 1.0594 soft 0.4919 agree 0.728 mIoU 0.4580
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_35.pt
+[checkpoint] saved at epoch 35
+  epoch 36: 100/1201 scenes, avg loss so far 0.3607
+  epoch 36: 200/1201 scenes, avg loss so far 0.3533
+  epoch 36: 300/1201 scenes, avg loss so far 0.3529
+  epoch 36: 400/1201 scenes, avg loss so far 0.3555
+  epoch 36: 500/1201 scenes, avg loss so far 0.3576
+  epoch 36: 600/1201 scenes, avg loss so far 0.3612
+  epoch 36: 700/1201 scenes, avg loss so far 0.3614
+  epoch 36: 800/1201 scenes, avg loss so far 0.3635
+  epoch 36: 900/1201 scenes, avg loss so far 0.3639
+  epoch 36: 1000/1201 scenes, avg loss so far 0.3660
+  epoch 36: 1100/1201 scenes, avg loss so far 0.3686
+  epoch 36: 1200/1201 scenes, avg loss so far 0.3679
+[epoch 36] lr: 1.79e-04 | train hard 0.4275 soft 0.3084 | val hard 1.0412 soft 0.4678 agree 0.732 mIoU 0.4674
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_36.pt
+[checkpoint] saved at epoch 36
+  epoch 37: 100/1201 scenes, avg loss so far 0.3655
+  epoch 37: 200/1201 scenes, avg loss so far 0.3491
+  epoch 37: 300/1201 scenes, avg loss so far 0.3476
+  epoch 37: 400/1201 scenes, avg loss so far 0.3559
+  epoch 37: 500/1201 scenes, avg loss so far 0.3569
+  epoch 37: 600/1201 scenes, avg loss so far 0.3597
+  epoch 37: 700/1201 scenes, avg loss so far 0.3633
+  epoch 37: 800/1201 scenes, avg loss so far 0.3641
+  epoch 37: 900/1201 scenes, avg loss so far 0.3637
+  epoch 37: 1000/1201 scenes, avg loss so far 0.3620
+  epoch 37: 1100/1201 scenes, avg loss so far 0.3635
+  epoch 37: 1200/1201 scenes, avg loss so far 0.3626
+[epoch 37] lr: 1.67e-04 | train hard 0.4206 soft 0.3048 | val hard 1.1048 soft 0.4940 agree 0.735 mIoU 0.4392
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_37.pt
+[checkpoint] saved at epoch 37
+  epoch 38: 100/1201 scenes, avg loss so far 0.3851
+  epoch 38: 200/1201 scenes, avg loss so far 0.3733
+  epoch 38: 300/1201 scenes, avg loss so far 0.3599
+  epoch 38: 400/1201 scenes, avg loss so far 0.3575
+  epoch 38: 500/1201 scenes, avg loss so far 0.3564
+  epoch 38: 600/1201 scenes, avg loss so far 0.3545
+  epoch 38: 700/1201 scenes, avg loss so far 0.3527
+  epoch 38: 800/1201 scenes, avg loss so far 0.3543
+  epoch 38: 900/1201 scenes, avg loss so far 0.3546
+  epoch 38: 1000/1201 scenes, avg loss so far 0.3541
+  epoch 38: 1100/1201 scenes, avg loss so far 0.3561
+  epoch 38: 1200/1201 scenes, avg loss so far 0.3570
+[epoch 38] lr: 1.55e-04 | train hard 0.4133 soft 0.3009 | val hard 1.0640 soft 0.4800 agree 0.730 mIoU 0.4514
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_38.pt
+[checkpoint] saved at epoch 38
+  epoch 39: 100/1201 scenes, avg loss so far 0.3684
+  epoch 39: 200/1201 scenes, avg loss so far 0.3524
+  epoch 39: 300/1201 scenes, avg loss so far 0.3483
+  epoch 39: 400/1201 scenes, avg loss so far 0.3489
+  epoch 39: 500/1201 scenes, avg loss so far 0.3494
+  epoch 39: 600/1201 scenes, avg loss so far 0.3513
+  epoch 39: 700/1201 scenes, avg loss so far 0.3504
+  epoch 39: 800/1201 scenes, avg loss so far 0.3507
+  epoch 39: 900/1201 scenes, avg loss so far 0.3482
+  epoch 39: 1000/1201 scenes, avg loss so far 0.3514
+  epoch 39: 1100/1201 scenes, avg loss so far 0.3516
+  epoch 39: 1200/1201 scenes, avg loss so far 0.3505
+[epoch 39] lr: 1.44e-04 | train hard 0.4046 soft 0.2966 | val hard 1.0674 soft 0.4890 agree 0.728 mIoU 0.4435
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_39.pt
+[checkpoint] saved at epoch 39
+  epoch 40: 100/1201 scenes, avg loss so far 0.3464
+  epoch 40: 200/1201 scenes, avg loss so far 0.3586
+  epoch 40: 300/1201 scenes, avg loss so far 0.3568
+  epoch 40: 400/1201 scenes, avg loss so far 0.3479
+  epoch 40: 500/1201 scenes, avg loss so far 0.3483
+  epoch 40: 600/1201 scenes, avg loss so far 0.3468
+  epoch 40: 700/1201 scenes, avg loss so far 0.3449
+  epoch 40: 800/1201 scenes, avg loss so far 0.3474
+  epoch 40: 900/1201 scenes, avg loss so far 0.3485
+  epoch 40: 1000/1201 scenes, avg loss so far 0.3488
+  epoch 40: 1100/1201 scenes, avg loss so far 0.3477
+  epoch 40: 1200/1201 scenes, avg loss so far 0.3473
+[epoch 40] lr: 1.33e-04 | train hard 0.3995 soft 0.2952 | val hard 1.0508 soft 0.4713 agree 0.743 mIoU 0.4598
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_40.pt
+[checkpoint] saved at epoch 40
+  epoch 41: 100/1201 scenes, avg loss so far 0.3686
+  epoch 41: 200/1201 scenes, avg loss so far 0.3465
+  epoch 41: 300/1201 scenes, avg loss so far 0.3355
+  epoch 41: 400/1201 scenes, avg loss so far 0.3334
+  epoch 41: 500/1201 scenes, avg loss so far 0.3329
+  epoch 41: 600/1201 scenes, avg loss so far 0.3345
+  epoch 41: 700/1201 scenes, avg loss so far 0.3348
+  epoch 41: 800/1201 scenes, avg loss so far 0.3387
+  epoch 41: 900/1201 scenes, avg loss so far 0.3417
+  epoch 41: 1000/1201 scenes, avg loss so far 0.3412
+  epoch 41: 1100/1201 scenes, avg loss so far 0.3428
+  epoch 41: 1200/1201 scenes, avg loss so far 0.3437
+[epoch 41] lr: 1.22e-04 | train hard 0.3955 soft 0.2918 | val hard 1.0836 soft 0.4909 agree 0.729 mIoU 0.4320
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_41.pt
+[checkpoint] saved at epoch 41
+  epoch 42: 100/1201 scenes, avg loss so far 0.3492
+  epoch 42: 200/1201 scenes, avg loss so far 0.3409
+  epoch 42: 300/1201 scenes, avg loss so far 0.3385
+  epoch 42: 400/1201 scenes, avg loss so far 0.3378
+  epoch 42: 500/1201 scenes, avg loss so far 0.3374
+  epoch 42: 600/1201 scenes, avg loss so far 0.3421
+  epoch 42: 700/1201 scenes, avg loss so far 0.3382
+  epoch 42: 800/1201 scenes, avg loss so far 0.3388
+  epoch 42: 900/1201 scenes, avg loss so far 0.3398
+  epoch 42: 1000/1201 scenes, avg loss so far 0.3380
+  epoch 42: 1100/1201 scenes, avg loss so far 0.3377
+  epoch 42: 1200/1201 scenes, avg loss so far 0.3376
+[epoch 42] lr: 1.11e-04 | train hard 0.3876 soft 0.2875 | val hard 1.2237 soft 0.5600 agree 0.714 mIoU 0.3715
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_42.pt
+[checkpoint] saved at epoch 42
+  epoch 43: 100/1201 scenes, avg loss so far 0.3121
+  epoch 43: 200/1201 scenes, avg loss so far 0.3255
+  epoch 43: 300/1201 scenes, avg loss so far 0.3316
+  epoch 43: 400/1201 scenes, avg loss so far 0.3326
+  epoch 43: 500/1201 scenes, avg loss so far 0.3333
+  epoch 43: 600/1201 scenes, avg loss so far 0.3338
+  epoch 43: 700/1201 scenes, avg loss so far 0.3340
+  epoch 43: 800/1201 scenes, avg loss so far 0.3350
+  epoch 43: 900/1201 scenes, avg loss so far 0.3337
+  epoch 43: 1000/1201 scenes, avg loss so far 0.3323
+  epoch 43: 1100/1201 scenes, avg loss so far 0.3353
+  epoch 43: 1200/1201 scenes, avg loss so far 0.3350
+[epoch 43] lr: 1.01e-04 | train hard 0.3833 soft 0.2865 | val hard 1.0811 soft 0.4831 agree 0.731 mIoU 0.4356
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_43.pt
+[checkpoint] saved at epoch 43
+  epoch 44: 100/1201 scenes, avg loss so far 0.3270
+  epoch 44: 200/1201 scenes, avg loss so far 0.3316
+  epoch 44: 300/1201 scenes, avg loss so far 0.3377
+  epoch 44: 400/1201 scenes, avg loss so far 0.3402
+  epoch 44: 500/1201 scenes, avg loss so far 0.3407
+  epoch 44: 600/1201 scenes, avg loss so far 0.3390
+  epoch 44: 700/1201 scenes, avg loss so far 0.3340
+  epoch 44: 800/1201 scenes, avg loss so far 0.3297
+  epoch 44: 900/1201 scenes, avg loss so far 0.3297
+  epoch 44: 1000/1201 scenes, avg loss so far 0.3290
+  epoch 44: 1100/1201 scenes, avg loss so far 0.3310
+  epoch 44: 1200/1201 scenes, avg loss so far 0.3325
+[epoch 44] lr: 9.11e-05 | train hard 0.3802 soft 0.2848 | val hard 1.0307 soft 0.4591 agree 0.739 mIoU 0.4785
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_44.pt
+[checkpoint] saved at epoch 44
+[checkpoint] new best (val mIoU 0.4785)
+  epoch 45: 100/1201 scenes, avg loss so far 0.3367
+  epoch 45: 200/1201 scenes, avg loss so far 0.3268
+  epoch 45: 300/1201 scenes, avg loss so far 0.3309
+  epoch 45: 400/1201 scenes, avg loss so far 0.3262
+  epoch 45: 500/1201 scenes, avg loss so far 0.3281
+  epoch 45: 600/1201 scenes, avg loss so far 0.3277
+  epoch 45: 700/1201 scenes, avg loss so far 0.3272
+  epoch 45: 800/1201 scenes, avg loss so far 0.3261
+  epoch 45: 900/1201 scenes, avg loss so far 0.3250
+  epoch 45: 1000/1201 scenes, avg loss so far 0.3262
+  epoch 45: 1100/1201 scenes, avg loss so far 0.3266
+  epoch 45: 1200/1201 scenes, avg loss so far 0.3286
+[epoch 45] lr: 8.18e-05 | train hard 0.3753 soft 0.2819 | val hard 1.1139 soft 0.4974 agree 0.733 mIoU 0.4311
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_45.pt
+[checkpoint] saved at epoch 45
+  epoch 46: 100/1201 scenes, avg loss so far 0.3157
+  epoch 46: 200/1201 scenes, avg loss so far 0.3113
+  epoch 46: 300/1201 scenes, avg loss so far 0.3126
+  epoch 46: 400/1201 scenes, avg loss so far 0.3158
+  epoch 46: 500/1201 scenes, avg loss so far 0.3165
+  epoch 46: 600/1201 scenes, avg loss so far 0.3180
+  epoch 46: 700/1201 scenes, avg loss so far 0.3197
+  epoch 46: 800/1201 scenes, avg loss so far 0.3213
+  epoch 46: 900/1201 scenes, avg loss so far 0.3211
+  epoch 46: 1000/1201 scenes, avg loss so far 0.3216
+  epoch 46: 1100/1201 scenes, avg loss so far 0.3247
+  epoch 46: 1200/1201 scenes, avg loss so far 0.3257
+[epoch 46] lr: 7.29e-05 | train hard 0.3714 soft 0.2800 | val hard 1.1435 soft 0.5082 agree 0.729 mIoU 0.4150
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_46.pt
+[checkpoint] saved at epoch 46
+  epoch 47: 100/1201 scenes, avg loss so far 0.3383
+  epoch 47: 200/1201 scenes, avg loss so far 0.3244
+  epoch 47: 300/1201 scenes, avg loss so far 0.3225
+  epoch 47: 400/1201 scenes, avg loss so far 0.3229
+  epoch 47: 500/1201 scenes, avg loss so far 0.3216
+  epoch 47: 600/1201 scenes, avg loss so far 0.3248
+  epoch 47: 700/1201 scenes, avg loss so far 0.3239
+  epoch 47: 800/1201 scenes, avg loss so far 0.3229
+  epoch 47: 900/1201 scenes, avg loss so far 0.3233
+  epoch 47: 1000/1201 scenes, avg loss so far 0.3228
+  epoch 47: 1100/1201 scenes, avg loss so far 0.3234
+  epoch 47: 1200/1201 scenes, avg loss so far 0.3232
+[epoch 47] lr: 6.46e-05 | train hard 0.3673 soft 0.2790 | val hard 1.0758 soft 0.4768 agree 0.736 mIoU 0.4500
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_47.pt
+[checkpoint] saved at epoch 47
+  epoch 48: 100/1201 scenes, avg loss so far 0.3105
+  epoch 48: 200/1201 scenes, avg loss so far 0.3133
+  epoch 48: 300/1201 scenes, avg loss so far 0.3173
+  epoch 48: 400/1201 scenes, avg loss so far 0.3151
+  epoch 48: 500/1201 scenes, avg loss so far 0.3149
+  epoch 48: 600/1201 scenes, avg loss so far 0.3154
+  epoch 48: 700/1201 scenes, avg loss so far 0.3178
+  epoch 48: 800/1201 scenes, avg loss so far 0.3179
+  epoch 48: 900/1201 scenes, avg loss so far 0.3210
+  epoch 48: 1000/1201 scenes, avg loss so far 0.3206
+  epoch 48: 1100/1201 scenes, avg loss so far 0.3188
+  epoch 48: 1200/1201 scenes, avg loss so far 0.3203
+[epoch 48] lr: 5.68e-05 | train hard 0.3643 soft 0.2763 | val hard 1.0671 soft 0.4660 agree 0.743 mIoU 0.4592
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_48.pt
+[checkpoint] saved at epoch 48
+  epoch 49: 100/1201 scenes, avg loss so far 0.3293
+  epoch 49: 200/1201 scenes, avg loss so far 0.3160
+  epoch 49: 300/1201 scenes, avg loss so far 0.3156
+  epoch 49: 400/1201 scenes, avg loss so far 0.3115
+  epoch 49: 500/1201 scenes, avg loss so far 0.3123
+  epoch 49: 600/1201 scenes, avg loss so far 0.3145
+  epoch 49: 700/1201 scenes, avg loss so far 0.3153
+  epoch 49: 800/1201 scenes, avg loss so far 0.3171
+  epoch 49: 900/1201 scenes, avg loss so far 0.3161
+  epoch 49: 1000/1201 scenes, avg loss so far 0.3164
+  epoch 49: 1100/1201 scenes, avg loss so far 0.3167
+  epoch 49: 1200/1201 scenes, avg loss so far 0.3180
+[epoch 49] lr: 4.95e-05 | train hard 0.3608 soft 0.2755 | val hard 1.1014 soft 0.4880 agree 0.735 mIoU 0.4440
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_49.pt
+[checkpoint] saved at epoch 49
+  epoch 50: 100/1201 scenes, avg loss so far 0.3197
+  epoch 50: 200/1201 scenes, avg loss so far 0.3207
+  epoch 50: 300/1201 scenes, avg loss so far 0.3165
+  epoch 50: 400/1201 scenes, avg loss so far 0.3135
+  epoch 50: 500/1201 scenes, avg loss so far 0.3127
+  epoch 50: 600/1201 scenes, avg loss so far 0.3136
+  epoch 50: 700/1201 scenes, avg loss so far 0.3145
+  epoch 50: 800/1201 scenes, avg loss so far 0.3154
+  epoch 50: 900/1201 scenes, avg loss so far 0.3184
+  epoch 50: 1000/1201 scenes, avg loss so far 0.3178
+  epoch 50: 1100/1201 scenes, avg loss so far 0.3167
+  epoch 50: 1200/1201 scenes, avg loss so far 0.3163
+[epoch 50] lr: 4.28e-05 | train hard 0.3586 soft 0.2737 | val hard 1.1859 soft 0.5426 agree 0.713 mIoU 0.3961
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_50.pt
+[checkpoint] saved at epoch 50
+  epoch 51: 100/1201 scenes, avg loss so far 0.3188
+  epoch 51: 200/1201 scenes, avg loss so far 0.3073
+  epoch 51: 300/1201 scenes, avg loss so far 0.3097
+  epoch 51: 400/1201 scenes, avg loss so far 0.3127
+  epoch 51: 500/1201 scenes, avg loss so far 0.3141
+  epoch 51: 600/1201 scenes, avg loss so far 0.3153
+  epoch 51: 700/1201 scenes, avg loss so far 0.3160
+  epoch 51: 800/1201 scenes, avg loss so far 0.3147
+  epoch 51: 900/1201 scenes, avg loss so far 0.3142
+  epoch 51: 1000/1201 scenes, avg loss so far 0.3159
+  epoch 51: 1100/1201 scenes, avg loss so far 0.3156
+  epoch 51: 1200/1201 scenes, avg loss so far 0.3141
+[epoch 51] lr: 3.67e-05 | train hard 0.3556 soft 0.2726 | val hard 1.0821 soft 0.4903 agree 0.733 mIoU 0.4448
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_51.pt
+[checkpoint] saved at epoch 51
+  epoch 52: 100/1201 scenes, avg loss so far 0.3059
+  epoch 52: 200/1201 scenes, avg loss so far 0.3152
+  epoch 52: 300/1201 scenes, avg loss so far 0.3157
+  epoch 52: 400/1201 scenes, avg loss so far 0.3165
+  epoch 52: 500/1201 scenes, avg loss so far 0.3161
+  epoch 52: 600/1201 scenes, avg loss so far 0.3135
+  epoch 52: 700/1201 scenes, avg loss so far 0.3136
+  epoch 52: 800/1201 scenes, avg loss so far 0.3130
+  epoch 52: 900/1201 scenes, avg loss so far 0.3144
+  epoch 52: 1000/1201 scenes, avg loss so far 0.3124
+  epoch 52: 1100/1201 scenes, avg loss so far 0.3132
+  epoch 52: 1200/1201 scenes, avg loss so far 0.3132
+[epoch 52] lr: 3.12e-05 | train hard 0.3542 soft 0.2728 | val hard 1.1723 soft 0.5217 agree 0.714 mIoU 0.3961
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_52.pt
+[checkpoint] saved at epoch 52
+  epoch 53: 100/1201 scenes, avg loss so far 0.3014
+  epoch 53: 200/1201 scenes, avg loss so far 0.3050
+  epoch 53: 300/1201 scenes, avg loss so far 0.3012
+  epoch 53: 400/1201 scenes, avg loss so far 0.3037
+  epoch 53: 500/1201 scenes, avg loss so far 0.3075
+  epoch 53: 600/1201 scenes, avg loss so far 0.3066
+  epoch 53: 700/1201 scenes, avg loss so far 0.3106
+  epoch 53: 800/1201 scenes, avg loss so far 0.3094
+  epoch 53: 900/1201 scenes, avg loss so far 0.3100
+  epoch 53: 1000/1201 scenes, avg loss so far 0.3109
+  epoch 53: 1100/1201 scenes, avg loss so far 0.3117
+  epoch 53: 1200/1201 scenes, avg loss so far 0.3123
+[epoch 53] lr: 2.63e-05 | train hard 0.3533 soft 0.2710 | val hard 1.1200 soft 0.5119 agree 0.719 mIoU 0.4277
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_53.pt
+[checkpoint] saved at epoch 53
+  epoch 54: 100/1201 scenes, avg loss so far 0.2955
+  epoch 54: 200/1201 scenes, avg loss so far 0.2986
+  epoch 54: 300/1201 scenes, avg loss so far 0.3033
+  epoch 54: 400/1201 scenes, avg loss so far 0.3018
+  epoch 54: 500/1201 scenes, avg loss so far 0.3037
+  epoch 54: 600/1201 scenes, avg loss so far 0.3053
+  epoch 54: 700/1201 scenes, avg loss so far 0.3083
+  epoch 54: 800/1201 scenes, avg loss so far 0.3098
+  epoch 54: 900/1201 scenes, avg loss so far 0.3110
+  epoch 54: 1000/1201 scenes, avg loss so far 0.3106
+  epoch 54: 1100/1201 scenes, avg loss so far 0.3112
+  epoch 54: 1200/1201 scenes, avg loss so far 0.3101
+[epoch 54] lr: 2.20e-05 | train hard 0.3500 soft 0.2699 | val hard 1.1495 soft 0.5263 agree 0.715 mIoU 0.4046
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_54.pt
+[checkpoint] saved at epoch 54
+  epoch 55: 100/1201 scenes, avg loss so far 0.3099
+  epoch 55: 200/1201 scenes, avg loss so far 0.3127
+  epoch 55: 300/1201 scenes, avg loss so far 0.3105
+  epoch 55: 400/1201 scenes, avg loss so far 0.3137
+  epoch 55: 500/1201 scenes, avg loss so far 0.3124
+  epoch 55: 600/1201 scenes, avg loss so far 0.3099
+  epoch 55: 700/1201 scenes, avg loss so far 0.3095
+  epoch 55: 800/1201 scenes, avg loss so far 0.3095
+  epoch 55: 900/1201 scenes, avg loss so far 0.3083
+  epoch 55: 1000/1201 scenes, avg loss so far 0.3110
+  epoch 55: 1100/1201 scenes, avg loss so far 0.3100
+  epoch 55: 1200/1201 scenes, avg loss so far 0.3097
+[epoch 55] lr: 1.83e-05 | train hard 0.3500 soft 0.2693 | val hard 1.0889 soft 0.4844 agree 0.734 mIoU 0.4485
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_55.pt
+[checkpoint] saved at epoch 55
+  epoch 56: 100/1201 scenes, avg loss so far 0.3166
+  epoch 56: 200/1201 scenes, avg loss so far 0.3085
+  epoch 56: 300/1201 scenes, avg loss so far 0.3117
+  epoch 56: 400/1201 scenes, avg loss so far 0.3102
+  epoch 56: 500/1201 scenes, avg loss so far 0.3093
+  epoch 56: 600/1201 scenes, avg loss so far 0.3093
+  epoch 56: 700/1201 scenes, avg loss so far 0.3125
+  epoch 56: 800/1201 scenes, avg loss so far 0.3087
+  epoch 56: 900/1201 scenes, avg loss so far 0.3092
+  epoch 56: 1000/1201 scenes, avg loss so far 0.3073
+  epoch 56: 1100/1201 scenes, avg loss so far 0.3075
+  epoch 56: 1200/1201 scenes, avg loss so far 0.3082
+[epoch 56] lr: 1.54e-05 | train hard 0.3475 soft 0.2688 | val hard 1.1298 soft 0.5072 agree 0.728 mIoU 0.4209
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_56.pt
+[checkpoint] saved at epoch 56
+  epoch 57: 100/1201 scenes, avg loss so far 0.3070
+  epoch 57: 200/1201 scenes, avg loss so far 0.3159
+  epoch 57: 300/1201 scenes, avg loss so far 0.3120
+  epoch 57: 400/1201 scenes, avg loss so far 0.3127
+  epoch 57: 500/1201 scenes, avg loss so far 0.3123
+  epoch 57: 600/1201 scenes, avg loss so far 0.3112
+  epoch 57: 700/1201 scenes, avg loss so far 0.3093
+  epoch 57: 800/1201 scenes, avg loss so far 0.3094
+  epoch 57: 900/1201 scenes, avg loss so far 0.3091
+  epoch 57: 1000/1201 scenes, avg loss so far 0.3089
+  epoch 57: 1100/1201 scenes, avg loss so far 0.3084
+  epoch 57: 1200/1201 scenes, avg loss so far 0.3085
+[epoch 57] lr: 1.30e-05 | train hard 0.3480 soft 0.2690 | val hard 1.0926 soft 0.4925 agree 0.727 mIoU 0.4409
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_57.pt
+[checkpoint] saved at epoch 57
+  epoch 58: 100/1201 scenes, avg loss so far 0.3213
+  epoch 58: 200/1201 scenes, avg loss so far 0.3097
+  epoch 58: 300/1201 scenes, avg loss so far 0.3098
+  epoch 58: 400/1201 scenes, avg loss so far 0.3093
+  epoch 58: 500/1201 scenes, avg loss so far 0.3114
+  epoch 58: 600/1201 scenes, avg loss so far 0.3110
+  epoch 58: 700/1201 scenes, avg loss so far 0.3125
+  epoch 58: 800/1201 scenes, avg loss so far 0.3114
+  epoch 58: 900/1201 scenes, avg loss so far 0.3110
+  epoch 58: 1000/1201 scenes, avg loss so far 0.3094
+  epoch 58: 1100/1201 scenes, avg loss so far 0.3087
+  epoch 58: 1200/1201 scenes, avg loss so far 0.3081
+[epoch 58] lr: 1.13e-05 | train hard 0.3475 soft 0.2684 | val hard 1.1569 soft 0.5144 agree 0.724 mIoU 0.4068
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_58.pt
+[checkpoint] saved at epoch 58
+  epoch 59: 100/1201 scenes, avg loss so far 0.3280
+  epoch 59: 200/1201 scenes, avg loss so far 0.3144
+  epoch 59: 300/1201 scenes, avg loss so far 0.3061
+  epoch 59: 400/1201 scenes, avg loss so far 0.3023
+  epoch 59: 500/1201 scenes, avg loss so far 0.3056
+  epoch 59: 600/1201 scenes, avg loss so far 0.3083
+  epoch 59: 700/1201 scenes, avg loss so far 0.3098
+  epoch 59: 800/1201 scenes, avg loss so far 0.3094
+  epoch 59: 900/1201 scenes, avg loss so far 0.3097
+  epoch 59: 1000/1201 scenes, avg loss so far 0.3082
+  epoch 59: 1100/1201 scenes, avg loss so far 0.3085
+  epoch 59: 1200/1201 scenes, avg loss so far 0.3084
+[epoch 59] lr: 1.03e-05 | train hard 0.3481 soft 0.2685 | val hard 1.0852 soft 0.4884 agree 0.729 mIoU 0.4405
+[curve] saved /home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60_curve/epoch_59.pt
+[checkpoint] saved at epoch 59
+
+TRAINING DONE

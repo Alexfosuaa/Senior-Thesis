@@ -1,0 +1,13 @@
+/home/cpsc4900_afo6/.conda/envs/openscene/lib/python3.8/site-packages/torch/cuda/__init__.py:104: UserWarning: 
+NVIDIA B200 with CUDA capability sm_100 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_70 sm_75 sm_80.
+If you want to use the NVIDIA B200 GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(incompatible_device_warn.format(device_name, capability, " ".join(arch_list), device_name))
+Epoch 31 | best.pt
+Traceback (most recent call last):
+  File "/home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/student_kd_agreement_original_alpha0.50_lr5e-4_s0_e60/eval_gap.py", line 61, in <module>
+    layer.bn.reset_running_stats()
+  File "/home/cpsc4900_afo6/.conda/envs/openscene/lib/python3.8/site-packages/torch/nn/modules/batchnorm.py", line 57, in reset_running_stats
+    self.running_mean.zero_()
+RuntimeError: CUDA error: no kernel image is available for execution on the device
