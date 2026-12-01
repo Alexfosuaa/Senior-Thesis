@@ -1,66 +1,39 @@
-import os, sys
+"""
+Check OpenScene logits on one ScanNet val scene: shape, finiteness and accuracy.
+"""
+import sys
+from pathlib import Path
+
 import numpy as np
 import torch
 
-sys.path.insert(0, os.path.join('src', 'segmentation'))
-
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / 'scripts' / 'teachers'))
+from precompute_openscene_logits import CONFIG_PATH, scene_logits
 from openscene_model import OpenSceneModel
-import MinkowskiEngine as ME
+from src.paths import SCANNET_3D_DIR
 
-CONFIG_PATH = 'external_src/segmentation/openscene/config/scannet/ours_openseg_pretrained.yaml'
-SCENE_PTH = '/home/cpsc4900_afo6/scratch_cpsc4900/cpsc4900_afo6/openscene/scannet_3d/val/scene0011_00_vh_clean_2.pth'
+SCENE = 'scene0011_00'
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-print('device:', device)
+def main():
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    model = OpenSceneModel(dataset_name='scannet', config_path=str(CONFIG_PATH),
+                           model_restore_path=None, device=device)
+    coords, _, labels = torch.load(SCANNET_3D_DIR / 'val' / f'{SCENE}_vh_clean_2.pth', map_location='cpu')
+    coords = np.asarray(coords)
+    logits = scene_logits(model, coords, model.get_text_features(), model.config.voxel_size,
+                          device, augment=False)
 
-model = OpenSceneModel(
-    dataset_name='scannet',
-    config_path=CONFIG_PATH,
-    model_restore_path=None,
-    device=device,
-)
-print('resolved model_path:', model.config.model_path)
+    assert logits.shape == (len(coords), 20), logits.shape
+    assert torch.isfinite(logits).all(), 'non-finite logits'
 
-coords, colors, labels = torch.load(SCENE_PTH, map_location='cpu')
-coords = np.asarray(coords)
-n_points = coords.shape[0]
-print('n_points (original):', n_points)
+    preds = logits.argmax(1)
+    labels = torch.as_tensor(np.asarray(labels)).long()
+    valid = labels != 255
+    print(f'class order: {model.class_names}')
+    print(f'points: {len(coords)}, distinct predicted classes: {preds.unique().numel()}')
+    print(f'accuracy on labeled points: {(preds[valid] == labels[valid]).float().mean():.4f}')
+    print('pass')
 
-feats_t = torch.ones((n_points, 3), dtype=torch.float32)
-
-voxel_size = model.config.voxel_size
-coords_vox = np.floor(coords / voxel_size)
-unique_coords, unique_map, inverse_map = ME.utils.sparse_quantize(
-    coords_vox, return_index=True, return_inverse=True
-)
-feats_unique = feats_t[unique_map]
-coords_batched = ME.utils.batched_coordinates([unique_coords])
-sinput = ME.SparseTensor(feats_unique, coordinates=coords_batched, device=device)
-
-with torch.no_grad():
-    point_features = model.forward(sinput)
-print('point_features shape (unique voxels):', point_features.shape)
-
-text_features = model.get_text_features()
-
-logits = point_features.float() @ text_features.float().t()
-logits_per_point = logits[inverse_map]
-preds_per_point = torch.max(logits_per_point, 1)[1]
-print('logits_per_point shape:', logits_per_point.shape)
-assert logits_per_point.shape[0] == n_points
-
-print('\n--- sample output check ---')
-print('class order:', model.class_names)
-print('logits for point 0:', logits_per_point[0].tolist())
-print('logits min/max/mean:', logits_per_point.min().item(), logits_per_point.max().item(), logits_per_point.mean().item())
-print('any NaN:', torch.isnan(logits_per_point).any().item())
-print('any Inf:', torch.isinf(logits_per_point).any().item())
-print('number of distinct predicted classes across all points:', len(torch.unique(preds_per_point)))
-
-labels_t = torch.as_tensor(np.asarray(labels)).long()
-valid_mask = labels_t != 255
-
-print('\n--- ground truth comparison ---')
-correct = (preds_per_point.cpu()[valid_mask] == labels_t[valid_mask]).sum().item()
-total = valid_mask.sum().item()
-print('per-point accuracy:', correct / total if total > 0 else float('nan'))
+if __name__ == '__main__':
+    main()
