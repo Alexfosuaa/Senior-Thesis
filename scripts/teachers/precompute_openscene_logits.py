@@ -1,82 +1,99 @@
-import os, sys
+"""
+Precompute OpenScene (3D distilled) logits for every ScanNet train/val scene.
+
+--repeats 1 is a single axis-aligned pass. --repeats 5 follows OpenScene's
+evaluation: random rotation and scaling each pass, logits summed over passes.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import MinkowskiEngine as ME
 import numpy as np
 import torch
+from scipy.linalg import expm, norm
 
-sys.path.insert(0, os.path.join('src', 'segmentation'))
-
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / 'src' / 'segmentation'))
 from openscene_model import OpenSceneModel
-import MinkowskiEngine as ME
+from src.paths import PRECOMPUTED_ROOT, SCANNET_3D_DIR
 
-CONFIG_PATH = 'external_src/segmentation/openscene/config/scannet/ours_openseg_pretrained.yaml'
-SCANNET_3D_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/openscene/scannet_3d')
-OUT_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/precomputed_logits/openscene')
+CONFIG_PATH = REPO_ROOT / 'external_src/segmentation/openscene/config/scannet/ours_openseg_pretrained.yaml'
+# Augmentation bounds from OpenScene's Voxelizer (dataset/voxelizer.py)
+ROTATION_BOUND = ((-np.pi / 64, np.pi / 64), (-np.pi / 64, np.pi / 64), (-np.pi, np.pi))
+SCALE_BOUND = (0.9, 1.1)
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-print('device:', device)
+def sample_transformation(voxel_size):
+    '''
+    Voxelizer.get_transformation_matrix(): isotropic scale (including
+    1 / voxel_size), then three per-axis rotations multiplied in random order.
+    '''
+    scale = np.eye(4)
+    np.fill_diagonal(scale[:3, :3], (1.0 / voxel_size) * np.random.uniform(*SCALE_BOUND))
+    rotations = []
+    for axis, bound in zip(np.eye(3), ROTATION_BOUND):
+        r = np.eye(4)
+        r[:3, :3] = expm(np.cross(np.eye(3), axis / norm(axis) * np.random.uniform(*bound)))
+        rotations.append(r)
+    np.random.shuffle(rotations)
+    return rotations[0] @ rotations[1] @ rotations[2] @ scale
 
-print('--- building OpenSceneModel ---')
-model = OpenSceneModel(
-    dataset_name='scannet',
-    config_path=CONFIG_PATH,
-    model_restore_path=None,
-    device=device,
-)
-print('resolved model_path:', model.config.model_path)
+def voxelize(coords, voxel_size, augment):
+    if not augment:
+        return np.floor(coords / voxel_size)
+    homo = np.concatenate([coords, np.ones((len(coords), 1))], axis=1)
+    vox = np.floor(homo @ sample_transformation(voxel_size).T[:, :3])
+    return np.floor(vox - vox.min(0))
 
-voxel_size = model.config.voxel_size
-
-print('--- computing text features (once, reused for every scene) ---')
-text_features = model.get_text_features()
-
-def compute_scene_logits(model, scene_pth, voxel_size, text_features, device):
-    """Run one scene's point cloud through OpenScene and return its [N, 20] logits as a CPU tensor."""
-    coords, colors, labels = torch.load(scene_pth, map_location='cpu')
-    coords = np.asarray(coords)
-    n_points = coords.shape[0]
-
-    feats_t = torch.ones((n_points, 3), dtype=torch.float32)
-
-    coords_vox = np.floor(coords / voxel_size)
+@torch.no_grad()
+def scene_logits(model, coords, text_features, voxel_size, device, augment):
     unique_coords, unique_map, inverse_map = ME.utils.sparse_quantize(
-        coords_vox, return_index=True, return_inverse=True
-    )
-    feats_unique = feats_t[unique_map]
-    coords_batched = ME.utils.batched_coordinates([unique_coords])
-    sinput = ME.SparseTensor(feats_unique, coordinates=coords_batched, device=device)
+        voxelize(coords, voxel_size, augment), return_index=True, return_inverse=True)
+    # The 3D distilled model takes constant input features
+    feats = torch.ones((len(unique_map), 3), dtype=torch.float32)
+    sinput = ME.SparseTensor(feats, coordinates=ME.utils.batched_coordinates([unique_coords]), device=device)
+    logits = model.forward(sinput).float() @ text_features.float().t()
+    return logits[inverse_map].cpu()
 
-    with torch.no_grad():
-        point_features = model.forward(sinput)
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repeats', type=int, default=1)
+    p.add_argument('--seed', type=int, default=0)
+    args = p.parse_args()
+    np.random.seed(args.seed)
 
-    logits = point_features.float() @ text_features.float().t()
-    logits_per_point = logits[inverse_map]
-    assert logits_per_point.shape[0] == n_points
-    return logits_per_point.detach().cpu()
+    out_root = PRECOMPUTED_ROOT / ('openscene' if args.repeats == 1 else f'openscene_repeat{args.repeats}')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    model = OpenSceneModel(dataset_name='scannet', config_path=str(CONFIG_PATH),
+                           model_restore_path=None, device=device)
+    print(f'model: {model.config.model_path}')
+    voxel_size = model.config.voxel_size
+    text_features = model.get_text_features()
 
-for split in ['train', 'val']:
-    split_list_file = os.path.join(SCANNET_3D_ROOT, 'scannetv2_{}.txt'.format(split))
-    with open(split_list_file, 'r') as f:
-        scene_ids = [line.strip() for line in f if line.strip()]
+    for split in ('train', 'val'):
+        with open(SCANNET_3D_DIR / f'scannetv2_{split}.txt') as f:
+            scene_ids = [line.strip() for line in f if line.strip()]
+        out_dir = out_root / split
+        out_dir.mkdir(parents=True, exist_ok=True)
+        print(f'{split}: {len(scene_ids)} scenes')
 
-    out_dir = os.path.join(OUT_ROOT, split)
-    os.makedirs(out_dir, exist_ok=True)
+        for i, scene_id in enumerate(scene_ids, 1):
+            out_path = out_dir / f'{scene_id}_vh_clean_2.pt'
+            scene_path = SCANNET_3D_DIR / split / f'{scene_id}_vh_clean_2.pth'
+            if out_path.exists():
+                continue
+            if not scene_path.exists():
+                print(f'  missing: {scene_path}')
+                continue
 
-    print('--- {} : {} scenes ---'.format(split, len(scene_ids)))
-    for i, scene_id in enumerate(scene_ids):
-        out_path = os.path.join(out_dir, scene_id + '_vh_clean_2.pt')
-        if os.path.exists(out_path):
-            continue
+            coords = np.asarray(torch.load(scene_path, map_location='cpu')[0])
+            logits = sum(scene_logits(model, coords, text_features, voxel_size, device, args.repeats > 1)
+                         for _ in range(args.repeats))
+            assert len(logits) == len(coords)
+            torch.save(logits, out_path)
+            if i % 100 == 0:
+                print(f'  {i}/{len(scene_ids)}')
 
-        scene_pth = os.path.join(SCANNET_3D_ROOT, split, scene_id + '_vh_clean_2.pth')
-        if not os.path.exists(scene_pth):
-            print('MISSING:', scene_pth)
-            continue
-
-        logits = compute_scene_logits(model, scene_pth, voxel_size, text_features, device)
-        torch.save(logits, out_path)
-
-        if (i + 1) % 100 == 0:
-            print('  {}: {}/{}'.format(split, i + 1, len(scene_ids)))
-
-    print('{} done.'.format(split))
-
-print('\nALL SPLITS DONE')
+if __name__ == '__main__':
+    main()

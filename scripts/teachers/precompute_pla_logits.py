@@ -1,119 +1,99 @@
-import os, sys
-import logging
+"""
+Precompute OpenScene (3D distilled) logits for every ScanNet train/val scene.
+
+--repeats 1 is a single axis-aligned pass. --repeats 5 follows OpenScene's
+evaluation: random rotation and scaling each pass, logits summed over passes.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import MinkowskiEngine as ME
+import numpy as np
 import torch
+from scipy.linalg import expm, norm
 
-REPO_ROOT = os.getcwd()
-sys.path.insert(0, os.path.join(REPO_ROOT, 'src', 'segmentation'))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / 'src' / 'segmentation'))
+from openscene_model import OpenSceneModel
+from src.paths import PRECOMPUTED_ROOT, SCANNET_3D_DIR
 
-from pla_model import PLAModel
-from pcseg.datasets import build_dataloader
+CONFIG_PATH = REPO_ROOT / 'external_src/segmentation/openscene/config/scannet/ours_openseg_pretrained.yaml'
+# Augmentation bounds from OpenScene's Voxelizer (dataset/voxelizer.py)
+ROTATION_BOUND = ((-np.pi / 64, np.pi / 64), (-np.pi / 64, np.pi / 64), (-np.pi, np.pi))
+SCALE_BOUND = (0.9, 1.1)
 
-logger = logging.getLogger('precompute_pla')
-logger.setLevel(logging.INFO)
-if not logger.handlers:
-    logger.addHandler(logging.StreamHandler())
+def sample_transformation(voxel_size):
+    '''
+    Voxelizer.get_transformation_matrix(): isotropic scale (including
+    1 / voxel_size), then three per-axis rotations multiplied in random order.
+    '''
+    scale = np.eye(4)
+    np.fill_diagonal(scale[:3, :3], (1.0 / voxel_size) * np.random.uniform(*SCALE_BOUND))
+    rotations = []
+    for axis, bound in zip(np.eye(3), ROTATION_BOUND):
+        r = np.eye(4)
+        r[:3, :3] = expm(np.cross(np.eye(3), axis / norm(axis) * np.random.uniform(*bound)))
+        rotations.append(r)
+    np.random.shuffle(rotations)
+    return rotations[0] @ rotations[1] @ rotations[2] @ scale
 
-CFG_FILE = 'cfgs/scannet_models/spconv_clip_base15_caption_adamw.yaml'
-CKPT_PATH = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/pla_ckpts/b15_707.pth')
-DEVICE = torch.device('cuda')
+def voxelize(coords, voxel_size, augment):
+    if not augment:
+        return np.floor(coords / voxel_size)
+    homo = np.concatenate([coords, np.ones((len(coords), 1))], axis=1)
+    vox = np.floor(homo @ sample_transformation(voxel_size).T[:, :3])
+    return np.floor(vox - vox.min(0))
 
-OUT_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/precomputed_logits/pla_pg')
-PREDS_OUT_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/precomputed_logits/pla_pg_preds')
-CALIB_OUT_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/precomputed_logits/pla_pg_calib')
+@torch.no_grad()
+def scene_logits(model, coords, text_features, voxel_size, device, augment):
+    unique_coords, unique_map, inverse_map = ME.utils.sparse_quantize(
+        voxelize(coords, voxel_size, augment), return_index=True, return_inverse=True)
+    # The 3D distilled model takes constant input features
+    feats = torch.ones((len(unique_map), 3), dtype=torch.float32)
+    sinput = ME.SparseTensor(feats, coordinates=ME.utils.batched_coordinates([unique_coords]), device=device)
+    logits = model.forward(sinput).float() @ text_features.float().t()
+    return logits[inverse_map].cpu()
 
-print('--- building PLAModel ---')
-pla = PLAModel(dataset_name='scannet', cfg_file=CFG_FILE, model_restore_path=CKPT_PATH, device=DEVICE)
-pla.config.DATA_CONFIG.DATA_PATH = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/pla_data_pointgroup')
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repeats', type=int, default=1)
+    p.add_argument('--seed', type=int, default=0)
+    args = p.parse_args()
+    np.random.seed(args.seed)
 
-head = pla.model.task_head
-print('base classes: ', head.base_class_idx)
-print('novel classes:', head.novel_class_idx)
+    out_root = PRECOMPUTED_ROOT / ('openscene' if args.repeats == 1 else f'openscene_repeat{args.repeats}')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    model = OpenSceneModel(dataset_name='scannet', config_path=str(CONFIG_PATH),
+                           model_restore_path=None, device=device)
+    print(f'model: {model.config.model_path}')
+    voxel_size = model.config.voxel_size
+    text_features = model.get_text_features()
 
+    for split in ('train', 'val'):
+        with open(SCANNET_3D_DIR / f'scannetv2_{split}.txt') as f:
+            scene_ids = [line.strip() for line in f if line.strip()]
+        out_dir = out_root / split
+        out_dir.mkdir(parents=True, exist_ok=True)
+        print(f'{split}: {len(scene_ids)} scenes')
 
-def calibrated_log_probs(head, batch_dict, seg_scores):
-    """Same math as TextSegHead.correct_seg_pred_with_binary_pred, but returns the
-    calibrated class probabilities (as logs) instead of only the argmax."""
-    binary_scores = batch_dict['binary_ret_dict']['binary_scores']   # [N, 1]
+        for i, scene_id in enumerate(scene_ids, 1):
+            out_path = out_dir / f'{scene_id}_vh_clean_2.pt'
+            scene_path = SCANNET_3D_DIR / split / f'{scene_id}_vh_clean_2.pth'
+            if out_path.exists():
+                continue
+            if not scene_path.exists():
+                print(f'  missing: {scene_path}')
+                continue
 
-    # Softmax within the base group and within the novel group, separately
-    probs = torch.zeros_like(seg_scores)
-    probs[:, head.base_class_idx] = seg_scores[:, head.base_class_idx].softmax(dim=-1)
-    probs[:, head.novel_class_idx] = seg_scores[:, head.novel_class_idx].softmax(dim=-1)
+            coords = np.asarray(torch.load(scene_path, map_location='cpu')[0])
+            logits = sum(scene_logits(model, coords, text_features, voxel_size, device, args.repeats > 1)
+                         for _ in range(args.repeats))
+            assert len(logits) == len(coords)
+            torch.save(logits, out_path)
+            if i % 100 == 0:
+                print(f'  {i}/{len(scene_ids)}')
 
-    # Weight base classes by P(base) and novel classes by P(novel) = 1 - P(base)
-    weights = torch.sigmoid(binary_scores).repeat(1, seg_scores.shape[-1])
-    weights[:, head.novel_class_idx] = 1 - weights[:, head.novel_class_idx]
-    probs = probs * weights
-    probs = probs / probs.sum(-1, keepdim=True)
-
-    # Logs so the loss can treat them like logits; otherfurniture has probability 0, hence the floor
-    return torch.log(probs + 1e-8)
-
-
-def compute_scene_outputs(pla, batch_dict):
-    """Run one scene's batch through PLA.
-
-    Return(s):
-        seg_scores : torch.Tensor[float32, N x 20]
-            raw per-class scores, before the binary-head calibration
-        seg_preds : torch.Tensor[int64, N]
-            PLA's corrected discrete prediction (binary-head-adjusted), used for
-            reproducibility evaluation against their published numbers
-        calib : torch.Tensor[float32, N x 20]
-            log of the calibrated class probabilities, used as the soft
-            distillation target
-    """
-    with torch.no_grad():
-        ret_dict = pla.forward(batch_dict)
-        seg_scores = ret_dict['seg_scores']
-        seg_preds = ret_dict['seg_preds']
-        calib = calibrated_log_probs(head, batch_dict, seg_scores)
-    return seg_scores.detach().cpu(), seg_preds.detach().cpu(), calib.detach().cpu()
-
-
-for split in ['train', 'val']:
-    out_dir = os.path.join(OUT_ROOT, split)
-    preds_out_dir = os.path.join(PREDS_OUT_ROOT, split)
-    calib_out_dir = os.path.join(CALIB_OUT_ROOT, split)
-    os.makedirs(out_dir, exist_ok=True)
-    os.makedirs(preds_out_dir, exist_ok=True)
-    os.makedirs(calib_out_dir, exist_ok=True)
-
-    pla.config.DATA_CONFIG.DATA_SPLIT.test = split
-
-    test_set, test_loader, _ = build_dataloader(
-        dataset_cfg=pla.config.DATA_CONFIG, class_names=pla.config.CLASS_NAMES,
-        batch_size=1, dist=False, workers=0, logger=logger, training=False
-    )
-    print('--- {} : {} scenes ---'.format(split, len(test_set)))
-
-    n_mismatch_scenes = 0
-    for i, batch_dict in enumerate(test_loader):
-        if i == 0:
-            print('batch_dict keys:', list(batch_dict.keys()))
-
-        scene_id = batch_dict['scene_name'][0]
-        out_path = os.path.join(out_dir, scene_id + '.pt')
-        preds_out_path = os.path.join(preds_out_dir, scene_id + '.pt')
-        calib_out_path = os.path.join(calib_out_dir, scene_id + '.pt')
-        if os.path.exists(out_path) and os.path.exists(preds_out_path) and os.path.exists(calib_out_path):
-            continue
-
-        scores, preds, calib = compute_scene_outputs(pla, batch_dict)
-
-        # Sanity check: the calibrated scores must pick the same class as PLA's own correction
-        if not torch.equal(calib.argmax(dim=1), preds):
-            n_mismatch_scenes += 1
-            n_diff = (calib.argmax(dim=1) != preds).sum().item()
-            print('  MISMATCH {}: {} points differ from seg_preds'.format(scene_id, n_diff))
-
-        torch.save(scores, out_path)
-        torch.save(preds, preds_out_path)
-        torch.save(calib, calib_out_path)
-
-        if (i + 1) % 100 == 0:
-            print('  {}: {}/{}'.format(split, i + 1, len(test_set)))
-
-    print('{} done. scenes where calibrated argmax != seg_preds: {}'.format(split, n_mismatch_scenes))
-
-print('\nALL SPLITS DONE')
+if __name__ == '__main__':
+    main()
