@@ -2,17 +2,19 @@ import MinkowskiEngine as ME
 import torch.nn as nn
 from src.student.student_res_block import SimpleResBlock
 
-
 class SimpleStudentUNet(nn.Module):
     INIT_DIM = 32
-    ENC_CHANNELS = (48, 64, 128, 256)   
-    DEC_CHANNELS = (128, 64, 48, 32) 
+    ENC_CHANNELS = (48, 64, 128, 256)
+    DEC_CHANNELS = (128, 64, 48, 32)
     NUM_CLASSES = 20
 
-    def __init__(self, in_channels=3, out_channels=768, D=3):
+    def __init__(self, in_channels=3, D=3, width_mult=1.0):
         super().__init__()
 
-        self.base_channels = self.INIT_DIM
+        # Scale every channel count; 1.125 gives the wide student
+        self.base_channels = round(self.INIT_DIM * width_mult)
+        self.ENC_CHANNELS = tuple(round(c * width_mult) for c in self.ENC_CHANNELS)
+        self.DEC_CHANNELS = tuple(round(c * width_mult) for c in self.DEC_CHANNELS)
 
         self.conv0p1s1 = ME.MinkowskiConvolution(
             in_channels, self.base_channels, kernel_size=3, dimension=D)

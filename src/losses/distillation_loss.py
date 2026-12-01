@@ -1,75 +1,65 @@
 import torch
 import torch.nn.functional as F
 
-def combine_teacher_targets(teacher_logits_list, temperature=4.0, eps=1e-6):
-    '''
-    Combines the three teachers' logits into one target, weighted equally.
-    Each teacher's logits are standardized first (per point), so a teacher
-    with naturally bigger numbers doesn't end up dominating the average.
+def combine_teacher_targets(teacher_logits, temperature=0.25, teacher_class_weights=None):
+    """
+    Combine per-teacher [N, C] logits into one [N, C] target distribution.
 
-    Arg(s):
-        teacher_logits_list : list[torch.Tensor[float32]]
-            list of [N, 20] per-point logits
-        temperature : float
-            softmax temperature, applied after standardizing
-        eps : float
-            tiny number to avoid dividing by zero
-    Return(s):
-        torch.Tensor[float32] : [N, 20] combined soft target (rows sum to 1)
-    '''
+    Logits are standardized per point before the softmax because the teachers'
+    score scales differ. teacher_class_weights is an optional [T, C] tensor that
+    sums to 1 over teachers; None gives equal weights.
+    """
+    probs = []
+    for logits in teacher_logits:
+        z = (logits - logits.mean(1, keepdim=True)) / (logits.std(1, keepdim=True) + 1e-6)
+        probs.append(F.softmax(z / temperature, dim=1))
+    # [T, N, C]
+    probs = torch.stack(probs)
 
-    softened_probs = []
+    if teacher_class_weights is None:
+        return probs.mean(0)
+    w = teacher_class_weights.to(probs.device)
+    combined = (probs * w[:, None, :]).sum(0)
+    return combined / combined.sum(1, keepdim=True).clamp(min=1e-8)
 
-    for logits in teacher_logits_list:
-        mean = logits.mean(dim=1, keepdim=True)
-        std = logits.std(dim=1, keepdim=True).clamp_min(eps)
-        standardized = (logits - mean) / std
+def distillation_loss(student_logits, teacher_logits, labels, valid_mask,
+                      temperature=0.25, alpha=0.5, class_weights=None,
+                      teacher_class_weights=None, return_parts=False,
+                      class_weighted_kd=False, agreement_gated_kd=False, hinton_kd=False):
+    """
+    alpha * class-weighted CE on labeled points + (1 - alpha) * KL(target || student).
 
-        probs = torch.softmax(standardized / temperature, dim=1)
-        softened_probs.append(probs)
+    The KL term is averaged over all points. class_weighted_kd weights labeled
+    points by their class weight; agreement_gated_kd drops labeled points where
+    the target's argmax disagrees with the label. Unlabeled points are always kept.
 
-    combined = torch.stack(softened_probs, dim=0).mean(dim=0)
+    With hinton_kd the student logits are also divided by temperature in the KL
+    term, and the term is scaled by temperature^2.
+    """
+    if class_weighted_kd and agreement_gated_kd:
+        raise ValueError('class_weighted_kd and agreement_gated_kd are mutually exclusive')
+    if class_weighted_kd and class_weights is None:
+        raise ValueError('class_weighted_kd requires class_weights')
 
-    return combined
+    valid_mask = valid_mask.bool()
+    hard_loss = F.cross_entropy(student_logits[valid_mask], labels[valid_mask].long(),
+                                weight=class_weights)
 
-def distillation_loss(student_logits, teacher_logits_list, gt_labels, valid_mask,
-                       temperature=4.0, alpha=0.5, class_weights=None):
-    '''
-    Hybrid training loss: a weighted combination of (a) supervised cross-entropy
-    against ground-truth labels, on labeled points only, and (b) a distillation
-    loss against the three teachers' combined, standardized soft target,
-    computed over every point (labeled or not).
+    target = combine_teacher_targets(teacher_logits, temperature, teacher_class_weights)
+    student = student_logits / temperature if hinton_kd else student_logits
+    point_kl = F.kl_div(F.log_softmax(student, dim=1), target, reduction='none').sum(1)
 
-    Arg(s):
-        student_logits : torch.Tensor[float32]
-            [N, 20] student's raw per-point logits (T = 1)
-        teacher_logits_list : list[torch.Tensor[float32]]
-            list of three [N, 20] per-point teacher logits, same point order as student_logits
-        gt_labels : torch.Tensor[int64]
-            [N] ground-truth class index per point
-        valid_mask : torch.Tensor[bool]
-            [N] True where gt_labels is a real (non-ignore) label
-        temperature : float
-            softmax temperature for the distillation side
-        alpha : float
-            weight on the ground-truth loss; (1 - alpha) weights the distillation loss
-    Return(s):
-        torch.Tensor[float32] : scalar total loss
-    '''
+    point_weights = torch.ones_like(point_kl)
+    if agreement_gated_kd:
+        point_weights = (~valid_mask | (target.argmax(1) == labels)).to(point_kl.dtype)
+    elif class_weighted_kd:
+        point_weights[valid_mask] = class_weights[labels[valid_mask].long()]
+    soft_loss = (point_kl * point_weights).sum() / point_weights.sum().clamp(min=1e-8)
 
-    # Ground-truth loss: only on points that have a label.
-    hard_loss = F.cross_entropy(student_logits[valid_mask], gt_labels[valid_mask], weight=class_weights)
+    if hinton_kd:
+        soft_loss = soft_loss * temperature ** 2
 
-    # Distillation loss: how far the student's guess is from the combined
-    # teacher target, across every point (no ground truth needed here).
-    teacher_target = combine_teacher_targets(teacher_logits_list, temperature=temperature).detach()
-    student_log_probs = torch.log_softmax(student_logits / temperature, dim=1)
-    soft_loss = F.kl_div(student_log_probs, teacher_target, reduction='batchmean')
-
-    # Per Hinton et al., soft-target gradients scale as 1/T^2, so this term is
-    # scaled by T^2 to keep its contribution comparable as T is tuned.
-    soft_loss = soft_loss * (temperature ** 2)
-
-    total_loss = alpha * hard_loss + (1.0 - alpha) * soft_loss
-
-    return total_loss
+    total = alpha * hard_loss + (1 - alpha) * soft_loss
+    if return_parts:
+        return total, hard_loss.detach(), soft_loss.detach()
+    return total

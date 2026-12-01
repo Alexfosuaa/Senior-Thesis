@@ -34,8 +34,7 @@ def augment_point_cloud(xyz, rgb):
     scale = np.random.uniform(0.9, 1.1)
     xyz_np = xyz_np * scale
 
-    # Small random jitter on position and color. Colors live in [-1, 1], so the
-    # jitter is 0.04 (= 0.02 on a [0, 1] scale) and the clip keeps that range.
+    # Colors are in [-1, 1], so 0.04 here is 0.02 on a [0, 1] scale.
     xyz_np = xyz_np + np.random.normal(0, 0.01, size=xyz_np.shape).astype(np.float32)
     rgb_np = np.clip(rgb_np + np.random.normal(0, 0.04, size=rgb_np.shape).astype(np.float32), -1.0, 1.0)
 

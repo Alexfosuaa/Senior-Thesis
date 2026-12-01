@@ -1,46 +1,40 @@
 """
 Computes per-class weights for the training loss, based on how often each
 class appears in the training set -- rarer classes get a higher weight.
-"""
 
-import os, sys
+w_c is proportional to 1 / sqrt(freq_c), normalized to mean 1.
+"""
+import sys
+from pathlib import Path
+
 import torch
 
-REPO_ROOT = os.getcwd()
-sys.path.insert(0, REPO_ROOT)
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.datasets.scene_dataset import DistillationSceneDataset
-
-OPENSCENE_RAW_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/openscene/scannet_3d')
-PRECOMPUTED_ROOT = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/precomputed_logits')
-OUT_PATH = os.path.expanduser('~/scratch_cpsc4900/cpsc4900_afo6/student_checkpoints/class_weights.pt')
+from src.paths import CLASS_WEIGHTS_PATH, PRECOMPUTED_ROOT, SCANNET_3D_DIR
 
 NUM_CLASSES = 20
 
-train_dataset = DistillationSceneDataset('train', OPENSCENE_RAW_ROOT, PRECOMPUTED_ROOT)
-print(f'[data] train scenes: {len(train_dataset)}')
+def main():
+    dataset = DistillationSceneDataset('train', SCANNET_3D_DIR, PRECOMPUTED_ROOT)
+    counts = torch.zeros(NUM_CLASSES, dtype=torch.int64)
+    for i in range(len(dataset)):
+        sample = dataset[i]
+        labels = sample['labels'][sample['valid_mask']].long()
+        counts += torch.bincount(labels, minlength=NUM_CLASSES)
+        if (i + 1) % 200 == 0:
+            print(f'{i + 1}/{len(dataset)} scenes')
 
-class_counts = torch.zeros(NUM_CLASSES, dtype=torch.int64)
+    freq = counts.float() / counts.sum()
+    weights = freq.clamp_min(1e-6).rsqrt()
+    weights /= weights.mean()
+    print('class counts:', counts.tolist())
+    print('class weights:', weights.tolist())
 
-for idx in range(len(train_dataset)):
-    sample = train_dataset[idx]
-    valid_labels = sample['labels'][sample['valid_mask']]
+    CLASS_WEIGHTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(weights, CLASS_WEIGHTS_PATH)
+    print(f'saved {CLASS_WEIGHTS_PATH}')
 
-    for c in range(NUM_CLASSES):
-        class_counts[c] += (valid_labels == c).sum().item()
 
-    if (idx + 1) % 200 == 0:
-        print(f'  {idx + 1}/{len(train_dataset)} scenes counted')
-
-print('\nclass counts:', class_counts.tolist())
-
-# Rarer classes get a bigger weight; weights are normalized to average 1.
-freq = class_counts.float() / class_counts.sum()
-weights = 1.0 / freq.clamp_min(1e-6)
-weights = torch.sqrt(weights)
-weights = weights / weights.mean()
-
-print('class weights:', weights.tolist())
-
-torch.save(weights, OUT_PATH)
-print(f'[saved] weights -> {OUT_PATH}')
+if __name__ == '__main__':
+    main()
