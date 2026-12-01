@@ -6,7 +6,7 @@ __pycache__/
 ycrc_conda
 
 # Data and teacher checkpoints (see src/paths.py)
-data/
+/data/
 
 # Outputs
 outputs/*
