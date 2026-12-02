@@ -1,0 +1,10 @@
+model: https://cvg-data.inf.ethz.ch/openscene/models/scannet_openseg.pth.tar
+Use prompt engineering: a XX in a scene
+Loading CLIP ViT-L/14@336px model...
+Finish loading
+prompts: 21 classes
+test: 406 scenes -> /nfs/roberts/project/cpsc4900/cpsc4900_afo6/outputs/precomputed_logits/openscene_repeat5_matterport21/test
+  100/406
+  200/406
+  300/406
+  400/406

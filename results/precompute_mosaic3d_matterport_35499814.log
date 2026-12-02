@@ -1,0 +1,26 @@
+/home/cpsc4900_afo6/.conda/envs/mosaic3d/lib/python3.10/site-packages/lightning/fabric/__init__.py:40: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[transformers] Disabling PyTorch because PyTorch >= 2.5 is required but found 2.2.2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/home/cpsc4900_afo6/.conda/envs/mosaic3d/lib/python3.10/site-packages/lightning/pytorch/utilities/parsing.py:199: Attribute 'val_best_metric' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['val_best_metric'])`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:src.models.losses.clip_alignment_loss:[rank: 0] Text embedding file not found: None
+prompts: 20 classes
+test: 406 scenes -> /nfs/roberts/project/cpsc4900/cpsc4900_afo6/outputs/precomputed_logits/mosaic3d_matterport/test
+  100/406
+  200/406
+  300/406
+  400/406
+/home/cpsc4900_afo6/.conda/envs/mosaic3d/lib/python3.10/site-packages/lightning/fabric/__init__.py:40: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[transformers] Disabling PyTorch because PyTorch >= 2.5 is required but found 2.2.2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/home/cpsc4900_afo6/.conda/envs/mosaic3d/lib/python3.10/site-packages/lightning/pytorch/utilities/parsing.py:199: Attribute 'val_best_metric' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['val_best_metric'])`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:src.models.losses.clip_alignment_loss:[rank: 0] Text embedding file not found: None
+prompts: 21 classes
+test: 406 scenes -> /nfs/roberts/project/cpsc4900/cpsc4900_afo6/outputs/precomputed_logits/mosaic3d_matterport21/test
+  100/406
+  200/406
+  300/406
+  400/406

@@ -17,9 +17,12 @@ predictions of three open-vocabulary 3D teachers:
 Teacher outputs are standardized per point, weighted per class by each
 teacher's training-set IoU, and distilled with a KL term alongside
 class-weighted cross-entropy. Each teacher was first reproduced against its
-published numbers.
+published numbers. Generalization is tested on Matterport3D without
+retraining.
 
 ## Results
+
+### ScanNet v2
 
 ScanNet v2 validation (312 scenes), 20-class mIoU. Students are evaluated at
 the final epoch after BatchNorm recalibration on 300 fixed training scenes.
@@ -39,6 +42,26 @@ Teacher parameter counts other than OpenScene's are approximate. The same
 configuration varies by up to about 2 mIoU points between seeds, so smaller
 single-seed differences in the logs should be read as inconclusive.
 
+### Matterport3D (no retraining)
+
+Matterport3D test set (406 regions). Every model is trained on ScanNet only.
+Ceiling has no ScanNet class and is ignored; Matterport3D's "other" is scored
+as otherfurniture. Students use the same protocol as above, keeping their
+ScanNet BatchNorm statistics. RegionPLC has no Matterport3D support.
+
+| Model | mIoU | Accuracy |
+|---|---|---|
+| Mosaic3D (spunet34c) | 34.06 | 62.54 |
+| OpenScene 3D (5 passes) | 33.19 | 62.43 |
+| Student, agreement-gated KD, T = 4 | 28.67 (28.34, 29.00) | 67.59 |
+| Student, agreement-gated KD, T = 0.25 | 27.35 (27.35, 27.35) | 68.00 |
+| Student, labels only | 26.30 (27.06, 25.54) | 66.81 |
+
+Prompted with all 21 Matterport3D classes (ceiling included), the teachers
+score 34.39 (OpenScene) and 34.17 (Mosaic3D) mIoU; the 20-class student
+cannot predict ceiling. Published Matterport3D results use checkpoints trained
+on Matterport3D and are not comparable.
+
 ## Repository structure
 
     src/
@@ -48,7 +71,7 @@ single-seed differences in the logs should be read as inconclusive.
       losses/                    distillation loss
       datasets/                  scene loader and augmentation
     scripts/
-      data/                      RegionPLC input preprocessing
+      data/                      RegionPLC preprocessing, Matterport3D conversion
       teachers/                  precompute teacher logits
       training/                  train students (ablations/: launchers as run)
       evaluation/                evaluation and teacher reproduction checks
@@ -98,6 +121,8 @@ outputs elsewhere.
       scannet_raw/              official ScanNet v2 scans
       pla_scannet_pointgroup/   RegionPLC inputs, from scripts/data/preprocess_pla_scannet.py
       mosaic3d_scannet/         Mosaic3D inputs
+      mosaic3d_matterport/      Pointcept's preprocessed Matterport3D (train/val/test)
+      matterport_3d/            Matterport3D test regions in OpenScene's format
       checkpoints/              b15_707.pth (RegionPLC), spunet34c.ckpt (Mosaic3D)
     outputs/
       precomputed_logits/       teacher outputs, one file per scene
@@ -124,6 +149,12 @@ Each teacher expects its own format:
 
 The OpenScene checkpoint (`scannet_openseg.pth.tar`) is downloaded
 automatically on first use.
+
+**Matterport3D** comes from Pointcept's preprocessed copy,
+[Pointcept/matterport3d-compressed](https://huggingface.co/datasets/Pointcept/matterport3d-compressed)
+(gated; access must be requested). OpenScene's own preprocessed release was
+unavailable. Mosaic3D reads it directly; `scripts/data/convert_matterport_pointcept.py`
+converts the test regions to OpenScene's format for OpenScene and the student.
 
 ## Reproducing the results
 
@@ -175,6 +206,14 @@ automatically on first use.
        python scripts/evaluation/evaluate_all.py --runs student_kd_agreement_e60
        python scripts/evaluation/eval_alt_students.py --run_name full_resunet_w22_s0_e60
        python scripts/evaluation/score_train_val.py --run_name <run> --checkpoints 'epoch_*.pt'
+
+6. Matterport3D. `--classes matterport21` prompts the teachers with all 21
+   classes:
+
+       python scripts/data/convert_matterport_pointcept.py
+       python scripts/teachers/precompute_openscene_logits.py --dataset matterport --repeats 5
+       python scripts/teachers/precompute_mosaic3d_logits.py --dataset matterport
+       python scripts/evaluation/evaluate_matterport.py --runs student_kd_agreement_e60
 
 ## Using a teacher wrapper
 

@@ -21,3 +21,7 @@ outputs/*
 !outputs/weights/*.pt
 
 *.tmp
+
+# Python
+__pycache__/
+*.pyc

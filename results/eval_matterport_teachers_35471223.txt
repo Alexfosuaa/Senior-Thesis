@@ -1,0 +1,42 @@
+[setup] device: cuda
+[data] test regions: 406
+[data] skipping mosaic3d: incomplete logits in /nfs/roberts/project/cpsc4900/cpsc4900_afo6/outputs/precomputed_logits/mosaic3d_matterport/test
+  50/406 regions done
+  100/406 regions done
+  150/406 regions done
+  200/406 regions done
+  250/406 regions done
+  300/406 regions done
+  350/406 regions done
+  400/406 regions done
+[data] ceiling: 14.9% of labeled points
+
+--- results (406 Matterport3D test regions) ---
+model                   mIoU (21)  acc (20)  mIoU (20)  acc (19)  mIoU (19)
+openscene_repeat5               -    0.6243     0.3319    0.6395     0.3594
+openscene                       -    0.6091     0.3160    0.6238     0.3418
+openscene_repeat5_21       0.3439    0.6130     0.3310    0.6279     0.3583
+
+--- per-class IoU (20-class; ceiling from 21-class) ---
+class                openscene_repeat5             openscene  openscene_repeat5_21
+wall                            0.5361                0.5177                0.5148
+floor                           0.7829                0.7727                0.7826
+cabinet                         0.2982                0.2767                0.2982
+bed                             0.6417                0.6076                0.6417
+chair                           0.3761                0.3762                0.3761
+sofa                            0.3280                0.3168                0.3280
+table                           0.2309                0.2232                0.2309
+door                            0.3125                0.3079                0.3125
+window                          0.2569                0.2374                0.2568
+bookshelf                       0.0253                0.0144                0.0253
+picture                         0.1519                0.1456                0.1519
+counter                         0.1839                0.1796                0.1839
+desk                            0.1077                0.0987                0.1077
+curtain                         0.4479                0.4031                0.4475
+refrigerator                    0.2365                0.2081                0.2365
+shower curtain                  0.2196                0.1778                0.2195
+toilet                          0.5689                0.5655                0.5689
+sink                            0.3115                0.2703                0.3116
+bathtub                         0.5748                0.5724                0.5748
+other                           0.0467                0.0492                0.0497
+ceiling                              -                     -                0.7387
