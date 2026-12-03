@@ -44,10 +44,12 @@ single-seed differences in the logs should be read as inconclusive.
 
 ### Matterport3D (no retraining)
 
-Matterport3D test set (406 regions). Every model is trained on ScanNet only.
-Ceiling has no ScanNet class and is ignored; Matterport3D's "other" is scored
-as otherfurniture. Students use the same protocol as above, keeping their
-ScanNet BatchNorm statistics. RegionPLC has no Matterport3D support.
+Matterport3D test set (406 regions), without retraining. The students and
+OpenScene are trained on ScanNet; the Mosaic3D checkpoint on ScanNet,
+ARKitScenes and ScanNet++. None has seen Matterport3D. Ceiling has no ScanNet
+class and is ignored; Matterport3D's "other" is scored as otherfurniture.
+Students use the same protocol as above, keeping their ScanNet BatchNorm
+statistics. RegionPLC was not evaluated on Matterport3D.
 
 | Model | mIoU | Accuracy |
 |---|---|---|
@@ -59,8 +61,9 @@ ScanNet BatchNorm statistics. RegionPLC has no Matterport3D support.
 
 Prompted with all 21 Matterport3D classes (ceiling included), the teachers
 score 34.39 (OpenScene) and 34.17 (Mosaic3D) mIoU; the 20-class student
-cannot predict ceiling. Published Matterport3D results use checkpoints trained
-on Matterport3D and are not comparable.
+cannot predict ceiling. OpenScene's 34.39 matches the 34.4 reported for the
+same released weights by [GeoGuide](https://arxiv.org/abs/2603.26260)
+(Tao et al., CVPR 2026, Table 3).
 
 ## Repository structure
 
